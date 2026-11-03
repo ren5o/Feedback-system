@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Feedback System</title>
+
+    <!-- Yhteiset tyylit -->
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/improvements.css">
+
+    <!-- Yhteiset toiminnot -->
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+    <div class="landing">
+
+        <!-- Taustan koristeet -->
+        <div class="wave" aria-hidden="true"></div>
+        <div class="wave second" aria-hidden="true"></div>
+
+        <!-- Navigaatio -->
+        <header class="site-header wrap">
+            <a class="brand" href="index.html">Feedback System</a>
+
+            <button class="mobile-toggle" type="button"
+                    aria-label="Open menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="dashboard.html" class="active" aria-current="page">Feedback</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+
+            <div class="auth-actions">
+                <a href="index.html" class="btn btn-outline">Log Out</a>
+            </div>
+        </header>
+
+        <main class="dashboard-container wrap">
+
+            <!-- Sivun otsikko -->
+            <div class="dashboard-header">
+                <span class="dashboard-label">USER DASHBOARD</span>
+
+                <h1>Choose a Feedback Topic</h1>
+
+                <p>
+                    Select a topic below and share your experience.
+                    Your feedback helps us improve.
+                </p>
+            </div>
+
+            <!-- Palautekortit -->
+            <section class="topics-grid" aria-label="Feedback topics">
+
+                <article class="topic-card">
+                    <div class="topic-icon" aria-hidden="true">📚</div>
+
+                    <h2>Course Feedback</h2>
+
+                    <p>
+                        Share your thoughts about courses,
+                        teaching and learning experiences.
+                    </p>
+
+                    <a class="topic-button" href="feedback.html?category=course">
+                        Give Feedback →
+                    </a>
+                </article>
+
+                <article class="topic-card">
+                    <div class="topic-icon" aria-hidden="true">💻</div>
+
+                    <h2>Website Feedback</h2>
+
+                    <p>
+                        Tell us what you think about the website
+                        and its usability.
+                    </p>
+
+                    <a class="topic-button" href="feedback.html?category=website">
+                        Give Feedback →
+                    </a>
+                </article>
+
+                <article class="topic-card">
+                    <div class="topic-icon" aria-hidden="true">🗓️</div>
+
+                    <h2>Event Feedback</h2>
+
+                    <p>
+                        Rate your experience and suggest
+                        improvements for future events.
+                    </p>
+
+                    <a class="topic-button" href="feedback.html?category=event">
+                        Give Feedback →
+                    </a>
+                </article>
+
+            </section>
+
+            <!-- Alateksti -->
+            <div class="dashboard-footer">
+                <p>Your opinion matters. Thank you for helping us improve!</p>
+            </div>
+
+        </main>
+    </div>
+</body>
+</html>

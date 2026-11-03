@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Määrittää merkistön ja responsiivisuuden. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Selaimen välilehdellä näkyvä otsikko. -->
+    <title>Manage Topics – Feedback System</title>
+
+    <!-- Sovelluksen yhteinen CSS-tiedosto. -->
+    <link rel="stylesheet" href="static/css/style.css">
+
+    <!-- Sovelluksen JavaScript-tiedosto. -->
+    <script src="static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIVUSTON PÄÄSÄILIÖ -->
+    <div class="landing">
+
+        <!-- Koristeelliset tausta-aallot. -->
+        <div class="wave"></div>
+        <div class="wave second"></div>
+
+        <!-- NAVIGAATIOVALIKKO -->
+        <header class="site-header wrap">
+
+            <!-- Sivuston nimi ja linkki etusivulle. -->
+            <a class="brand" href="index.html">
+                Feedback System
+            </a>
+
+            <!-- Mobiilivalikon painike. -->
+            <button
+                type="button"
+                class="mobile-toggle"
+                aria-label="Open menu"
+                aria-expanded="false"
+                aria-controls="topics-navigation">
+                ☰
+            </button>
+
+            <!-- Ylläpitäjän navigaatiolinkit. -->
+            <nav
+                class="nav-links"
+                id="topics-navigation"
+                aria-label="Admin navigation">
+
+                <a href="index.html">Home</a>
+
+                <a href="about.html">About</a>
+
+                <a href="dashboard.html">Feedback</a>
+
+                <a href="admin.html">Admin</a>
+
+                <a
+                    href="manage_topics.html"
+                    class="active"
+                    aria-current="page">
+                    Manage Topics
+                </a>
+
+                <a href="feedback_results.html">
+                    Results
+                </a>
+
+            </nav>
+
+            <!-- Uloskirjautumisen esikatselulinkki. -->
+            <!-- Varsinainen uloskirjautuminen toteutetaan Flaskissa. -->
+            <div class="auth-actions">
+
+                <a class="btn btn-outline" href="login.html">
+                    Log Out
+                </a>
+
+            </div>
+
+        </header>
+
+        <!-- YLLÄPITÄJÄN PÄÄSISÄLTÖ -->
+        <main class="manage-container wrap">
+
+            <!-- SIVUN OTSIKKO -->
+            <section class="manage-header">
+
+                <span class="dashboard-label">
+                    ADMINISTRATION
+                </span>
+
+                <h1>Manage Topics</h1>
+
+                <p>
+                    Create, edit and manage feedback topics.
+                </p>
+
+                <p class="manage-demo-notice">
+                    Demo mode – changes are saved in this browser only.
+                </p>
+
+            </section>
+
+            <!-- UUDEN AIHEEN LISÄÄMINEN -->
+            <section class="manage-card" aria-labelledby="topic-form-title">
+
+                <h2 id="topic-form-title">
+                    Add New Topic
+                </h2>
+
+                <p class="manage-description">
+                    Create a new topic for users to give feedback on.
+                </p>
+
+                <!-- Lomakkeella voidaan lisätä ja muokata aiheita. -->
+                <form id="topic-form">
+
+                    <!-- AIHEEN NIMI -->
+                    <div class="form-group">
+
+                        <label for="topic-name">
+                            Topic Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="topic-name"
+                            name="name"
+                            placeholder="Enter topic name"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- AIHEEN KUVAUS -->
+                    <div class="form-group">
+
+                        <label for="topic-description">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="topic-description"
+                            name="description"
+                            placeholder="Describe the feedback topic..."
+                            rows="4"
+                            maxlength="500"
+                            required></textarea>
+
+                    </div>
+
+                    <!-- AIHEEN AKTIIVISUUS -->
+                    <div class="manage-checkbox">
+
+                        <input
+                            type="checkbox"
+                            id="topic-active"
+                            name="is_active"
+                            checked
+                        >
+
+                        <label for="topic-active">
+                            Active topic
+                        </label>
+
+                    </div>
+
+                    <!-- LOMAKKEEN PAINIKKEET -->
+                    <div class="manage-form-actions">
+
+                        <button
+                            type="submit"
+                            class="login-submit"
+                            id="topic-submit">
+                            Add Topic
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline"
+                            id="topic-cancel"
+                            hidden>
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                    <!-- JavaScript näyttää ilmoitukset tässä. -->
+                    <p
+                        id="topic-message"
+                        class="manage-message"
+                        role="status"
+                        aria-live="polite"></p>
+
+                </form>
+
+            </section>
+
+            <!-- AIHEIDEN LUETTELO -->
+            <section class="manage-card" aria-labelledby="topics-list-title">
+
+                <div class="manage-list-header">
+
+                    <div>
+
+                        <h2 id="topics-list-title">
+                            Existing Topics
+                        </h2>
+
+                        <p class="manage-description">
+                            Manage the topics available in the system.
+                        </p>
+
+                    </div>
+
+                    <!-- Aiheiden määrä päivitetään JavaScriptillä. -->
+                    <span id="topics-count" class="topics-count">
+                        0 Topics
+                    </span>
+
+                </div>
+
+                <!-- Aiheiden taulukko. -->
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-table">
+
+                        <caption class="visually-hidden">
+                            List of feedback topics
+                        </caption>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Topic Name</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <!-- JavaScript lisää aiheet tähän. -->
+                        <tbody id="topics-table-body"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- PALUULINKKI YLLÄPITÄJÄN ETUSIVULLE -->
+            <div class="manage-back">
+
+                <a href="admin.html" class="btn btn-outline">
+                    ← Back to Admin
+                </a>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

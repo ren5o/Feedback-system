@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Share your feedback and help us improve.">
+
+    <title>Feedback System – Home</title>
+
+    <!-- Sivuston yhteiset perustyylit. -->
+    <link rel="stylesheet" href="../static/css/style.css">
+
+    <!-- Fonttikokojen ja ulkoasun parannukset. -->
+    <link rel="stylesheet" href="../static/css/improvements.css">
+
+    <!-- Sivuston yhteinen JavaScript. -->
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <div class="landing" id="home">
+
+        <!-- Koristeelliset tausta-aallot. -->
+        <div class="wave" aria-hidden="true"></div>
+        <div class="wave second" aria-hidden="true"></div>
+
+        <!-- Sivuston navigaatio. -->
+        <header class="site-header wrap">
+
+            <a class="brand" href="index.html">Feedback System</a>
+
+            <!-- Mobiilivalikon painike. -->
+            <button
+                type="button"
+                class="mobile-toggle"
+                aria-label="Open menu"
+                aria-expanded="false"
+                aria-controls="main-navigation"
+            >
+                ☰
+            </button>
+
+            <nav
+                class="nav-links"
+                id="main-navigation"
+                aria-label="Main navigation"
+            >
+                <a href="index.html" class="active" aria-current="page">Home</a>
+                <a href="about.html">About</a>
+                <a href="dashboard.html">Feedback</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+
+            <!-- Kirjautumis- ja rekisteröitymispainikkeet. -->
+            <div class="auth-actions">
+                <a href="login.html" class="btn btn-outline">Log In</a>
+                <a href="register.html" class="btn btn-light">Register</a>
+            </div>
+
+        </header>
+
+        <main>
+
+            <!-- Etusivun pääosio. -->
+            <section class="hero wrap" aria-labelledby="hero-title">
+
+                <div class="hero-copy">
+
+                    <h1 id="hero-title">
+                        Give Feedback,<br>
+                        Make It Better
+                    </h1>
+
+                    <p>
+                        Share your thoughts, rate your experience,
+                        and help us improve.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="login.html" class="btn btn-light">
+                            Log In <span aria-hidden="true">⟶</span>
+                        </a>
+
+                        <a href="register.html" class="btn btn-outline">
+                            Register
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Etusivun kuvitus. -->
+                <img
+                    class="hero-art"
+                    src="../static/images/feedback-illustration.svg"
+                    alt="Five-star review and feedback illustration"
+                >
+
+            </section>
+
+            <!-- Sovelluksen kolme pääominaisuutta. -->
+            <section
+                class="features wrap"
+                id="features"
+                aria-label="How Feedback System works"
+            >
+
+                <!-- Arviointi. -->
+                <div class="feature">
+
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="m12 2 3.1 6.3 7 .9-5 5 .9 7L12 18l-6 3.2.9-7-5-5 7-.9Z"/>
+                        </svg>
+                    </div>
+
+                    <h2>Rate</h2>
+
+                    <p>
+                        Give a score from<br>
+                        1 to 5
+                    </p>
+
+                </div>
+
+                <!-- Kommentointi. -->
+                <div class="feature">
+
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4 2v-6A8.5 8.5 0 1 1 20 11.5Z"/>
+                        </svg>
+                    </div>
+
+                    <h2>Comment</h2>
+
+                    <p>
+                        Tell what was good,<br>
+                        bad and what to improve
+                    </p>
+
+                </div>
+
+                <!-- Palautteen tulokset. -->
+                <div class="feature">
+
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="3" y="13" width="4" height="8" rx="1"/>
+                            <rect x="10" y="8" width="4" height="13" rx="1"/>
+                            <rect x="17" y="3" width="4" height="18" rx="1"/>
+                        </svg>
+                    </div>
+
+                    <h2>See Results</h2>
+
+                    <p>
+                        View feedback and<br>
+                        average ratings
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

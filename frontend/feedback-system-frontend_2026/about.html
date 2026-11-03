@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Määrittää sivun merkistön ja responsiivisuuden. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Selaimen välilehdellä näkyvä otsikko. -->
+    <title>About – Feedback System</title>
+
+    <!-- Sovelluksen yhteinen CSS-tiedosto. -->
+    <link rel="stylesheet" href="static/css/style.css">
+
+    <!-- Sovelluksen yhteinen JavaScript-tiedosto. -->
+    <script src="static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIVUSTON PÄÄSÄILIÖ -->
+    <div class="landing">
+
+        <!-- Taustan koristeelliset aallot. -->
+        <div class="wave"></div>
+        <div class="wave second"></div>
+
+        <!-- NAVIGAATIOVALIKKO -->
+        <header class="site-header wrap">
+
+            <!-- Sivuston nimi ja linkki etusivulle. -->
+            <a class="brand" href="index.html">
+                Feedback System
+            </a>
+
+            <!-- Mobiilivalikon avaamispainike. -->
+            <button
+                type="button"
+                class="mobile-toggle"
+                aria-label="Open menu"
+                aria-expanded="false"
+                aria-controls="about-navigation">
+                ☰
+            </button>
+
+            <!-- Sivuston navigaatiolinkit. -->
+            <nav
+                class="nav-links"
+                id="about-navigation"
+                aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+
+                <a
+                    href="about.html"
+                    class="active"
+                    aria-current="page">
+                    About
+                </a>
+
+                <a href="dashboard.html">Feedback</a>
+
+                <a href="admin.html">Admin</a>
+
+            </nav>
+
+            <!-- Rekisteröitymispainike. -->
+            <div class="auth-actions">
+
+                <a href="register.html" class="btn btn-light">
+                    Sign Up
+                </a>
+
+            </div>
+
+        </header>
+
+        <!-- ABOUT-SIVUN PÄÄSISÄLTÖ -->
+        <main class="about-container wrap">
+
+            <!-- SIVUN OTSIKKO -->
+            <section class="about-header">
+
+                <span class="dashboard-label">
+                    ABOUT OUR PROJECT
+                </span>
+
+                <h1>About Feedback System</h1>
+
+                <p>
+                    A simple and modern platform for collecting
+                    feedback and turning ideas into improvements.
+                </p>
+
+            </section>
+
+            <!-- SOVELLUKSEN ESITTELY -->
+            <section class="about-card">
+
+                <h2>What Is Feedback System?</h2>
+
+                <p>
+                    Feedback System is a web application designed
+                    to make collecting and managing feedback easier.
+                    Users can share their experiences, rate different
+                    topics and suggest improvements.
+                </p>
+
+                <p>
+                    The application provides an administration
+                    interface for managing feedback topics and
+                    reviewing feedback results.
+                </p>
+
+            </section>
+
+            <!-- SOVELLUKSEN KÄYTTÖVAIHEET -->
+            <section class="about-section">
+
+                <h2>How It Works</h2>
+
+                <div class="about-grid">
+
+                    <!-- VAIHE 1 -->
+                    <article class="about-feature-card">
+
+                        <span class="about-step">01</span>
+
+                        <h3>Create an Account</h3>
+
+                        <p>
+                            Register and log in to access
+                            the feedback system.
+                        </p>
+
+                    </article>
+
+                    <!-- VAIHE 2 -->
+                    <article class="about-feature-card">
+
+                        <span class="about-step">02</span>
+
+                        <h3>Choose a Topic</h3>
+
+                        <p>
+                            Select the course, service or
+                            other topic you want to review.
+                        </p>
+
+                    </article>
+
+                    <!-- VAIHE 3 -->
+                    <article class="about-feature-card">
+
+                        <span class="about-step">03</span>
+
+                        <h3>Give Feedback</h3>
+
+                        <p>
+                            Choose a rating from 1 to 5
+                            and share what was good, bad
+                            and what could be improved.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- SOVELLUKSEN OMINAISUUDET -->
+            <section class="about-section">
+
+                <h2>Key Features</h2>
+
+                <div class="about-grid">
+
+                    <article class="about-feature-card">
+
+                        <h3>★ Ratings</h3>
+
+                        <p>
+                            Give clear ratings using
+                            a five-point scale.
+                        </p>
+
+                    </article>
+
+                    <article class="about-feature-card">
+
+                        <h3>✎ Written Feedback</h3>
+
+                        <p>
+                            Share positive experiences,
+                            problems and development ideas.
+                        </p>
+
+                    </article>
+
+                    <article class="about-feature-card">
+
+                        <h3>▥ Feedback Analysis</h3>
+
+                        <p>
+                            Explore feedback summaries,
+                            average ratings and rating
+                            distributions in the admin interface.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- PROJEKTISSA KÄYTETYT TEKNOLOGIAT -->
+            <section class="about-card">
+
+                <h2>Technologies</h2>
+
+                <p>
+                    Feedback System is developed using
+                    HTML, CSS and JavaScript for the frontend.
+                    The planned backend uses Python and Flask,
+                    with SQLite as the relational database.
+                </p>
+
+                <div class="about-tech-list">
+
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>SQLite</span>
+
+                </div>
+
+            </section>
+
+            <!-- PROJEKTIN TIEDOT -->
+            <section class="about-card about-project-info">
+
+                <h2>About the Project</h2>
+
+                <p>
+                    Feedback System is a student project
+                    developed in 2026 as part of web
+                    application studies at Häme University
+                    of Applied Sciences (HAMK).
+                </p>
+
+                <p>
+                    The project focuses on web development,
+                    relational databases, responsive design
+                    and practical software development.
+                </p>
+
+                <!-- Ilmoitus nykyisestä kehitysvaiheesta. -->
+                <p class="about-development-note">
+                    The application is currently under development.
+                    Some features are demonstrated using sample data.
+                </p>
+
+            </section>
+
+            <!-- TOIMINTOPAINIKKEET -->
+            <div class="about-actions">
+
+                <a href="register.html" class="login-submit about-primary-button">
+                    Get Started →
+                </a>
+
+                <a href="index.html" class="btn btn-outline">
+                    Back to Home
+                </a>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

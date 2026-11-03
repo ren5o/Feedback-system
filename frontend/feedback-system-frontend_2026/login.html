@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Määrittää sivuston merkistön, jotta erikoismerkit näkyvät oikein. -->
+    <meta charset="UTF-8">
+
+    <!-- Tekee sivusta responsiivisen eri näyttökokoihin. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Määrittää selaimen välilehdellä näkyvän otsikon. -->
+    <title>Login – Feedback System</title>
+
+    <!-- Liittää CSS-tiedoston, joka määrittää sivun ulkoasun. -->
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="static/js/main.js" defer></script>
+</head>
+
+<body>
+
+<!-- SIVUN PÄÄKONTTI -->
+<!-- Sisältää kirjautumissivun taustan ja muut elementit. -->
+<div class="landing">
+
+    <!-- NAVIGAATIOVALIKKO -->
+    <!-- Sisältää sivuston nimen ja linkit muihin sivuihin. -->
+    <header class="site-header wrap">
+
+        <!-- Sivuston nimi toimii linkkinä etusivulle. -->
+        <a class="brand" href="index.html">Feedback System</a>
+
+        <button
+            type="button"
+            class="mobile-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="main-navigation">
+            ☰
+        </button>
+
+        <!-- NAVIGOINTILINKIT -->
+        <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
+
+            <!-- Linkki etusivulle. -->
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="dashboard.html">Feedback</a>
+
+            <a href="admin.html">Admin</a>
+
+        </nav>
+    </header>
+
+    <!-- KIRJAUTUMISSIVUN PÄÄSISÄLTÖ -->
+    <!-- Keskittää kirjautumiskortin sivulle. -->
+    <main class="login-container">
+
+        <!-- KIRJAUTUMISKORTTI -->
+        <!-- Sisältää kirjautumislomakkeen ja rekisteröitymislinkin. -->
+        <div class="login-card">
+
+            <!-- Kirjautumissivun otsikko ja ohjeteksti. -->
+            <h1>Welcome Back!</h1>
+            <p>Log in to share your feedback.</p>
+
+            <!-- KIRJAUTUMISLOMAKE -->
+            <!-- Käyttäjä voi syöttää käyttäjänimen ja salasanan. -->
+            <!-- Varsinainen kirjautuminen toteutetaan myöhemmin Flask-backendissä. -->
+            <form id="login-form">
+
+                <!-- KÄYTTÄJÄNIMIKENTTÄ -->
+                <div class="form-group">
+
+                    <!-- Kentän otsikko. -->
+                    <label for="username">Username</label>
+
+                    <!-- Käyttäjänimen syöttökenttä. -->
+                    <!-- required estää tyhjän kentän lähettämisen. -->
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <!-- SALASANAKENTTÄ -->
+                <div class="form-group">
+
+                    <!-- Kentän otsikko. -->
+                    <label for="password">Password</label>
+
+                    <!-- Salasanan syöttökenttä. -->
+                    <!-- type="password" piilottaa kirjoitetut merkit. -->
+                    <!-- autocomplete auttaa selainta tunnistamaan salasanakentän. -->
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <!-- KIRJAUTUMISPAINIKE -->
+                <!-- Lähettää lomakkeen, kun backend-toiminnallisuus on yhdistetty. -->
+                <button type="submit" class="login-submit">
+                    Log In
+                </button>
+
+            </form>
+
+            <!-- REKISTERÖITYMISLINKKI -->
+            <!-- Ohjaa uuden käyttäjän rekisteröitymissivulle. -->
+            <p class="register-link">
+                Don't have an account?
+                <a href="register.html">Register here</a>
+            </p>
+
+        </div>
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT-TIEDOSTO -->
+<!-- Sisältää sivuston mahdolliset interaktiiviset toiminnot. -->
+<script src="static/js/main.js"></script>
+
+</body>
+</html>

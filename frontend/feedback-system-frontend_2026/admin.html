@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Sivuston merkistö ja responsiivisuus. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Selaimen välilehdellä näkyvä otsikko. -->
+    <title>Admin Dashboard – Feedback System</title>
+
+    <!-- Sovelluksen yhteiset CSS-tyylit. -->
+    <link rel="stylesheet" href="static/css/style.css">
+
+    <!-- Sovelluksen JavaScript-toiminnot. -->
+    <script src="static/js/main.js" defer></script>
+</head>
+
+<body>
+
+<div class="landing">
+
+    <!-- Koristeelliset tausta-aallot. -->
+    <div class="wave"></div>
+    <div class="wave second"></div>
+
+    <!-- SIVUSTON NAVIGAATIO -->
+    <header class="site-header wrap">
+
+        <!-- Sivuston nimi. -->
+        <a class="brand" href="index.html">
+            Feedback System
+        </a>
+
+        <!-- Mobiilivalikon painike. -->
+        <button
+            type="button"
+            class="mobile-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="admin-navigation">
+            ☰
+        </button>
+
+        <!-- Ylläpitäjän navigaatiolinkit. -->
+        <nav
+            class="nav-links"
+            id="admin-navigation"
+            aria-label="Admin navigation">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="dashboard.html">Feedback</a>
+
+            <a
+                class="active"
+                href="admin.html"
+                aria-current="page">
+                Admin
+            </a>
+
+            <a href="manage_topics.html">Manage Topics</a>
+
+            <a href="feedback_results.html">Results</a>
+
+        </nav>
+
+        <!-- Uloskirjautumisen esikatselulinkki. -->
+        <!-- Varsinainen uloskirjautuminen toteutetaan Flaskissa. -->
+        <div class="auth-actions">
+            <a class="btn btn-outline" href="login.html">
+                Log Out
+            </a>
+        </div>
+
+    </header>
+
+    <!-- YLLÄPITÄJÄN PÄÄSISÄLTÖ -->
+    <main class="admin-container wrap">
+
+        <!-- ADMIN DASHBOARDIN OTSIKKO -->
+        <section class="admin-header">
+
+            <span class="dashboard-label">
+                ADMINISTRATION
+            </span>
+
+            <h1>Admin Dashboard</h1>
+
+            <p>
+                Manage feedback topics and monitor user feedback.
+            </p>
+
+            <!-- Ilmoittaa, että sivulla näkyy esimerkkitietoja. -->
+            <p class="admin-demo-notice">
+                Demo preview – statistics are example data.
+            </p>
+
+        </section>
+
+        <!-- TILASTOKORTIT -->
+        <!-- Arvot korvataan myöhemmin tietokannasta haetuilla tiedoilla. -->
+        <section
+            class="admin-stats"
+            aria-label="Feedback statistics">
+
+            <!-- KORTTI 1: PALAUTTEIDEN KOKONAISMÄÄRÄ -->
+            <article class="stat-card">
+
+                <div class="stat-icon" aria-hidden="true">
+                    💬
+                </div>
+
+                <p>Total Feedback</p>
+
+                <h2>128</h2>
+
+                <span>Submitted feedback</span>
+
+            </article>
+
+            <!-- KORTTI 2: KESKIARVO -->
+            <article class="stat-card">
+
+                <div class="stat-icon" aria-hidden="true">
+                    ⭐
+                </div>
+
+                <p>Average Rating</p>
+
+                <h2>4.2 / 5</h2>
+
+                <span>Average feedback score</span>
+
+            </article>
+
+            <!-- KORTTI 3: AKTIIVISET AIHEET -->
+            <article class="stat-card">
+
+                <div class="stat-icon" aria-hidden="true">
+                    📚
+                </div>
+
+                <p>Active Topics</p>
+
+                <h2>3</h2>
+
+                <span>Available feedback topics</span>
+
+            </article>
+
+        </section>
+
+        <!-- YLLÄPITÄJÄN TOIMINNOT -->
+        <section class="admin-section">
+
+            <div class="section-heading">
+                <h2>Quick Actions</h2>
+
+                <p>
+                    Manage topics and explore feedback results.
+                </p>
+            </div>
+
+            <div class="admin-actions-grid">
+
+                <!-- AIHEIDEN HALLINTA -->
+                <article class="admin-action-card">
+
+                    <div class="action-icon" aria-hidden="true">
+                        📁
+                    </div>
+
+                    <h3>Manage Topics</h3>
+
+                    <p>
+                        Add, edit and manage
+                        available feedback topics.
+                    </p>
+
+                    <a
+                        class="topic-button"
+                        href="manage_topics.html">
+                        Manage Topics →
+                    </a>
+
+                </article>
+
+                <!-- PALAUTTEIDEN TULOKSET -->
+                <article class="admin-action-card">
+
+                    <div class="action-icon" aria-hidden="true">
+                        📊
+                    </div>
+
+                    <h3>Feedback Results</h3>
+
+                    <p>
+                        View ratings, comments
+                        and feedback statistics.
+                    </p>
+
+                    <a
+                        class="topic-button"
+                        href="feedback_results.html">
+                        View Results →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- VIIMEISIMMÄT PALAUTTEET -->
+        <section class="admin-section">
+
+            <div class="section-heading">
+
+                <h2>Recent Feedback</h2>
+
+                <p>
+                    Latest feedback submitted by users.
+                </p>
+
+            </div>
+
+            <!-- Taulukko sijoitetaan vieritettävään säiliöön mobiilikäyttöä varten. -->
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <caption class="visually-hidden">
+                        Example recent feedback
+                    </caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Topic</th>
+                            <th scope="col">Rating</th>
+                            <th scope="col">Comment</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <!-- Esimerkkipalaute 1 -->
+                        <tr>
+                            <td>Course Feedback</td>
+                            <td>
+                                <span class="rating-badge">
+                                    ★ 5/5
+                                </span>
+                            </td>
+                            <td>Great learning experience!</td>
+                            <td>01.11.2026</td>
+                        </tr>
+
+                        <!-- Esimerkkipalaute 2 -->
+                        <tr>
+                            <td>Website Feedback</td>
+                            <td>
+                                <span class="rating-badge">
+                                    ★ 4/5
+                                </span>
+                            </td>
+                            <td>Easy to navigate.</td>
+                            <td>02.11.2026</td>
+                        </tr>
+
+                        <!-- Esimerkkipalaute 3 -->
+                        <tr>
+                            <td>Event Feedback</td>
+                            <td>
+                                <span class="rating-badge">
+                                    ★ 3/5
+                                </span>
+                            </td>
+                            <td>Good event, but more time was needed.</td>
+                            <td>03.11.2026</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

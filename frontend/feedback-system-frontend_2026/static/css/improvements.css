@@ -1,0 +1,106 @@
+/* ==================================================
+   FEEDBACK SYSTEM 2026
+   KÄYTTÖLIITTYMÄN PARANNUKSET
+   ================================================== */
+
+/* ==================================================
+   1. HOME – SUUREMMAT TEKSTIT
+   ================================================== */
+
+/* Suurentaa etusivun pääotsikkoa. */
+.hero h1 {
+    font-size: clamp(3.5rem, 6.5vw, 6.5rem);
+}
+
+/* Suurentaa etusivun esittelytekstiä. */
+.hero p {
+    font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+}
+
+/* Suurentaa ominaisuuksien otsikoita. */
+.feature h2 {
+    font-size: 1.9rem;
+}
+
+/* Parantaa ominaisuustekstien luettavuutta. */
+.feature p {
+    font-size: 1.1rem;
+}
+
+/* ==================================================
+   2. ADMIN DASHBOARD – SUUREMMAT TEKSTIT
+   ================================================== */
+
+/* Suurentaa ylläpitäjän pääotsikkoa. */
+.admin-header h1 {
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+}
+
+.admin-header p {
+    font-size: 1.15rem;
+}
+
+/* Suurentaa sisältöosioiden otsikoita. */
+.admin-section h2 {
+    font-size: 2rem;
+}
+
+/* Suurentaa toimintokorttien tekstejä. */
+.admin-action-card h3 {
+    font-size: 1.65rem;
+}
+
+.admin-action-card p,
+.admin-table th,
+.admin-table td {
+    font-size: 1.05rem;
+}
+
+/* ==================================================
+   3. MANAGE TOPICS – SUUREMMAT TEKSTIT
+   ================================================== */
+
+/* Suurentaa aiheiden hallintasivun pääotsikkoa. */
+.manage-header h1 {
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+}
+
+.manage-header p {
+    font-size: 1.15rem;
+}
+
+/* Suurentaa lomakekorttien otsikoita. */
+.manage-card h2 {
+    font-size: 2rem;
+}
+
+/* Parantaa kuvausten, kenttien ja taulukon luettavuutta. */
+.manage-description,
+.manage-card .form-group label,
+.manage-card .admin-table th,
+.manage-card .admin-table td {
+    font-size: 1.05rem;
+}
+
+/* ==================================================
+   4. MOBIILINÄKYMÄ
+   ================================================== */
+
+@media (max-width: 680px) {
+
+    /* Pitää etusivun otsikon sopivana puhelimella. */
+    .hero h1 {
+        font-size: clamp(2.8rem, 11vw, 4.5rem);
+    }
+
+    /* Sovittaa ylläpitosivujen otsikot puhelimen näytölle. */
+    .admin-header h1,
+    .manage-header h1 {
+        font-size: 2.3rem;
+    }
+
+    .admin-section h2,
+    .manage-card h2 {
+        font-size: 1.65rem;
+    }
+}
