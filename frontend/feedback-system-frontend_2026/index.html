@@ -9,13 +9,14 @@
     <title>Feedback System – Home</title>
 
     <!-- Sivuston yhteiset perustyylit. -->
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="static/css/style.css">
 
     <!-- Fonttikokojen ja ulkoasun parannukset. -->
-    <link rel="stylesheet" href="../static/css/improvements.css">
+    <link rel="stylesheet" href="static/css/improvements.css">
 
     <!-- Sivuston yhteinen JavaScript. -->
-    <script src="../static/js/main.js" defer></script>
+    <script src="static/js/main.js" defer></script>
+    <script src="static/js/language.js" defer></script>
 </head>
 
 <body>
@@ -53,8 +54,18 @@
                 <a href="admin.html">Admin</a>
             </nav>
 
-            <!-- Kirjautumis- ja rekisteröitymispainikkeet. -->
+            <!-- Kirjautumis-, rekisteröitymis- ja teemapainikkeet. -->
             <div class="auth-actions">
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Switch to light mode"
+                    title="Change theme"
+                >
+                    ☀️
+                </button>
+
                 <a href="login.html" class="btn btn-outline">Log In</a>
                 <a href="register.html" class="btn btn-light">Register</a>
             </div>
@@ -93,7 +104,7 @@
                 <!-- Etusivun kuvitus. -->
                 <img
                     class="hero-art"
-                    src="../static/images/feedback-illustration.svg"
+                    src="static/images/feedback-illustration.svg"
                     alt="Five-star review and feedback illustration"
                 >
 

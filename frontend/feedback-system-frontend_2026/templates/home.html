@@ -7,6 +7,7 @@
   <title>Feedback System – Home</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/language.js') }}" defer></script>
 </head>
 <body>
   <div class="landing" id="home">
@@ -21,6 +22,7 @@
         <a href="{{ url_for('login') }}">Admin</a>
       </nav>
       <div class="auth-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" title="Change theme">☀️</button>
         <a class="btn btn-outline" href="{{ url_for('login') }}">Log in</a>
         <a class="btn btn-light" href="{{ url_for('register') }}">Register</a>
       </div>
