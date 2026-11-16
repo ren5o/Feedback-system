@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give Feedback | Feedback System</title>
+
+    <!-- Yhteiset tyylit -->
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/improvements.css">
+
+    <!-- Yhteiset toiminnot -->
+    <script src="static/js/main.js" defer></script>
+    <script src="static/js/language.js" defer></script>
+</head>
+
+<body>
+    <div class="landing">
+
+        <!-- Taustan koristeet -->
+        <div class="wave" aria-hidden="true"></div>
+        <div class="wave second" aria-hidden="true"></div>
+
+        <!-- Navigaatio -->
+        <header class="site-header wrap">
+            <a class="brand" href="index.html">Feedback System</a>
+
+            <button class="mobile-toggle" type="button"
+                    aria-label="Open menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="dashboard.html" class="active" aria-current="page">Feedback</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+
+            <div class="auth-actions">
+                <a href="index.html" class="btn btn-outline">Log Out</a>
+            </div>
+        </header>
+
+        <main class="feedback-container">
+
+            <!-- Sivun otsikko -->
+            <div class="feedback-heading">
+                <span class="dashboard-label">SHARE YOUR EXPERIENCE</span>
+
+                <h1>Give Feedback</h1>
+
+                <p>Your opinion matters. Tell us what you think!</p>
+            </div>
+
+            <!-- Palautelomake -->
+            <section class="feedback-card">
+
+                <form id="feedback-form">
+
+                    <!-- Palautteen aihe -->
+                    <div class="form-group">
+                        <label for="feedback-topic">Feedback Topic</label>
+
+                        <select
+                            id="feedback-topic"
+                            name="topic"
+                            aria-describedby="feedback-topic-hint"
+                            required
+                        >
+                            <option value="">Select a topic</option>
+                            <optgroup label="Course Feedback" data-category="course">
+                                <option value="course-content">Course Content</option>
+                                <option value="teaching-quality">Teaching Quality</option>
+                                <option value="learning-materials">Learning Materials</option>
+                                <option value="assignments-exams">Assignments and Exams</option>
+                                <option value="course-organization">Course Organization</option>
+                            </optgroup>
+                            <optgroup label="Website Feedback" data-category="website">
+                                <option value="website-design">Website Design</option>
+                                <option value="navigation">Navigation</option>
+                                <option value="website-performance">Website Performance</option>
+                                <option value="accessibility">Accessibility</option>
+                                <option value="technical-issues">Technical Issues</option>
+                            </optgroup>
+                            <optgroup label="Event Feedback" data-category="event">
+                                <option value="event-organization">Event Organization</option>
+                                <option value="event-content">Event Content</option>
+                                <option value="speakers-presentations">Speakers and Presentations</option>
+                                <option value="event-facilities">Event Facilities</option>
+                                <option value="overall-experience">Overall Experience</option>
+                            </optgroup>
+                        </select>
+                        <p id="feedback-topic-hint" class="feedback-topic-hint">
+                            Choose the area you would like to give feedback about.
+                        </p>
+                    </div>
+
+                    <!-- Tähtiarviointi -->
+                    <fieldset class="rating-section">
+
+                        <legend>Overall Rating</legend>
+
+                        <p class="rating-description">
+                            How would you rate your experience?
+                        </p>
+
+                        <div class="rating-options">
+
+                            <label class="rating-option">
+                                <input type="radio" name="rating" value="1" required>
+                                <span aria-hidden="true">★</span>
+                                <small>1</small>
+                            </label>
+
+                            <label class="rating-option">
+                                <input type="radio" name="rating" value="2">
+                                <span aria-hidden="true">★</span>
+                                <small>2</small>
+                            </label>
+
+                            <label class="rating-option">
+                                <input type="radio" name="rating" value="3">
+                                <span aria-hidden="true">★</span>
+                                <small>3</small>
+                            </label>
+
+                            <label class="rating-option">
+                                <input type="radio" name="rating" value="4">
+                                <span aria-hidden="true">★</span>
+                                <small>4</small>
+                            </label>
+
+                            <label class="rating-option">
+                                <input type="radio" name="rating" value="5">
+                                <span aria-hidden="true">★</span>
+                                <small>5</small>
+                            </label>
+
+                        </div>
+
+                        <p id="rating-message" aria-live="polite">
+                            Select a rating from 1 to 5.
+                        </p>
+
+                    </fieldset>
+
+                    <!-- Positiivinen palaute -->
+                    <div class="form-group">
+                        <label for="feedback-good">What was good?</label>
+
+                        <textarea
+                            id="feedback-good"
+                            name="good"
+                            rows="4"
+                            placeholder="Tell us what you liked..."
+                        ></textarea>
+                    </div>
+
+                    <!-- Negatiivinen palaute -->
+                    <div class="form-group">
+                        <label for="feedback-bad">What was bad?</label>
+
+                        <textarea
+                            id="feedback-bad"
+                            name="bad"
+                            rows="4"
+                            placeholder="Tell us what could have been better..."
+                        ></textarea>
+                    </div>
+
+                    <!-- Kehitysehdotukset -->
+                    <div class="form-group">
+                        <label for="feedback-improve">
+                            What could be improved?
+                        </label>
+
+                        <textarea
+                            id="feedback-improve"
+                            name="improve"
+                            rows="4"
+                            placeholder="Share your ideas for improvement..."
+                        ></textarea>
+                    </div>
+
+                    <!-- Painikkeet -->
+                    <div class="feedback-actions">
+
+                        <button type="submit" class="login-submit">
+                            Submit Feedback →
+                        </button>
+
+                        <a href="dashboard.html" class="btn btn-outline">
+                            Cancel / Back
+                        </a>
+
+                    </div>
+
+                    <p
+                        id="feedback-status"
+                        class="feedback-status"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Lomakkeen väliaikaiset testitoiminnot -->
+    <script>
+        // Valitsee aiheen Dashboardista tulleen linkin perusteella.
+        const params = new URLSearchParams(window.location.search);
+        const selectedCategory = params.get("category") || params.get("topic");
+        const topicSelect = document.getElementById("feedback-topic");
+        const categories = ["course", "website", "event"];
+
+        topicSelect.querySelectorAll("optgroup[data-category]").forEach((group) => {
+            group.hidden = categories.includes(selectedCategory)
+                && group.dataset.category !== selectedCategory;
+        });
+
+        // Näyttää käyttäjän valitseman arvosanan.
+        const ratingInputs = document.querySelectorAll('input[name="rating"]');
+        const ratingMessage = document.getElementById("rating-message");
+
+        ratingInputs.forEach((input) => {
+            input.addEventListener("change", () => {
+                ratingMessage.textContent = `Selected rating: ${input.value} / 5`;
+            });
+        });
+
+        // Estää testivaiheessa lomakkeen lähettämisen tyhjään osoitteeseen.
+        // Tietojen tallennus lisätään myöhemmin Flask-taustajärjestelmään.
+        document.getElementById("feedback-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            document.getElementById("feedback-status").textContent =
+                "Form validated. Saving feedback requires the backend connection.";
+        });
+    </script>
+</body>
+</html>
