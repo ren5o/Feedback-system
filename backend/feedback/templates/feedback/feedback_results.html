@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,25 +8,25 @@
     <meta name="description" content="View feedback results and rating statistics.">
     <title>Feedback Results – Feedback System</title>
     <!-- Käytetään projektin yhteistä CSS- ja JavaScript-tiedostoa. -->
-    <link rel="stylesheet" href="static/css/style.css">
-    <script src="static/js/main.js" defer></script>
-    <script src="static/js/language.js" defer></script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/language.js' %}" defer></script>
 </head>
 <body>
 <div class="landing">
     <!-- Sivuston tutut tausta-aallot. -->
     <div class="wave"></div><div class="wave second"></div>
     <header class="site-header wrap">
-        <a class="brand" href="index.html">Feedback System</a>
+        <a class="brand" href="{% url 'home' %}">Feedback System</a>
         <!-- Mobiilivalikko avataan main.js-tiedoston yhteisellä toiminnolla. -->
         <button class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="results-navigation">☰</button>
         <nav class="nav-links" id="results-navigation" aria-label="Admin navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="dashboard.html">Feedback</a>
-            <a class="active" href="admin.html">Admin</a>
-            <a href="manage_topics.html">Manage Topics</a>
-            <a href="feedback_results.html">Results</a>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'dashboard' %}">Feedback</a>
+            <a class="active" href="{% url 'admin_dashboard' %}">Admin</a>
+            <a href="{% url 'manage_topics' %}">Manage Topics</a>
+            <a href="{% url 'results' %}">Results</a>
         </nav>
         <!-- Tämä on vain esikatselulinkki, ei oikea uloskirjautuminen. -->
         <div class="auth-actions"><a class="btn btn-outline" href="login.html">Log Out</a></div>
@@ -88,7 +89,7 @@
             </div>
             <div id="results-comments" class="results-comments" aria-live="polite"></div>
         </section>
-        <div class="results-back"><a class="btn btn-outline" href="admin.html">← Back to Admin</a></div>
+        <div class="results-back"><a class="btn btn-outline" href="{% url 'admin_dashboard' %}">← Back to Admin</a></div>
     </main>
 </div>
 </body>

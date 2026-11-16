@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,11 +11,11 @@
     <title data-i18n="pageTitle">About – Feedback System</title>
 
     <!-- Sovelluksen yhteinen CSS-tiedosto. -->
-    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
     <!-- Sovelluksen yhteinen JavaScript-tiedosto. -->
-    <script src="static/js/main.js" defer></script>
-    <script src="static/js/language.js" defer></script>
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/language.js' %}" defer></script>
 </head>
 
 <body>
@@ -40,7 +41,7 @@
                     <button type="button" class="language-option" data-language="cs" lang="cs" aria-label="Čeština" aria-pressed="false" title="Čeština">🇨🇿</button>
                 </div>
 
-                <a class="brand" href="index.html">Feedback System</a>
+                <a class="brand" href="{% url 'home' %}">Feedback System</a>
 
                 <button
                     type="button"
@@ -59,10 +60,10 @@
                 id="about-navigation"
                 aria-label="Main navigation"
                 data-i18n-aria="mainNavigation">
-                <a href="index.html" data-i18n="home">Home</a>
-                <a href="about.html" class="active" aria-current="page" data-i18n="about">About</a>
-                <a href="dashboard.html" data-i18n="feedback">Feedback</a>
-                <a href="admin.html" data-i18n="admin">Admin</a>
+                <a href="{% url 'home' %}" data-i18n="home">Home</a>
+                <a href="{% url 'about' %}" class="active" aria-current="page" data-i18n="about">About</a>
+                <a href="{% url 'dashboard' %}" data-i18n="feedback">Feedback</a>
+                <a href="{% url 'admin_dashboard' %}" data-i18n="admin">Admin</a>
             </nav>
 
         </header>
@@ -263,7 +264,7 @@
                     Get Started →
                 </a>
 
-                <a href="index.html" class="btn btn-outline" data-i18n="backHome">
+                <a href="{% url 'home' %}" class="btn btn-outline" data-i18n="backHome">
                     Back to Home
                 </a>
 

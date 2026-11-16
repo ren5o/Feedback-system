@@ -31,7 +31,7 @@
         <!-- Sivuston navigaatio. -->
         <header class="site-header wrap">
 
-            <a class="brand" href="index.html">Feedback System</a>
+            <a class="brand" href="{% url 'home' %}">Feedback System</a>
 
             <!-- Mobiilivalikon painike. -->
             <button
@@ -49,10 +49,10 @@
                 id="main-navigation"
                 aria-label="Main navigation"
             >
-                <a href="index.html" class="active" aria-current="page">Home</a>
-                <a href="about.html">About</a>
-                <a href="dashboard.html">Feedback</a>
-                <a href="admin.html">Admin</a>
+                <a href="{% url 'home' %}" class="active" aria-current="page">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'dashboard' %}">Feedback</a>
+                <a href="{% url 'admin_dashboard' %}">Admin</a>
             </nav>
 
             <!-- Kirjautumis-, rekisteröitymis- ja teemapainikkeet. -->

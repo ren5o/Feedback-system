@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,9 +13,9 @@
     <title>Login – Feedback System</title>
 
     <!-- Liittää CSS-tiedoston, joka määrittää sivun ulkoasun. -->
-    <link rel="stylesheet" href="static/css/style.css">
-    <script src="static/js/main.js" defer></script>
-    <script src="static/js/language.js" defer></script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/language.js' %}" defer></script>
 </head>
 
 <body>
@@ -28,7 +29,7 @@
     <header class="site-header wrap">
 
         <!-- Sivuston nimi toimii linkkinä etusivulle. -->
-        <a class="brand" href="index.html">Feedback System</a>
+        <a class="brand" href="{% url 'home' %}">Feedback System</a>
 
         <button
             type="button"
@@ -43,13 +44,13 @@
         <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
 
             <!-- Linkki etusivulle. -->
-            <a href="index.html">Home</a>
+            <a href="{% url 'home' %}">Home</a>
 
-            <a href="about.html">About</a>
+            <a href="{% url 'about' %}">About</a>
 
-            <a href="dashboard.html">Feedback</a>
+            <a href="{% url 'dashboard' %}">Feedback</a>
 
-            <a href="admin.html">Admin</a>
+            <a href="{% url 'admin_dashboard' %}">Admin</a>
 
         </nav>
     </header>

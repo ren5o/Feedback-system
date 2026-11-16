@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,11 +11,11 @@
     <title>Manage Topics – Feedback System</title>
 
     <!-- Sovelluksen yhteinen CSS-tiedosto. -->
-    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
     <!-- Sovelluksen JavaScript-tiedosto. -->
-    <script src="static/js/main.js" defer></script>
-    <script src="static/js/language.js" defer></script>
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/language.js' %}" defer></script>
 </head>
 
 <body>
@@ -30,7 +31,7 @@
         <header class="site-header wrap">
 
             <!-- Sivuston nimi ja linkki etusivulle. -->
-            <a class="brand" href="index.html">
+            <a class="brand" href="{% url 'home' %}">
                 Feedback System
             </a>
 
@@ -50,22 +51,22 @@
                 id="topics-navigation"
                 aria-label="Admin navigation">
 
-                <a href="index.html">Home</a>
+                <a href="{% url 'home' %}">Home</a>
 
-                <a href="about.html">About</a>
+                <a href="{% url 'about' %}">About</a>
 
-                <a href="dashboard.html">Feedback</a>
+                <a href="{% url 'dashboard' %}">Feedback</a>
 
-                <a href="admin.html">Admin</a>
+                <a href="{% url 'admin_dashboard' %}">Admin</a>
 
                 <a
-                    href="manage_topics.html"
+                    href="{% url 'manage_topics' %}"
                     class="active"
                     aria-current="page">
                     Manage Topics
                 </a>
 
-                <a href="feedback_results.html">
+                <a href="{% url 'results' %}">
                     Results
                 </a>
 
@@ -255,7 +256,7 @@
             <!-- PALUULINKKI YLLÄPITÄJÄN ETUSIVULLE -->
             <div class="manage-back">
 
-                <a href="admin.html" class="btn btn-outline">
+                <a href="{% url 'admin_dashboard' %}" class="btn btn-outline">
                     ← Back to Admin
                 </a>
 
