@@ -21,3 +21,6 @@ def manage_topics(request):
 
 def results(request):
     return render(request, "feedback/feedback_results.html")
+
+def login(request):
+    return render(request, "feedback/login.html")
