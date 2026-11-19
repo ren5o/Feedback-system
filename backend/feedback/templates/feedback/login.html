@@ -70,7 +70,9 @@
             <!-- KIRJAUTUMISLOMAKE -->
             <!-- Käyttäjä voi syöttää käyttäjänimen ja salasanan. -->
             <!-- Varsinainen kirjautuminen toteutetaan myöhemmin Flask-backendissä. -->
-            <form id="login-form">
+            <form id="login-form" method="post" action="{% url 'login' %}">
+
+                {% csrf_token %}
 
                 <!-- KÄYTTÄJÄNIMIKENTTÄ -->
                 <div class="form-group">
@@ -115,13 +117,17 @@
                     Log In
                 </button>
 
+                {% if error_message %}
+                    <p class="form-error" role="alert">{{ error_message }}</p>
+                {% endif %}
+
             </form>
 
             <!-- REKISTERÖITYMISLINKKI -->
             <!-- Ohjaa uuden käyttäjän rekisteröitymissivulle. -->
             <p class="register-link">
                 Don't have an account?
-                <a href="register.html">Register here</a>
+                <a href="{% url 'register' %}">Register here</a>
             </p>
 
         </div>

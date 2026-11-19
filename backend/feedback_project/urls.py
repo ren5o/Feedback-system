@@ -12,4 +12,6 @@ urlpatterns = [
     path("staff/topics/", views.manage_topics, name="manage_topics"),
     path("staff/results/", views.results, name="results"),
     path("login/", views.login, name="login"),
+    path("logout/", views.logout, name="logout"),
+    path("register/", views.register, name="register"),
 ]

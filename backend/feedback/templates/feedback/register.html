@@ -78,7 +78,9 @@
 
                 <!-- REKISTERÖITYMISLOMAKE -->
                 <!-- Varsinainen käyttäjätilin luonti toteutetaan Flask-backendissä. -->
-                <form id="register-form">
+                <form id="register-form" method="post" action="{% url 'register' %}">
+
+                    {% csrf_token %}
 
                     <!-- KÄYTTÄJÄNIMI -->
                     <div class="form-group">
@@ -146,7 +148,7 @@
                         class="form-error"
                         role="alert"
                         aria-live="polite"
-                    ></p>
+                    >{{ error_message }}</p>
 
                     <!-- REKISTERÖITYMISPAINIKE -->
                     <button type="submit" class="login-submit">
@@ -162,7 +164,7 @@
 
                     Already have an account?
 
-                    <a href="login.html">
+                    <a href="{% url 'login' %}">
                         Log in here
                     </a>
 

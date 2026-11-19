@@ -57,7 +57,9 @@
             <!-- Palautelomake -->
             <section class="feedback-card">
 
-                <form id="feedback-form">
+                <form id="feedback-form" method="post" action="{% url 'feedback' %}">
+
+                    {% csrf_token %}
 
                     <!-- Palautteen aihe -->
                     <div class="form-group">
@@ -202,7 +204,7 @@
                         class="feedback-status"
                         role="status"
                         aria-live="polite"
-                    ></p>
+                    >{{ success_message }}{{ error_message }}</p>
 
                 </form>
 
@@ -236,12 +238,6 @@
 
         // Estää testivaiheessa lomakkeen lähettämisen tyhjään osoitteeseen.
         // Tietojen tallennus lisätään myöhemmin Flask-taustajärjestelmään.
-        document.getElementById("feedback-form").addEventListener("submit", (event) => {
-            event.preventDefault();
-
-            document.getElementById("feedback-status").textContent =
-                "Form validated. Saving feedback requires the backend connection.";
-        });
     </script>
 </body>
 </html>

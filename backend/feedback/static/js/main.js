@@ -36,7 +36,7 @@ if (registerForm) {
             // Näytetään käyttäjälle virheilmoitus.
             errorMessage.textContent = "Passwords do not match!";
 
-        } else {
+        } else if (false) {
 
             // Backend ei ole vielä käytössä, joten estetään lähetys.
             event.preventDefault();
