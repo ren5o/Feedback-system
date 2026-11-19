@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Määrittää sivuston merkistön. -->
+    <meta charset="UTF-8">
+
+    <!-- Mahdollistaa responsiivisen ulkoasun eri näyttökokoihin. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Selaimen välilehdellä näkyvä otsikko. -->
+    <title>Register – Feedback System</title>
+
+    <!-- Liittää sivuston yhteisen CSS-tiedoston. -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Lataa JavaScript-toiminnot HTML:n käsittelyn jälkeen. -->
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/language.js' %}" defer></script>
+</head>
+
+<body>
+
+    <!-- SIVUN PÄÄSÄILIÖ -->
+    <!-- Käyttää samaa taustatyyliä kuin etusivu. -->
+    <div class="landing">
+
+        <!-- TAUSTAN AALTOEFEKTIT -->
+        <div class="wave"></div>
+        <div class="wave second"></div>
+
+        <!-- SIVUSTON NAVIGAATIO -->
+        <header class="site-header wrap">
+
+            <!-- Sivuston nimi toimii linkkinä etusivulle. -->
+            <a class="brand" href="{% url 'home' %}">
+                Feedback System
+            </a>
+
+            <!-- Navigointilinkit. -->
+            <button
+                type="button"
+                class="mobile-toggle"
+                aria-label="Open menu"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
+
+                <a href="{% url 'home' %}">Home</a>
+
+                <a href="{% url 'about' %}">About</a>
+
+                <a href="{% url 'dashboard' %}">Feedback</a>
+
+                <a href="{% url 'admin_dashboard' %}">Admin</a>
+
+            </nav>
+
+        </header>
+
+        <!-- REKISTERÖITYMISSIVUN PÄÄSISÄLTÖ -->
+        <!-- Keskittää rekisteröitymislomakkeen sivulle. -->
+        <main class="login-container">
+
+            <!-- REKISTERÖITYMISKORTTI -->
+            <div class="login-card">
+
+                <!-- Sivun otsikko ja kuvaus. -->
+                <h1>Create Account</h1>
+
+                <p>
+                    Join Feedback System and share your experience.
+                </p>
+
+                <!-- REKISTERÖITYMISLOMAKE -->
+                <!-- Varsinainen käyttäjätilin luonti toteutetaan Flask-backendissä. -->
+                <form id="register-form" method="post" action="{% url 'register' %}">
+
+                    {% csrf_token %}
+
+                    <!-- KÄYTTÄJÄNIMI -->
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Choose a username"
+                            autocomplete="username"
+                            minlength="3"
+                            maxlength="50"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- SALASANA -->
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- SALASANAN VAHVISTUS -->
+                    <!-- Käyttäjän on kirjoitettava sama salasana uudelleen. -->
+                    <div class="form-group">
+
+                        <label for="confirm-password">
+                            Confirm Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirm-password"
+                            name="confirm_password"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- VIRHEILMOITUS -->
+                    <!-- JavaScript näyttää tähän mahdolliset tarkistusvirheet. -->
+                    <p
+                        id="register-error"
+                        class="form-error"
+                        role="alert"
+                        aria-live="polite"
+                    >{{ error_message }}</p>
+
+                    <!-- REKISTERÖITYMISPAINIKE -->
+                    <button type="submit" class="login-submit">
+
+                        Create Account
+
+                    </button>
+
+                </form>
+
+                <!-- LINKKI KIRJAUTUMISSIVULLE -->
+                <p class="register-link">
+
+                    Already have an account?
+
+                    <a href="{% url 'login' %}">
+                        Log in here
+                    </a>
+
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

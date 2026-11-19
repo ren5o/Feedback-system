@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Sivun perustiedot ja mobiilinäkymä. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View feedback results and rating statistics.">
+    <title>Feedback Results – Feedback System</title>
+    <!-- Käytetään projektin yhteistä CSS- ja JavaScript-tiedostoa. -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/language.js' %}" defer></script>
+</head>
+<body>
+<div class="landing">
+    <!-- Sivuston tutut tausta-aallot. -->
+    <div class="wave"></div><div class="wave second"></div>
+    <header class="site-header wrap">
+        <a class="brand" href="{% url 'home' %}">Feedback System</a>
+        <!-- Mobiilivalikko avataan main.js-tiedoston yhteisellä toiminnolla. -->
+        <button class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="results-navigation">☰</button>
+        <nav class="nav-links" id="results-navigation" aria-label="Admin navigation">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'dashboard' %}">Feedback</a>
+            <a class="active" href="{% url 'admin_dashboard' %}">Admin</a>
+            <a href="{% url 'manage_topics' %}">Manage Topics</a>
+            <a href="{% url 'results' %}">Results</a>
+        </nav>
+        <!-- Tämä on vain esikatselulinkki, ei oikea uloskirjautuminen. -->
+        <div class="auth-actions"><a class="btn btn-outline" href="login.html">Log Out</a></div>
+    </header>
+
+    <main class="results-container wrap">
+        <!-- Otsikko ja merkintä esimerkkitiedoista. -->
+        <div class="results-heading">
+            <span class="dashboard-label">ADMINISTRATION</span>
+            <h1>Feedback Results</h1>
+            <p>Explore feedback ratings and comments by topic.</p>
+            <p class="results-demo-notice">Demo preview – example feedback, not database results.</p>
+        </div>
+
+        <!-- Aihekohtainen suodatin. -->
+        <section class="results-panel" aria-labelledby="results-filter-title">
+            <div class="results-filter-row">
+                <div>
+                    <h2 id="results-filter-title">Filter Results</h2>
+                    <p>Choose a topic to view its feedback.</p>
+                </div>
+                <div class="results-filter-control">
+                    <label for="results-topic">Feedback Topic</label>
+                    <select id="results-topic">
+                        <option value="all">All Topics</option>
+                        <option value="course">Course Feedback</option>
+                        <option value="teacher">Teacher Feedback</option>
+                        <option value="website">Website Feedback</option>
+                        <option value="materials">Learning Materials</option>
+                        <option value="classroom">Classroom Environment</option>
+                        <option value="services">Student Services</option>
+                        <option value="online">Online Learning</option>
+                        <option value="facilities">School Facilities</option>
+                        <option value="event">Event Feedback</option>
+                        <option value="general">General Feedback</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Yhteenvetokortit päivittyvät suodattimen mukaisesti. -->
+        <section class="results-stats" aria-label="Feedback summary">
+            <article class="results-stat"><span class="results-stat-icon" aria-hidden="true">💬</span><h2>Total Feedback</h2><strong id="results-total">0</strong><p>Submitted reviews</p></article>
+            <article class="results-stat"><span class="results-stat-icon" aria-hidden="true">★</span><h2>Average Rating</h2><strong id="results-average">–</strong><p>Out of 5 stars</p></article>
+            <article class="results-stat"><span class="results-stat-icon" aria-hidden="true">📁</span><h2>Topics with Feedback</h2><strong id="results-topics">0</strong><p>Different topics</p></article>
+        </section>
+
+        <!-- Arvosanajakauma toteutetaan saavutettavana HTML/CSS-pylväskaaviona. -->
+        <section class="results-panel" aria-labelledby="results-distribution-title">
+            <h2 id="results-distribution-title">Rating Distribution</h2>
+            <p class="results-muted">Number of feedback entries for each rating.</p>
+            <div id="results-chart" class="results-chart" aria-label="Distribution of ratings 1 to 5"></div>
+        </section>
+
+        <!-- Jokainen palaute näyttää kaikki kolme kirjallista vastausta. -->
+        <section class="results-panel" aria-labelledby="results-comments-title">
+            <div class="results-section-heading">
+                <div><h2 id="results-comments-title">Feedback Comments</h2><p class="results-muted">What went well, what went badly and improvement ideas.</p></div>
+                <span id="results-count-label" class="results-pill">0 reviews</span>
+            </div>
+            <div id="results-comments" class="results-comments" aria-live="polite"></div>
+        </section>
+        <div class="results-back"><a class="btn btn-outline" href="{% url 'admin_dashboard' %}">← Back to Admin</a></div>
+    </main>
+</div>
+</body>
+</html>

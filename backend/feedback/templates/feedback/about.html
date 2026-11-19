@@ -1,0 +1,278 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Määrittää sivun merkistön ja responsiivisuuden. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Selaimen välilehdellä näkyvä otsikko. -->
+    <title data-i18n="pageTitle">About – Feedback System</title>
+
+    <!-- Sovelluksen yhteinen CSS-tiedosto. -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Sovelluksen yhteinen JavaScript-tiedosto. -->
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/language.js' %}" defer></script>
+</head>
+
+<body>
+
+    <!-- SIVUSTON PÄÄSÄILIÖ -->
+    <div class="landing">
+
+        <!-- Taustan koristeelliset aallot. -->
+        <div class="wave"></div>
+        <div class="wave second"></div>
+
+        <!-- NAVIGAATIOVALIKKO -->
+        <header class="site-header about-site-header wrap">
+
+            <div class="about-header-top">
+
+                <div class="language-switcher" role="group" aria-label="Choose language" data-i18n-aria="chooseLanguage">
+                    <button type="button" class="language-option" data-language="en" lang="en" aria-label="English" aria-pressed="true" title="English">🇬🇧</button>
+                    <button type="button" class="language-option" data-language="fi" lang="fi" aria-label="Suomi" aria-pressed="false" title="Suomi">🇫🇮</button>
+                    <button type="button" class="language-option" data-language="sv" lang="sv" aria-label="Svenska" aria-pressed="false" title="Svenska">🇸🇪</button>
+                    <button type="button" class="language-option" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="false" title="Русский">🇷🇺</button>
+                    <button type="button" class="language-option" data-language="de" lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch">🇩🇪</button>
+                    <button type="button" class="language-option" data-language="cs" lang="cs" aria-label="Čeština" aria-pressed="false" title="Čeština">🇨🇿</button>
+                </div>
+
+                <a class="brand" href="{% url 'home' %}">Feedback System</a>
+
+                <button
+                    type="button"
+                    class="mobile-toggle"
+                    aria-label="Open menu"
+                    data-i18n-aria="openMenu"
+                    aria-expanded="false"
+                    aria-controls="about-navigation">
+                    ☰
+                </button>
+
+            </div>
+
+            <nav
+                class="nav-links"
+                id="about-navigation"
+                aria-label="Main navigation"
+                data-i18n-aria="mainNavigation">
+                <a href="{% url 'home' %}" data-i18n="home">Home</a>
+                <a href="{% url 'about' %}" class="active" aria-current="page" data-i18n="about">About</a>
+                <a href="{% url 'dashboard' %}" data-i18n="feedback">Feedback</a>
+                <a href="{% url 'admin_dashboard' %}" data-i18n="admin">Admin</a>
+            </nav>
+
+        </header>
+
+        <!-- ABOUT-SIVUN PÄÄSISÄLTÖ -->
+        <main class="about-container wrap">
+
+            <!-- SIVUN OTSIKKO -->
+            <section class="about-header">
+
+                <span class="dashboard-label">
+                    <span data-i18n="projectLabel">ABOUT OUR PROJECT</span>
+                </span>
+
+                <h1 data-i18n="aboutTitle">About Feedback System</h1>
+
+                <p data-i18n="aboutIntro">
+                    A simple and modern platform for collecting
+                    feedback and turning ideas into improvements.
+                </p>
+
+            </section>
+
+            <!-- SOVELLUKSEN ESITTELY -->
+            <section class="about-card">
+
+                <h2 data-i18n="whatIsTitle">What Is Feedback System?</h2>
+
+                <p data-i18n="whatIsFirst">
+                    Feedback System is a web application designed
+                    to make collecting and managing feedback easier.
+                    Users can share their experiences, rate different
+                    topics and suggest improvements.
+                </p>
+
+                <p data-i18n="whatIsSecond">
+                    The application provides an administration
+                    interface for managing feedback topics and
+                    reviewing feedback results.
+                </p>
+
+            </section>
+
+            <!-- SOVELLUKSEN KÄYTTÖVAIHEET -->
+            <section class="about-section">
+
+                <h2 data-i18n="howItWorks">How It Works</h2>
+
+                <div class="about-grid">
+
+                    <!-- VAIHE 1 -->
+                    <article class="about-feature-card">
+
+                        <span class="about-step">01</span>
+
+                        <h3 data-i18n="stepOneTitle">Create an Account</h3>
+
+                        <p data-i18n="stepOneText">
+                            Register and log in to access
+                            the feedback system.
+                        </p>
+
+                    </article>
+
+                    <!-- VAIHE 2 -->
+                    <article class="about-feature-card">
+
+                        <span class="about-step">02</span>
+
+                        <h3 data-i18n="stepTwoTitle">Choose a Topic</h3>
+
+                        <p data-i18n="stepTwoText">
+                            Select the course, service or
+                            other topic you want to review.
+                        </p>
+
+                    </article>
+
+                    <!-- VAIHE 3 -->
+                    <article class="about-feature-card">
+
+                        <span class="about-step">03</span>
+
+                        <h3 data-i18n="stepThreeTitle">Give Feedback</h3>
+
+                        <p data-i18n="stepThreeText">
+                            Choose a rating from 1 to 5
+                            and share what was good, bad
+                            and what could be improved.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- SOVELLUKSEN OMINAISUUDET -->
+            <section class="about-section">
+
+                <h2 data-i18n="keyFeatures">Key Features</h2>
+
+                <div class="about-grid">
+
+                    <article class="about-feature-card">
+
+                        <h3 data-i18n="ratingsTitle">★ Ratings</h3>
+
+                        <p data-i18n="ratingsText">
+                            Give clear ratings using
+                            a five-point scale.
+                        </p>
+
+                    </article>
+
+                    <article class="about-feature-card">
+
+                        <h3 data-i18n="writtenTitle">✎ Written Feedback</h3>
+
+                        <p data-i18n="writtenText">
+                            Share positive experiences,
+                            problems and development ideas.
+                        </p>
+
+                    </article>
+
+                    <article class="about-feature-card">
+
+                        <h3 data-i18n="analysisTitle">▥ Feedback Analysis</h3>
+
+                        <p data-i18n="analysisText">
+                            Explore feedback summaries,
+                            average ratings and rating
+                            distributions in the admin interface.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- PROJEKTISSA KÄYTETYT TEKNOLOGIAT -->
+            <section class="about-card">
+
+                <h2 data-i18n="technologies">Technologies</h2>
+
+                <p data-i18n="technologiesText">
+                    Feedback System is developed using
+                    HTML, CSS and JavaScript for the frontend.
+                    The planned backend uses Python and Flask,
+                    with SQLite as the relational database.
+                </p>
+
+                <div class="about-tech-list">
+
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>SQLite</span>
+
+                </div>
+
+            </section>
+
+            <!-- PROJEKTIN TIEDOT -->
+            <section class="about-card about-project-info">
+
+                <h2 data-i18n="projectInfoTitle">About the Project</h2>
+
+                <p data-i18n="projectInfoFirst">
+                    Feedback System is a student project
+                    developed in 2026 as part of web
+                    application studies at Häme University
+                    of Applied Sciences (HAMK).
+                </p>
+
+                <p data-i18n="projectInfoSecond">
+                    The project focuses on web development,
+                    relational databases, responsive design
+                    and practical software development.
+                </p>
+
+                <!-- Ilmoitus nykyisestä kehitysvaiheesta. -->
+                <p class="about-development-note" data-i18n="developmentNote">
+                    The application is currently under development.
+                    Some features are demonstrated using sample data.
+                </p>
+
+            </section>
+
+            <!-- TOIMINTOPAINIKKEET -->
+            <div class="about-actions">
+
+                <a href="register.html" class="login-submit about-primary-button" data-i18n="getStarted">
+                    Get Started →
+                </a>
+
+                <a href="{% url 'home' %}" class="btn btn-outline" data-i18n="backHome">
+                    Back to Home
+                </a>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
