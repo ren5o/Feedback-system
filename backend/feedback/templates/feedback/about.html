@@ -13,6 +13,9 @@
     <!-- Sovelluksen yhteinen CSS-tiedosto. -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
+    <!-- Fonttikokojen ja ulkoasun parannukset. -->
+    <link rel="stylesheet" href="{% static 'css/improvements.css' %}">
+
     <!-- Sovelluksen yhteinen JavaScript-tiedosto. -->
     <script src="{% static 'js/main.js' %}" defer></script>
     <script src="{% static 'js/language.js' %}" defer></script>
@@ -33,12 +36,12 @@
             <div class="about-header-top">
 
                 <div class="language-switcher" role="group" aria-label="Choose language" data-i18n-aria="chooseLanguage">
-                    <button type="button" class="language-option" data-language="en" lang="en" aria-label="English" aria-pressed="true" title="English">🇬🇧</button>
-                    <button type="button" class="language-option" data-language="fi" lang="fi" aria-label="Suomi" aria-pressed="false" title="Suomi">🇫🇮</button>
-                    <button type="button" class="language-option" data-language="sv" lang="sv" aria-label="Svenska" aria-pressed="false" title="Svenska">🇸🇪</button>
-                    <button type="button" class="language-option" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="false" title="Русский">🇷🇺</button>
-                    <button type="button" class="language-option" data-language="de" lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch">🇩🇪</button>
-                    <button type="button" class="language-option" data-language="cs" lang="cs" aria-label="Čeština" aria-pressed="false" title="Čeština">🇨🇿</button>
+                    <button type="button" class="language-option" data-language="en" lang="en" aria-label="English" aria-pressed="true" title="English"><span class="language-flag" aria-hidden="true"></span></button>
+                    <button type="button" class="language-option" data-language="fi" lang="fi" aria-label="Suomi" aria-pressed="false" title="Suomi"><span class="language-flag" aria-hidden="true"></span></button>
+                    <button type="button" class="language-option" data-language="sv" lang="sv" aria-label="Svenska" aria-pressed="false" title="Svenska"><span class="language-flag" aria-hidden="true"></span></button>
+                    <button type="button" class="language-option" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="false" title="Русский"><span class="language-flag" aria-hidden="true"></span></button>
+                    <button type="button" class="language-option" data-language="de" lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch"><span class="language-flag" aria-hidden="true"></span></button>
+                    <button type="button" class="language-option" data-language="cs" lang="cs" aria-label="Čeština" aria-pressed="false" title="Čeština"><span class="language-flag" aria-hidden="true"></span></button>
                 </div>
 
                 <a class="brand" href="{% url 'home' %}">Feedback System</a>
