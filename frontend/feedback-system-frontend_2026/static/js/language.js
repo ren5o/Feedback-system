@@ -231,13 +231,59 @@
     };
 
     const languageNames = [
-        ["en", "English", "🇬🇧"],
-        ["fi", "Suomi", "🇫🇮"],
-        ["sv", "Svenska", "🇸🇪"],
-        ["ru", "Русский", "🇷🇺"],
-        ["de", "Deutsch", "🇩🇪"],
-        ["cs", "Čeština", "🇨🇿"]
+        ["en", "English"],
+        ["fi", "Suomi"],
+        ["sv", "Svenska"],
+        ["ru", "Русский"],
+        ["de", "Deutsch"],
+        ["cs", "Čeština"]
     ];
+
+    const languageFlags = {
+        en: `<svg class="language-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false" role="presentation">
+                <clipPath id="language-flag-en-clip"><path d="M15 10h15v10zv10h-15zh-15v-10zv-10h15z"/></clipPath>
+                <rect width="30" height="20" fill="#012169"/>
+                <path d="M0 0l30 20M30 0L0 20" stroke="#ffffff" stroke-width="4"/>
+                <path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="2.7" clip-path="url(#language-flag-en-clip)"/>
+                <path d="M15 0v20M0 10h30" stroke="#ffffff" stroke-width="6.7"/>
+                <path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="4"/>
+            </svg>`,
+        fi: `<svg class="language-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false" role="presentation">
+                <rect width="30" height="20" fill="#ffffff"/>
+                <rect x="8.25" width="5.5" height="20" fill="#002f6c"/>
+                <rect y="7.25" width="30" height="5.5" fill="#002f6c"/>
+            </svg>`,
+        sv: `<svg class="language-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false" role="presentation">
+                <rect width="30" height="20" fill="#006aa7"/>
+                <rect x="8.5" width="4" height="20" fill="#fecc00"/>
+                <rect y="8" width="30" height="4" fill="#fecc00"/>
+            </svg>`,
+        ru: `<svg class="language-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false" role="presentation">
+                <rect width="30" height="6.667" fill="#ffffff"/>
+                <rect y="6.667" width="30" height="6.667" fill="#0039a6"/>
+                <rect y="13.333" width="30" height="6.667" fill="#d52b1e"/>
+            </svg>`,
+        de: `<svg class="language-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false" role="presentation">
+                <rect width="30" height="6.667" fill="#000000"/>
+                <rect y="6.667" width="30" height="6.667" fill="#dd0000"/>
+                <rect y="13.333" width="30" height="6.667" fill="#ffce00"/>
+            </svg>`,
+        cs: `<svg class="language-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false" role="presentation">
+                <rect width="30" height="10" fill="#ffffff"/>
+                <rect y="10" width="30" height="10" fill="#d7141a"/>
+                <path d="M0 0l15 10L0 20z" fill="#11457e"/>
+            </svg>`
+    };
+
+    function renderLanguageFlag(button, code) {
+        const flag = languageFlags[code];
+        if (!flag || button.dataset.flagRendered === code) {
+            return;
+        }
+        button.innerHTML = flag;
+        button.dataset.flagRendered = code;
+    }
+
     const languageIndexes = { fi: 1, sv: 2, ru: 3, de: 4, cs: 5 };
     const textTranslations = {};
 
@@ -514,7 +560,7 @@
             switcher.dataset.i18nAria = "chooseLanguage";
         }
 
-        languageNames.forEach(([code, name, flag]) => {
+        languageNames.forEach(([code, name]) => {
             if (switcher.querySelector(`[data-language="${code}"]`)) {
                 return;
             }
@@ -526,8 +572,12 @@
             button.setAttribute("aria-label", name);
             button.title = name;
             button.setAttribute("aria-pressed", "false");
-            button.textContent = flag;
+            renderLanguageFlag(button, code);
             switcher.appendChild(button);
+        });
+
+        switcher.querySelectorAll(".language-option").forEach(button => {
+            renderLanguageFlag(button, button.dataset.language);
         });
 
         const nav = header.querySelector(".nav-links");
