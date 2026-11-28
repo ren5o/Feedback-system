@@ -7,16 +7,126 @@
 
 /* 1. YLEISET ASETUKSET */
 
+/* =========================================================
+   TEEMAVÄRIT
+   Kaikki teeman värit on koottu kahteen osioon: tumma teema
+   (oletus) ja vaalea teema.
+   ========================================================= */
+
+/* ---------- DARK MODE – oletusteema ---------- */
+
 :root {
+    /* Perusvärit */
     --white: #fffaf7;
     --cream: #fff0e7;
     --orange: #ff922f;
     --pink: #ff4d6d;
-    --violet: #2920a1;
     --dark: #100c40;
+
+    /* Läpinäkyvät pinnat ja tekstit */
     --muted: rgba(255, 255, 255, 0.85);
     --glass: rgba(255, 255, 255, 0.12);
     --glass-border: rgba(255, 255, 255, 0.25);
+
+    /* Korostusvärit */
+    --accent-strong: #ffb347;
+    --accent-text: #ffd08a;
+    --accent-number: #ffad33;
+    --accent-count: #ffcb88;
+    --accent-step: #ffbd72;
+    --accent-chip: #ffe0ae;
+    --accent-label: #ffffff;
+
+    /* Reunat, taustat ja varjot */
+    --focus-ring: #ffbd72;
+    --card-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
+    --table-border: rgba(255, 255, 255, 0.2);
+    --table-hover: rgba(255, 255, 255, 0.07);
+    --track-bg: rgba(255, 255, 255, 0.18);
+    --scroll-track: rgba(255, 255, 255, 0.15);
+    --outline-border: #ffffff;
+    --outline-color: #ffffff;
+    --outline-shadow: none;
+    --outline-hover-border: #ffffff;
+    --outline-hover-bg: rgba(255, 255, 255, 0.12);
+    --toggle-hover: rgba(255, 255, 255, 0.22);
+    --toggle-hover-border: var(--glass-border);
+
+    /* Etusivun tausta ja koristeet */
+    --landing-bg:
+        radial-gradient(
+            ellipse at 90% 40%,
+            rgba(170, 35, 190, 0.38),
+            transparent 45%
+        ),
+        linear-gradient(
+            120deg,
+            #3823aa 0%,
+            #2821a1 42%,
+            #211b87 74%,
+            #4b1aa8 100%
+        );
+    --landing-glow-opacity: 1;
+    --wave-opacity: 0.8;
+    --wave-secondary-opacity: 0.7;
+}
+
+/* ---------- LIGHT MODE ---------- */
+
+:root[data-theme="light"] {
+    /* Perusvärit */
+    --white: #211b3c;
+    --cream: #fff3e8;
+    --orange: #ff922f;
+    --pink: #ff4d6d;
+    --dark: #f5f3fb;
+
+    /* Läpinäkyvät pinnat ja tekstit */
+    --muted: rgba(33, 27, 60, 0.78);
+    --glass: rgba(255, 255, 255, 0.76);
+    --glass-border: rgba(55, 42, 105, 0.2);
+
+    /* Korostusvärit – vaalealla pohjalla tummempi oranssi
+       (tekstikäytössä tummempi sävy pitää kontrastin riittävänä). */
+    --accent-strong: #c46805;
+    --accent-text: #ff922f;
+    --accent-number: #e68c33;
+    --accent-count: #e68c33;
+    --accent-step: #e68c33;
+    --accent-chip: #e68c33;
+    --accent-label: #c56703;
+
+    /* Reunat, taustat ja varjot */
+    --focus-ring: #ffbd72;
+    --card-shadow: 0 12px 35px rgba(40, 30, 80, 0.09);
+    --table-border: rgba(55, 42, 105, 0.18);
+    --table-hover: rgba(55, 42, 105, 0.06);
+    --track-bg: rgba(55, 42, 105, 0.12);
+    --scroll-track: rgba(55, 42, 105, 0.1);
+    --outline-border: rgba(55, 42, 105, 0.28);
+    --outline-color: #211b3c;
+    --outline-shadow: 0 4px 14px rgba(40, 30, 80, 0.1);
+    --outline-hover-border: rgba(55, 42, 105, 0.38);
+    --outline-hover-bg: rgba(55, 42, 105, 0.08);
+    --toggle-hover: rgba(55, 42, 105, 0.08);
+    --toggle-hover-border: rgba(55, 42, 105, 0.38);
+
+    /* Etusivun tausta ja koristeet */
+    --landing-bg:
+        radial-gradient(
+            ellipse at 90% 40%,
+            rgba(218, 179, 255, 0.45),
+            transparent 48%
+        ),
+        linear-gradient(
+            120deg,
+            #f5edff 0%,
+            #e9eaff 45%,
+            #f5e9f4 100%
+        );
+    --landing-glow-opacity: 0.18;
+    --wave-opacity: 0.12;
+    --wave-secondary-opacity: 0.08;
 }
 
 *,
@@ -58,7 +168,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: 3px solid #ffbd72;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
 }
 
@@ -91,19 +201,7 @@ textarea:focus-visible {
     min-height: 100vh;
     overflow: hidden;
 
-    background:
-        radial-gradient(
-            ellipse at 90% 40%,
-            rgba(170, 35, 190, 0.38),
-            transparent 45%
-        ),
-        linear-gradient(
-            120deg,
-            #3823aa 0%,
-            #2821a1 42%,
-            #211b87 74%,
-            #4b1aa8 100%
-        );
+    background: var(--landing-bg);
     background-size: 140% 140%, 100% 100%;
     background-position: 0% 50%, 0 0;
     animation: background-drift 22s ease-in-out infinite alternate;
@@ -126,6 +224,8 @@ textarea:focus-visible {
         rgba(240, 55, 160, 0.7) 60%,
         transparent 80%
     );
+
+    opacity: var(--landing-glow-opacity);
 
     clip-path: polygon(
         0 75%,
@@ -164,7 +264,7 @@ textarea:focus-visible {
 
     border-radius: 50% 50% 0 0;
     transform: rotate(-5deg);
-    opacity: 0.8;
+    opacity: var(--wave-opacity);
 }
 
 .wave.second {
@@ -179,7 +279,7 @@ textarea:focus-visible {
         #5128b7
     );
 
-    opacity: 0.7;
+    opacity: var(--wave-secondary-opacity);
 }
 
 @keyframes background-drift {
@@ -190,7 +290,7 @@ textarea:focus-visible {
 
 @keyframes glow-drift {
     to {
-        opacity: 0.85;
+        opacity: calc(var(--landing-glow-opacity) * 0.85);
         transform: translate3d(-2%, 1%, 0) scale(1.02);
     }
 }
@@ -343,11 +443,12 @@ textarea:focus-visible {
     min-width: 44px;
     min-height: 44px;
 
-    border: 1px solid white;
+    border: 1px solid var(--outline-border);
     border-radius: 12px;
 
     background: transparent;
-    color: white;
+    color: var(--outline-color);
+    box-shadow: var(--outline-shadow);
 
     font-size: 24px;
 }
@@ -385,8 +486,10 @@ textarea:focus-visible {
 }
 
 .btn-outline {
+    border-color: var(--outline-border);
     background: transparent;
-    color: white;
+    color: var(--outline-color);
+    box-shadow: var(--outline-shadow);
 }
 
 .btn:hover {
@@ -394,7 +497,8 @@ textarea:focus-visible {
 }
 
 .btn-outline:hover {
-    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--outline-hover-border);
+    background: var(--outline-hover-bg);
 }
 
 .login-submit,
@@ -413,7 +517,7 @@ textarea:focus-visible {
     background: linear-gradient(
         90deg,
         #ff8a00,
-        #ff4d6d
+        var(--pink)
     );
 
     color: white;
@@ -442,7 +546,7 @@ textarea:focus-visible {
     display: inline-block;
     margin-bottom: 14px;
 
-    color: #ffb347;
+    color: var(--accent-strong);
 
     font-size: 12px;
     font-weight: 700;
@@ -465,7 +569,7 @@ textarea:focus-visible {
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
 
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
+    box-shadow: var(--card-shadow);
 }
 
 /* 6. ETUSIVU */
@@ -652,7 +756,7 @@ textarea:focus-visible {
 }
 
 .register-link a {
-    color: #ffd08a;
+    color: var(--accent-text);
     font-weight: 700;
 }
 
@@ -840,8 +944,8 @@ textarea:focus-visible {
     -webkit-appearance: none;
 
     background-image:
-        linear-gradient(45deg, transparent 50%, #ff922f 50%),
-        linear-gradient(135deg, #ff922f 50%, transparent 50%);
+        linear-gradient(45deg, transparent 50%, var(--orange) 50%),
+        linear-gradient(135deg, var(--orange) 50%, transparent 50%);
 
     background-position:
         calc(100% - 25px) center,
@@ -940,7 +1044,7 @@ textarea:focus-visible {
 }
 
 .feedback-card .rating-option span {
-    color: #ffad33;
+    color: var(--accent-number);
     font-size: 42px;
     line-height: 1;
 }
@@ -948,7 +1052,7 @@ textarea:focus-visible {
 .feedback-card .rating-option small {
     margin-top: 8px;
 
-    color: white;
+    color: var(--accent-label);
     font-size: 16px;
     font-weight: 700;
 }
@@ -971,7 +1075,7 @@ textarea:focus-visible {
 }
 
 .feedback-card #rating-message {
-    color: #ffd08a;
+    color: var(--accent-text);
     font-size: 15px;
     text-align: center;
 }
@@ -1059,17 +1163,6 @@ textarea:focus-visible {
     text-align: center;
 }
 
-.stat-card strong,
-.stat-card .stat-number,
-.stat-value {
-    display: block;
-    margin: 12px 0;
-
-    color: #ffb347;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-}
-
 .admin-section {
     padding: 30px;
     margin-bottom: 28px;
@@ -1143,16 +1236,16 @@ textarea:focus-visible {
 .admin-table td {
     padding: 15px;
 
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid var(--table-border);
     vertical-align: middle;
 }
 
 .admin-table th {
-    color: #ffd08a;
+    color: var(--accent-text);
 }
 
 .admin-table tbody tr:hover {
-    background: rgba(255, 255, 255, 0.07);
+    background: var(--table-hover);
 }
 
 .rating-badge {
@@ -1162,7 +1255,7 @@ textarea:focus-visible {
     border-radius: 999px;
 
     background: rgba(255, 146, 47, 0.2);
-    color: #ffd08a;
+    color: var(--accent-text);
 
     font-weight: 700;
 }
@@ -1306,7 +1399,7 @@ textarea:focus-visible {
     border-radius: 999px;
 
     background: rgba(255, 146, 47, 0.2);
-    color: #ffcb88;
+    color: var(--accent-count);
 
     font-weight: 700;
     white-space: nowrap;
@@ -1377,25 +1470,6 @@ textarea:focus-visible {
 
 /* 14. FEEDBACK RESULTS */
 
-.results-container {
-    display: grid;
-    grid-template-columns:
-        minmax(0, 0.85fr)
-        minmax(0, 1.15fr);
-
-    gap: 18px 22px;
-
-    padding-top: 20px;
-    padding-bottom: 50px;
-}
-
-.results-heading {
-    grid-column: 1 / -1;
-
-    margin: 0 auto 10px;
-    text-align: center;
-}
-
 .results-heading h1 {
     margin: 8px 0 12px;
 
@@ -1424,14 +1498,9 @@ textarea:focus-visible {
     font-size: 13px;
 }
 
-.results-panel,
 .results-stat {
     min-width: 0;
     border-radius: 23px;
-}
-
-.results-panel {
-    padding: 24px;
 }
 
 .results-panel h2 {
@@ -1488,15 +1557,7 @@ textarea:focus-visible {
     font-weight: 600;
 }
 
-/* Tilastokortit samalle riville. */
-
-.results-stats {
-    grid-column: 1 / -1;
-
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-}
+/* Tilastokortin ulkoasu. */
 
 .results-stat {
     padding: 17px 14px;
@@ -1507,7 +1568,7 @@ textarea:focus-visible {
     display: block;
     margin-bottom: 8px;
 
-    color: #ffb347;
+    color: var(--accent-strong);
     font-size: 24px;
 }
 
@@ -1519,7 +1580,7 @@ textarea:focus-visible {
 .results-stat strong {
     display: block;
 
-    color: #ffb347;
+    color: var(--accent-strong);
 
     font-family: Georgia, "Times New Roman", serif;
     font-size: 34px;
@@ -1530,69 +1591,6 @@ textarea:focus-visible {
 
     color: var(--muted);
     font-size: 13px;
-}
-
-/* Diagrammi vasemmalle ja kommentit oikealle.
-   HTML-paneelien järjestys määrittää sijainnin. */
-
-.results-container > .results-panel:nth-of-type(2) {
-    grid-column: 1;
-}
-
-.results-container > .results-panel:nth-of-type(3) {
-    grid-column: 2;
-}
-
-/* Arvosanajakauman palkit. */
-
-.results-chart,
-.results-distribution {
-    display: grid;
-    gap: 16px;
-    padding-top: 12px;
-}
-
-.results-bar-row,
-.distribution-row {
-    display: grid;
-    grid-template-columns: 60px minmax(0, 1fr) 40px;
-
-    align-items: center;
-    gap: 12px;
-}
-
-.results-bar-label {
-    color: #ffd08a;
-    font-weight: 700;
-}
-
-.results-bar-track,
-.distribution-track {
-    height: 18px;
-
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.16);
-
-    overflow: hidden;
-}
-
-.results-bar-fill,
-.distribution-fill {
-    width: 0;
-    height: 100%;
-
-    border-radius: inherit;
-
-    background: linear-gradient(
-        90deg,
-        #ff922f,
-        #ff4d6d
-    );
-}
-
-.results-bar-value {
-    text-align: right;
-    font-weight: 700;
 }
 
 /* Palautekommentit omassa vieritettävässä alueessa. */
@@ -1614,61 +1612,20 @@ textarea:focus-visible {
     border-radius: 999px;
 
     background: rgba(255, 146, 47, 0.2);
-    color: #ffd08a;
+    color: var(--accent-text);
 
     font-size: 13px;
     font-weight: 700;
     white-space: nowrap;
 }
 
-.results-comments {
-    max-height: 430px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-
-    padding-right: 10px;
-
-    scrollbar-width: thin;
-    scrollbar-color:
-        var(--orange)
-        rgba(255, 255, 255, 0.12);
-}
-
-.results-comment,
-.result-comment-card {
-    padding: 16px;
-    margin-bottom: 12px;
-
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 16px;
-
-    background: rgba(255, 255, 255, 0.08);
-}
-
-.results-comment h3,
 .result-comment-card h3 {
     margin: 0 0 12px;
-    color: #ffd08a;
+    color: var(--accent-text);
 }
 
-.results-comment p,
 .result-comment-card p {
     line-height: 1.6;
-}
-
-.results-comment-fields {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-}
-
-.results-back {
-    grid-column: 1 / -1;
-
-    display: flex;
-    justify-content: center;
-
-    margin-top: 8px;
 }
 
 /* 15. ABOUT – LYHYT JA KOMPAKTI VERSIO */
@@ -1768,7 +1725,7 @@ textarea:focus-visible {
     border-radius: 14px;
 
     background: rgba(255, 146, 47, 0.2);
-    color: #ffbd72;
+    color: var(--accent-step);
 
     font-size: 20px;
     font-weight: 700;
@@ -1787,18 +1744,6 @@ textarea:focus-visible {
     color: var(--muted);
     font-size: 15px;
     line-height: 1.7;
-}
-
-/* Key Features ja About the Project rinnakkain. */
-
-.about-compact-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.about-compact-grid .about-card {
-    margin-bottom: 0;
 }
 
 /* Teknologiatunnisteet, jos vanha About-HTML on käytössä. */
@@ -1821,7 +1766,7 @@ textarea:focus-visible {
     border-radius: 999px;
 
     background: rgba(255, 146, 47, 0.15);
-    color: #ffe0ae;
+    color: var(--accent-chip);
 
     font-size: 14px;
     font-weight: 700;
@@ -1901,24 +1846,6 @@ textarea:focus-visible {
 
     .about-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 900px) {
-
-    /* Tulossivu muuttuu yksipalstaiseksi. */
-
-    .results-container {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .results-container > .results-panel:nth-of-type(2),
-    .results-container > .results-panel:nth-of-type(3) {
-        grid-column: 1;
-    }
-
-    .results-stats {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -2220,17 +2147,8 @@ textarea:focus-visible {
 
     /* Feedback Results. */
 
-    .results-container {
-        gap: 15px;
-        padding-top: 15px;
-    }
-
     .results-heading h1 {
         font-size: 32px;
-    }
-
-    .results-stats {
-        grid-template-columns: 1fr;
     }
 
     .results-filter-row {
@@ -2241,10 +2159,6 @@ textarea:focus-visible {
     .results-filter-control {
         flex: auto;
         width: 100%;
-    }
-
-    .results-comments {
-        max-height: 380px;
     }
 
     .results-section-heading {
@@ -2266,8 +2180,7 @@ textarea:focus-visible {
         padding: 22px 20px;
     }
 
-    .about-grid,
-    .about-compact-grid {
+    .about-grid {
         grid-template-columns: 1fr;
         gap: 15px;
     }
@@ -2454,15 +2367,13 @@ textarea:focus-visible {
 }
 
 /* Arvosanajakauman palkit. */
-.results-chart,
-.results-distribution {
+.results-chart {
     display: grid;
     gap: 18px;
     padding-top: 16px;
 }
 
 /* Palkkien ja tekstien asettelu. */
-.results-bar-row,
 .distribution-row {
     display: grid;
     grid-template-columns: 65px minmax(0, 1fr) 45px;
@@ -2472,25 +2383,24 @@ textarea:focus-visible {
 }
 
 /* Palkkien tausta. */
-.results-bar-track,
 .distribution-track {
     height: 20px;
     overflow: hidden;
 
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.18);
+    background: var(--track-bg);
 }
 
 /* Täyttöpalkit. */
-.results-bar-fill,
 .distribution-fill {
+    width: 0;
     height: 100%;
     border-radius: inherit;
 
     background: linear-gradient(
         90deg,
-        #ff922f,
-        #ff4d6d
+        var(--orange),
+        var(--pink)
     );
 }
 
@@ -2498,14 +2408,14 @@ textarea:focus-visible {
 .results-comments {
     max-height: 440px;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding-right: 10px;
 
     scrollbar-width: thin;
-    scrollbar-color: #ff922f rgba(255, 255, 255, 0.15);
+    scrollbar-color: var(--orange) var(--scroll-track);
 }
 
 /* Kommenttikortit. */
-.results-comment,
 .result-comment-card {
     padding: 18px;
     margin-bottom: 12px;
@@ -2575,8 +2485,9 @@ textarea:focus-visible {
 }
 
 .theme-toggle:hover {
+    border-color: var(--toggle-hover-border);
     transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.22);
+    background: var(--toggle-hover);
 }
 
 .about-site-header .auth-actions {
@@ -2609,105 +2520,55 @@ textarea:focus-visible {
     }
 }
 
-:root[data-theme="light"] {
-    --white: #211b3c;
-    --cream: #fff3e8;
-    --dark: #f5f3fb;
-    --muted: rgba(33, 27, 60, 0.78);
-    --glass: rgba(255, 255, 255, 0.76);
-    --glass-border: rgba(55, 42, 105, 0.2);
-}
+/* ==================================================
+   LIGHT MODE – KOMPONENTTIEN YLIAJOT
+   Teemavärit itsessään määritellään tiedoston alussa.
+   ================================================== */
 
-:root[data-theme="light"] body {
-    background: var(--dark);
-    color: var(--white);
-}
-
-:root[data-theme="light"] .landing {
-    background:
-        radial-gradient(
-            ellipse at 90% 40%,
-            rgba(218, 179, 255, 0.45),
-            transparent 48%
-        ),
-        linear-gradient(
-            120deg,
-            #f5edff 0%,
-            #e9eaff 45%,
-            #f5e9f4 100%
-        );
-}
-
-:root[data-theme="light"] .landing::before {
-    opacity: 0.18;
-}
-
-:root[data-theme="light"] .wave {
-    opacity: 0.12;
-}
-
-:root[data-theme="light"] .wave.second {
-    opacity: 0.08;
-}
-
-:root[data-theme="light"] .btn-outline,
-:root[data-theme="light"] .mobile-toggle {
-    border-color: rgba(55, 42, 105, 0.45);
-    color: var(--white);
-}
-
-:root[data-theme="light"] .btn-outline:hover,
-:root[data-theme="light"] .theme-toggle:hover {
-    background: rgba(55, 42, 105, 0.1);
-}
-
-:root[data-theme="light"] .theme-toggle {
-    border-color: var(--glass-border);
-    color: var(--white);
-}
-
-:root[data-theme="light"] .dashboard-label {
-    color: #854500;
-}
-
-:root[data-theme="light"] .login-card,
-:root[data-theme="light"] .topic-card,
-:root[data-theme="light"] .feedback-card,
-:root[data-theme="light"] .stat-card,
-:root[data-theme="light"] .admin-section,
-:root[data-theme="light"] .manage-card,
-:root[data-theme="light"] .results-panel,
-:root[data-theme="light"] .results-stat,
-:root[data-theme="light"] .about-card,
-:root[data-theme="light"] .about-feature-card,
 :root[data-theme="light"] .admin-action-card,
-:root[data-theme="light"] .results-comment,
+:root[data-theme="light"] .results-panel,
 :root[data-theme="light"] .result-comment-card {
     border-color: var(--glass-border);
     background: var(--glass);
-    box-shadow: 0 12px 35px rgba(40, 30, 80, 0.09);
+    box-shadow: var(--card-shadow);
 }
 
-:root[data-theme="light"] .admin-table th,
-:root[data-theme="light"] .results-comment h3,
-:root[data-theme="light"] .result-comment-card h3 {
-    color: #714000;
+/* Aiheen nimi erottuu taulukossa muusta tekstistä. */
+:root[data-theme="light"] .admin-table td:first-child {
+    color: var(--accent-text);
 }
 
-:root[data-theme="light"] .admin-table th,
-:root[data-theme="light"] .admin-table td {
-    border-bottom-color: rgba(55, 42, 105, 0.18);
+/* ==================================================
+   LIGHT MODE – PAINIKKEIDEN KOROSTUS
+   ================================================== */
+
+:root[data-theme="light"] .btn-light {
+    border-color: transparent;
+    background: linear-gradient(
+        90deg,
+        #ff8a00,
+        var(--pink)
+    );
+
+    background-origin: border-box;
+
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(255, 92, 56, 0.28);
 }
 
-:root[data-theme="light"] .admin-table tbody tr:hover {
-    background: rgba(55, 42, 105, 0.06);
+:root[data-theme="light"] .btn-light:hover {
+    box-shadow: 0 6px 16px rgba(255, 77, 109, 0.34);
 }
 
-:root[data-theme="light"] .results-bar-track,
-:root[data-theme="light"] .distribution-track {
-    background: rgba(55, 42, 105, 0.12);
+:root[data-theme="light"] .btn-outline {
+    border-color: var(--orange);
+    background: #ffffff;
+    color: #21135a;
+    box-shadow: 0 6px 18px rgba(40, 30, 80, 0.14);
 }
 
-:root[data-theme="light"] .results-comments {
-    scrollbar-color: var(--orange) rgba(55, 42, 105, 0.1);
+:root[data-theme="light"] .btn-outline:hover {
+    border-color: #ff7a00;
+    background: #fff1e6;
+    color: #21135a;
 }

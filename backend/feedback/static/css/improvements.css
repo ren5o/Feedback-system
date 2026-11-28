@@ -297,7 +297,7 @@
     .admin-table tr {
         padding: 14px 0;
 
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        border-bottom: 1px solid var(--table-border);
     }
 
     .admin-table td {
@@ -308,7 +308,7 @@
 
     /* Aiheen nimi erottuu rivin otsikkona. */
     .admin-table td:first-child {
-        color: #ffd08a;
+        color: var(--accent-text);
         font-weight: 700;
     }
 
