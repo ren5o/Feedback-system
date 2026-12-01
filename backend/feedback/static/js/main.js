@@ -452,21 +452,8 @@ if (registerForm) {
     const commentsElement = document.getElementById("results-comments");
     const countElement = document.getElementById("results-count-label");
 
-    // Esimerkkipalautteet käyttöliittymän testaamista varten.
-    // Nämä eivät ole oikeita tietokantaan tallennettuja palautteita.
-    const feedbackItems = [
-        { topic: "course", grade: 5, good: "Clear teaching.", bad: "Nothing major.", ideas: "More exercises." },
-        { topic: "course", grade: 4, good: "Useful content.", bad: "Fast pace.", ideas: "More examples." },
-        { topic: "teacher", grade: 5, good: "Helpful teacher.", bad: "Limited time.", ideas: "More Q&A sessions." },
-        { topic: "website", grade: 3, good: "Modern design.", bad: "Navigation is confusing.", ideas: "Improve menus." },
-        { topic: "materials", grade: 4, good: "Good materials.", bad: "Some outdated files.", ideas: "Update documents." },
-        { topic: "classroom", grade: 4, good: "Comfortable environment.", bad: "Room is sometimes noisy.", ideas: "Improve sound insulation." },
-        { topic: "services", grade: 5, good: "Friendly support.", bad: "Long waiting times.", ideas: "Add online appointments." },
-        { topic: "online", grade: 4, good: "Flexible learning.", bad: "Occasional technical problems.", ideas: "Improve video quality." },
-        { topic: "facilities", grade: 4, good: "Clean facilities.", bad: "Limited study spaces.", ideas: "Add more quiet areas." },
-        { topic: "event", grade: 3, good: "Interesting event.", bad: "Crowded venue.", ideas: "Choose a larger room." },
-        { topic: "general", grade: 4, good: "Good overall experience.", bad: "Communication could improve.", ideas: "Send updates more often." }
-    ];
+    const resultsData = JSON.parse(document.getElementById("feedback-results-data").textContent);
+    const feedbackItems = resultsData.feedback;
 
     // Muodostaa yhden arvosanajakauman palkin.
     function createBar(rating, count, total) {
@@ -498,7 +485,7 @@ if (registerForm) {
         card.className = "result-comment-card";
 
         const heading = document.createElement("h3");
-        heading.textContent = item.topic + " – " + item.grade + "/5 ★";
+        heading.textContent = item.topic_name + " – " + item.grade + "/5 ★";
 
         card.appendChild(heading);
 
@@ -525,7 +512,7 @@ if (registerForm) {
 
         const filtered = selectedTopic === "all"
             ? feedbackItems
-            : feedbackItems.filter(item => item.topic === selectedTopic);
+            : feedbackItems.filter(item => String(item.topic) === selectedTopic);
 
         const total = filtered.length;
 
@@ -534,9 +521,14 @@ if (registerForm) {
             0
         );
 
-        const average = total > 0 ? (sum / total).toFixed(1) : "–";
+        const selectedStats = resultsData.topics.find(topic => String(topic.id) === selectedTopic);
+        const average = selectedTopic === "all"
+            ? (total > 0 ? (sum / total).toFixed(2) : "Ei palautteita")
+            : (selectedStats && selectedStats.average ? selectedStats.average : "Ei palautteita");
 
-        const topicCount = new Set(filtered.map(item => item.topic)).size;
+        const topicCount = selectedTopic === "all"
+            ? resultsData.topics.filter(topic => topic.total > 0).length
+            : (selectedStats && selectedStats.total > 0 ? 1 : 0);
 
         // Näytetään tilastot, jos vastaavat elementit löytyvät.
         if (totalElement) totalElement.textContent = total;
@@ -549,9 +541,9 @@ if (registerForm) {
             distributionElement.replaceChildren();
 
             for (let rating = 5; rating >= 1; rating--) {
-                const count = filtered.filter(
-                    item => item.grade === rating
-                ).length;
+                const count = selectedTopic === "all"
+                    ? filtered.filter(item => item.grade === rating).length
+                    : (selectedStats ? selectedStats.distribution[rating - 1] : 0);
 
                 distributionElement.appendChild(
                     createBar(rating, count, total)
@@ -578,6 +570,6 @@ if (registerForm) {
     // Päivitetään tulokset aina, kun käyttäjä vaihtaa aihetta.
     topicFilter.addEventListener("change", updateResults);
 
-    // Näytetään esimerkkitilastot sivun avautuessa.
+    // Näytetään tietokannasta ladatut tilastot.
     updateResults();
 })();

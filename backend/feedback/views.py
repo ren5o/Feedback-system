@@ -1,6 +1,7 @@
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
+from django.db.models import Avg, Count, Q
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
@@ -85,7 +86,46 @@ def manage_topics(request):
     return render(request, "feedback/manage_topics.html")
 
 def results(request):
-    return render(request, "feedback/feedback_results.html")
+    topics = Topic.objects.annotate(
+        average_grade=Avg("feedbacks__grade"),
+        feedback_count=Count("feedbacks"),
+        **{
+            f"grade_{grade}_count": Count(
+                "feedbacks", filter=Q(feedbacks__grade=grade)
+            )
+            for grade in range(1, 6)
+        },
+    ).order_by("category__name", "name")
+    feedback_items = list(
+        Feedback.objects.select_related("topic", "topic__category").order_by("-created_at")
+    )
+    results_data = {
+        "topics": [
+            {
+                "id": topic.pk,
+                "name": f"{topic.category.name} / {topic.name}",
+                "average": f"{topic.average_grade:.2f}" if topic.average_grade is not None else None,
+                "total": topic.feedback_count,
+                "distribution": [getattr(topic, f"grade_{grade}_count") for grade in range(1, 6)],
+            }
+            for topic in topics
+        ],
+        "feedback": [
+            {
+                "topic": item.topic_id,
+                "topic_name": f"{item.topic.category.name} / {item.topic.name}",
+                "grade": item.grade,
+                "good": item.good,
+                "bad": item.bad,
+                "ideas": item.ideas,
+            }
+            for item in feedback_items
+        ],
+    }
+    return render(
+        request, "feedback/feedback_results.html",
+        {"topics": topics, "results_data": results_data},
+    )
 
 def login(request):
     error_message = ""

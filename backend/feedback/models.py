@@ -18,6 +18,9 @@ class Topic(models.Model):
     name = models.CharField(max_length=100)
     is_active = models.BooleanField(default=True)
 
+    class Meta:
+        unique_together = (("category", "name"),)
+
     def __str__(self):
         return f"{self.category.name} / {self.name}"
 
@@ -33,6 +36,9 @@ class Feedback(models.Model):
     ideas = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     verbose_name_plural = "feedback"
+
+    class Meta:
+        unique_together = (("user", "topic"),)
 
     def __str__(self):
         return f"{self.user} – {self.topic} ({self.grade}/5)"

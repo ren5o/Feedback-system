@@ -39,7 +39,6 @@
             <span class="dashboard-label">ADMINISTRATION</span>
             <h1>Feedback Results</h1>
             <p>Explore feedback ratings and comments by topic.</p>
-            <p class="results-demo-notice">Demo preview – example feedback, not database results.</p>
         </div>
 
         <!-- Aihekohtainen suodatin. -->
@@ -53,16 +52,7 @@
                     <label for="results-topic">Feedback Topic</label>
                     <select id="results-topic">
                         <option value="all">All Topics</option>
-                        <option value="course">Course Feedback</option>
-                        <option value="teacher">Teacher Feedback</option>
-                        <option value="website">Website Feedback</option>
-                        <option value="materials">Learning Materials</option>
-                        <option value="classroom">Classroom Environment</option>
-                        <option value="services">Student Services</option>
-                        <option value="online">Online Learning</option>
-                        <option value="facilities">School Facilities</option>
-                        <option value="event">Event Feedback</option>
-                        <option value="general">General Feedback</option>
+                        {% for topic in topics %}<option value="{{ topic.pk }}">{{ topic.category.name }} / {{ topic.name }}</option>{% endfor %}
                     </select>
                 </div>
             </div>
@@ -71,7 +61,7 @@
         <!-- Yhteenvetokortit päivittyvät suodattimen mukaisesti. -->
         <section class="results-stats" aria-label="Feedback summary">
             <article class="results-stat"><span class="results-stat-icon" aria-hidden="true">💬</span><h2>Total Feedback</h2><strong id="results-total">0</strong><p>Submitted reviews</p></article>
-            <article class="results-stat"><span class="results-stat-icon" aria-hidden="true">★</span><h2>Average Rating</h2><strong id="results-average">–</strong><p>Out of 5 stars</p></article>
+            <article class="results-stat"><span class="results-stat-icon" aria-hidden="true">★</span><h2>Average Rating</h2><strong id="results-average">Ei palautteita</strong><p>Out of 5 stars</p></article>
             <article class="results-stat"><span class="results-stat-icon" aria-hidden="true">📁</span><h2>Topics with Feedback</h2><strong id="results-topics">0</strong><p>Different topics</p></article>
         </section>
 
@@ -92,6 +82,7 @@
         </section>
         <div class="results-back"><a class="btn btn-outline" href="{% url 'admin_dashboard' %}">← Back to Admin</a></div>
     </main>
+    {{ results_data|json_script:"feedback-results-data" }}
 </div>
 </body>
 </html>
