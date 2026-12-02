@@ -69,26 +69,12 @@
                             required
                         >
                             <option value="">Select a topic</option>
-                            <optgroup label="Course Feedback" data-category="course">
-                                <option value="course-content">Course Content</option>
-                                <option value="teaching-quality">Teaching Quality</option>
-                                <option value="learning-materials">Learning Materials</option>
-                                <option value="assignments-exams">Assignments and Exams</option>
-                                <option value="course-organization">Course Organization</option>
-                            </optgroup>
-                            <optgroup label="Website Feedback" data-category="website">
-                                <option value="website-design">Website Design</option>
-                                <option value="navigation">Navigation</option>
-                                <option value="website-performance">Website Performance</option>
-                                <option value="accessibility">Accessibility</option>
-                                <option value="technical-issues">Technical Issues</option>
-                            </optgroup>
-                            <optgroup label="Event Feedback" data-category="event">
-                                <option value="event-organization">Event Organization</option>
-                                <option value="event-content">Event Content</option>
-                                <option value="speakers-presentations">Speakers and Presentations</option>
-                                <option value="event-facilities">Event Facilities</option>
-                                <option value="overall-experience">Overall Experience</option>
+                            <optgroup label="Restaurant Feedback" data-category="restaurant">
+                                <option value="pippuri-pannu">Pippuri &amp; Pannu</option>
+                                <option value="kuulas-kallio">Kuulas Kallio</option>
+                                <option value="satamasilta-bistro">Satamasilta Bistro</option>
+                                <option value="metsamarja">Metsämarja</option>
+                                <option value="kultainen-kettu">Kultainen Kettu</option>
                             </optgroup>
                         </select>
                         <p id="feedback-topic-hint" class="feedback-topic-hint">
@@ -216,11 +202,12 @@
         const params = new URLSearchParams(window.location.search);
         const selectedCategory = params.get("category") || params.get("topic");
         const topicSelect = document.getElementById("feedback-topic");
-        const categories = ["course", "website", "event"];
+        const categories = ["restaurant"];
 
         topicSelect.querySelectorAll("optgroup[data-category]").forEach((group) => {
             group.hidden = categories.includes(selectedCategory)
-                && group.dataset.category !== selectedCategory;
+                && group.dataset.category !== selectedCategory
+                && group.dataset.category !== "restaurant";
         });
 
         // Näyttää käyttäjän valitseman arvosanan.
