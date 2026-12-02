@@ -13,20 +13,20 @@
    (oletus) ja vaalea teema.
    ========================================================= */
 
-/* ---------- DARK MODE – oletusteema ---------- */
+/* ---------- BLACK THEME – oletusteema ---------- */
 
 :root {
     /* Perusvärit */
-    --white: #fffaf7;
-    --cream: #fff0e7;
+    --white: #f5f5f5;
+    --cream: #ffffff;
     --orange: #ff922f;
     --pink: #ff4d6d;
-    --dark: #100c40;
+    --dark: #000000;
 
     /* Läpinäkyvät pinnat ja tekstit */
     --muted: rgba(255, 255, 255, 0.85);
-    --glass: rgba(255, 255, 255, 0.12);
-    --glass-border: rgba(255, 255, 255, 0.25);
+    --glass: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.2);
 
     /* Korostusvärit */
     --accent-strong: #ffb347;
@@ -56,15 +56,15 @@
     --landing-bg:
         radial-gradient(
             ellipse at 90% 40%,
-            rgba(170, 35, 190, 0.38),
+            rgba(70, 70, 70, 0.28),
             transparent 45%
         ),
         linear-gradient(
             120deg,
-            #3823aa 0%,
-            #2821a1 42%,
-            #211b87 74%,
-            #4b1aa8 100%
+            #202020 0%,
+            #101010 42%,
+            #050505 74%,
+            #000000 100%
         );
     --landing-glow-opacity: 1;
     --wave-opacity: 0.8;

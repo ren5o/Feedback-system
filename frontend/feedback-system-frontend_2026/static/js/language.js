@@ -624,10 +624,6 @@
 
     const languageOptions = ensureLanguageControls();
 
-    if (languageOptions.length === 0) {
-        return;
-    }
-
     const themeStorageKey = "feedback-system-theme";
     const themeButton = document.getElementById("theme-toggle");
 
