@@ -455,17 +455,11 @@ if (registerForm) {
     // Esimerkkipalautteet käyttöliittymän testaamista varten.
     // Nämä eivät ole oikeita tietokantaan tallennettuja palautteita.
     const feedbackItems = [
-        { topic: "course", grade: 5, good: "Clear teaching.", bad: "Nothing major.", ideas: "More exercises." },
-        { topic: "course", grade: 4, good: "Useful content.", bad: "Fast pace.", ideas: "More examples." },
-        { topic: "teacher", grade: 5, good: "Helpful teacher.", bad: "Limited time.", ideas: "More Q&A sessions." },
-        { topic: "website", grade: 3, good: "Modern design.", bad: "Navigation is confusing.", ideas: "Improve menus." },
-        { topic: "materials", grade: 4, good: "Good materials.", bad: "Some outdated files.", ideas: "Update documents." },
-        { topic: "classroom", grade: 4, good: "Comfortable environment.", bad: "Room is sometimes noisy.", ideas: "Improve sound insulation." },
-        { topic: "services", grade: 5, good: "Friendly support.", bad: "Long waiting times.", ideas: "Add online appointments." },
-        { topic: "online", grade: 4, good: "Flexible learning.", bad: "Occasional technical problems.", ideas: "Improve video quality." },
-        { topic: "facilities", grade: 4, good: "Clean facilities.", bad: "Limited study spaces.", ideas: "Add more quiet areas." },
-        { topic: "event", grade: 3, good: "Interesting event.", bad: "Crowded venue.", ideas: "Choose a larger room." },
-        { topic: "general", grade: 4, good: "Good overall experience.", bad: "Communication could improve.", ideas: "Send updates more often." }
+        { topic: "pippuri-pannu", grade: 5, good: "Friendly service.", bad: "The restaurant was busy.", ideas: "Add more seating." },
+        { topic: "kuulas-kallio", grade: 4, good: "Tasty food.", bad: "Waiting time was long.", ideas: "Improve order handling." },
+        { topic: "satamasilta-bistro", grade: 5, good: "Great atmosphere.", bad: "Limited menu options.", ideas: "Add seasonal dishes." },
+        { topic: "metsamarja", grade: 3, good: "Nice location.", bad: "Service was inconsistent.", ideas: "Improve staff availability." },
+        { topic: "kultainen-kettu", grade: 4, good: "Good overall experience.", bad: "The dining area was noisy.", ideas: "Improve the seating layout." }
     ];
 
     // Muodostaa yhden arvosanajakauman palkin.

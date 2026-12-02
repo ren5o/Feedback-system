@@ -23,6 +23,11 @@ FEEDBACK_TOPICS = {
     "speakers-presentations": ("Event Feedback", "Speakers and Presentations"),
     "event-facilities": ("Event Feedback", "Event Facilities"),
     "overall-experience": ("Event Feedback", "Overall Experience"),
+    "pippuri-pannu": ("Restaurant Feedback", "Pippuri & Pannu"),
+    "kuulas-kallio": ("Restaurant Feedback", "Kuulas Kallio"),
+    "satamasilta-bistro": ("Restaurant Feedback", "Satamasilta Bistro"),
+    "metsamarja": ("Restaurant Feedback", "Metsämarja"),
+    "kultainen-kettu": ("Restaurant Feedback", "Kultainen Kettu"),
 }
 
 
@@ -86,7 +91,7 @@ def manage_topics(request):
     return render(request, "feedback/manage_topics.html")
 
 def results(request):
-    topics = Topic.objects.annotate(
+    topics = Topic.objects.filter(category__name="Restaurant Feedback").annotate(
         average_grade=Avg("feedbacks__grade"),
         feedback_count=Count("feedbacks"),
         **{
