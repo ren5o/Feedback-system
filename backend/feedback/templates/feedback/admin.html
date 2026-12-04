@@ -72,12 +72,16 @@
 
         </nav>
 
-        <!-- Uloskirjautumisen esikatselulinkki. -->
-        <!-- Varsinainen uloskirjautuminen toteutetaan Flaskissa. -->
+        <!-- Uloskirjautuminen CSRF-suojatulla POST-pyynnöllä. -->
         <div class="auth-actions">
-            <a class="btn btn-outline" href="login.html">
-                Log Out
-            </a>
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline">Log Out</button>
+                </form>
+            {% else %}
+                <a class="btn btn-outline" href="{% url 'login' %}">Log In</a>
+            {% endif %}
         </div>
 
     </header>

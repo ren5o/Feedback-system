@@ -899,6 +899,19 @@ textarea:focus-visible {
     font-size: 18px;
 }
 
+/* Näyttää kenen käyttäjän nimissä palaute tallennetaan. */
+
+.feedback-author {
+    margin-top: 10px;
+
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.feedback-author strong {
+    color: var(--white);
+}
+
 .feedback-card {
     width: 100%;
     padding: 40px;

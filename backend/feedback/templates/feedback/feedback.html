@@ -39,7 +39,15 @@
             </nav>
 
             <div class="auth-actions">
-                <a href="{% url 'home' %}" class="btn btn-outline">Log Out</a>
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline">Log Out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline">Log In</a>
+                    <a href="{% url 'register' %}" class="btn btn-light">Register</a>
+                {% endif %}
             </div>
         </header>
 
@@ -52,6 +60,12 @@
                 <h1>Give Feedback</h1>
 
                 <p>Your opinion matters. Tell us what you think!</p>
+
+                {% if user.is_authenticated %}
+                    <p class="feedback-author">
+                        Giving feedback as <strong>{{ user.get_username }}</strong>
+                    </p>
+                {% endif %}
             </div>
 
             <!-- Palautelomake -->
@@ -72,17 +86,20 @@
                             required
                         >
                             <option value="">Select a topic</option>
-                            <optgroup label="Restaurant Feedback" data-category="restaurant">
-                                <option value="pippuri-pannu">Pippuri &amp; Pannu</option>
-                                <option value="kuulas-kallio">Kuulas Kallio</option>
-                                <option value="satamasilta-bistro">Satamasilta Bistro</option>
-                                <option value="metsamarja">Metsämarja</option>
-                                <option value="kultainen-kettu">Kultainen Kettu</option>
-                            </optgroup>
+                            {% for group in topic_groups %}
+                                <optgroup label="{{ group.name }}" data-category="{{ group.slug }}">
+                                    {% for topic in group.topics %}
+                                        <option value="{{ topic.slug }}"{% if form.topic.value == topic.slug %} selected{% endif %}>{{ topic.name }}</option>
+                                    {% endfor %}
+                                </optgroup>
+                            {% endfor %}
                         </select>
                         <p id="feedback-topic-hint" class="feedback-topic-hint">
                             Choose the area you would like to give feedback about.
                         </p>
+                        {% if form.topic.errors %}
+                            <p class="form-error" role="alert">{{ form.topic.errors.0 }}</p>
+                        {% endif %}
                     </div>
 
                     <!-- Tähtiarviointi -->
@@ -97,31 +114,31 @@
                         <div class="rating-options">
 
                             <label class="rating-option">
-                                <input type="radio" name="rating" value="1" required>
+                                <input type="radio" name="rating" value="1" required{% if form.rating.value|stringformat:"s" == "1" %} checked{% endif %}>
                                 <span aria-hidden="true">★</span>
                                 <small>1</small>
                             </label>
 
                             <label class="rating-option">
-                                <input type="radio" name="rating" value="2">
+                                <input type="radio" name="rating" value="2"{% if form.rating.value|stringformat:"s" == "2" %} checked{% endif %}>
                                 <span aria-hidden="true">★</span>
                                 <small>2</small>
                             </label>
 
                             <label class="rating-option">
-                                <input type="radio" name="rating" value="3">
+                                <input type="radio" name="rating" value="3"{% if form.rating.value|stringformat:"s" == "3" %} checked{% endif %}>
                                 <span aria-hidden="true">★</span>
                                 <small>3</small>
                             </label>
 
                             <label class="rating-option">
-                                <input type="radio" name="rating" value="4">
+                                <input type="radio" name="rating" value="4"{% if form.rating.value|stringformat:"s" == "4" %} checked{% endif %}>
                                 <span aria-hidden="true">★</span>
                                 <small>4</small>
                             </label>
 
                             <label class="rating-option">
-                                <input type="radio" name="rating" value="5">
+                                <input type="radio" name="rating" value="5"{% if form.rating.value|stringformat:"s" == "5" %} checked{% endif %}>
                                 <span aria-hidden="true">★</span>
                                 <small>5</small>
                             </label>
@@ -131,6 +148,10 @@
                         <p id="rating-message" aria-live="polite">
                             Select a rating from 1 to 5.
                         </p>
+
+                        {% if form.rating.errors %}
+                            <p class="form-error" role="alert">{{ form.rating.errors.0 }}</p>
+                        {% endif %}
 
                     </fieldset>
 
@@ -143,7 +164,11 @@
                             name="good"
                             rows="4"
                             placeholder="Tell us what you liked..."
-                        ></textarea>
+                        >{{ form.good.value|default_if_none:'' }}</textarea>
+
+                        {% if form.good.errors %}
+                            <p class="form-error" role="alert">{{ form.good.errors.0 }}</p>
+                        {% endif %}
                     </div>
 
                     <!-- Negatiivinen palaute -->
@@ -155,21 +180,29 @@
                             name="bad"
                             rows="4"
                             placeholder="Tell us what could have been better..."
-                        ></textarea>
+                        >{{ form.bad.value|default_if_none:'' }}</textarea>
+
+                        {% if form.bad.errors %}
+                            <p class="form-error" role="alert">{{ form.bad.errors.0 }}</p>
+                        {% endif %}
                     </div>
 
                     <!-- Kehitysehdotukset -->
                     <div class="form-group">
-                        <label for="feedback-improve">
+                        <label for="feedback-ideas">
                             What could be improved?
                         </label>
 
                         <textarea
-                            id="feedback-improve"
-                            name="improve"
+                            id="feedback-ideas"
+                            name="ideas"
                             rows="4"
                             placeholder="Share your ideas for improvement..."
-                        ></textarea>
+                        >{{ form.ideas.value|default_if_none:'' }}</textarea>
+
+                        {% if form.ideas.errors %}
+                            <p class="form-error" role="alert">{{ form.ideas.errors.0 }}</p>
+                        {% endif %}
                     </div>
 
                     <!-- Painikkeet -->
@@ -185,12 +218,20 @@
 
                     </div>
 
-                    <p
-                        id="feedback-status"
-                        class="feedback-status"
-                        role="status"
-                        aria-live="polite"
-                    >{{ success_message }}{{ error_message }}</p>
+                    {% if success_message %}
+                        <p
+                            id="feedback-status"
+                            class="feedback-status"
+                            role="status"
+                            aria-live="polite"
+                        >{{ success_message }}</p>
+                    {% endif %}
+
+                    {% if form.errors %}
+                        <p class="form-error" role="alert">
+                            Please check the form and try again.
+                        </p>
+                    {% endif %}
 
                 </form>
 
@@ -199,19 +240,35 @@
         </main>
     </div>
 
-    <!-- Lomakkeen väliaikaiset testitoiminnot -->
+    <!-- Lomakkeen aputoiminnot -->
     <script>
-        // Valitsee aiheen Dashboardista tulleen linkin perusteella.
+        // Valitsee aiheryhmän Dashboardista tulleen linkin perusteella.
         const params = new URLSearchParams(window.location.search);
-        const selectedCategory = params.get("category") || params.get("topic");
+        const selectedCategory = params.get("category");
         const topicSelect = document.getElementById("feedback-topic");
-        const categories = ["restaurant"];
+        const topicGroups = Array.from(
+            topicSelect.querySelectorAll("optgroup[data-category]")
+        );
 
-        topicSelect.querySelectorAll("optgroup[data-category]").forEach((group) => {
-            group.hidden = categories.includes(selectedCategory)
-                && group.dataset.category !== selectedCategory
-                && group.dataset.category !== "restaurant";
-        });
+        const matchingGroup = selectedCategory
+            ? topicGroups.find(
+                (group) => group.dataset.category === selectedCategory
+            )
+            : null;
+
+        if (matchingGroup) {
+            // Näytetään vain valittuun kategoriaan kuuluvat aiheet.
+            topicGroups.forEach((group) => {
+                group.hidden = group !== matchingGroup;
+            });
+
+            // Valitaan ryhmän ensimmäinen aihe valmiiksi.
+            const firstOption = matchingGroup.querySelector("option");
+
+            if (firstOption && !topicSelect.value) {
+                topicSelect.value = firstOption.value;
+            }
+        }
 
         // Näyttää käyttäjän valitseman arvosanan.
         const ratingInputs = document.querySelectorAll('input[name="rating"]');
@@ -222,9 +279,6 @@
                 ratingMessage.textContent = `Selected rating: ${input.value} / 5`;
             });
         });
-
-        // Estää testivaiheessa lomakkeen lähettämisen tyhjään osoitteeseen.
-        // Tietojen tallennus lisätään myöhemmin Flask-taustajärjestelmään.
     </script>
 </body>
 </html>

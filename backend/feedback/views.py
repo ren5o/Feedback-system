@@ -3,32 +3,12 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.db.models import Avg, Count, Q
 from django.shortcuts import redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from .models import Category, Feedback, Topic
-
-FEEDBACK_TOPICS = {
-    "course-content": ("Course Feedback", "Course Content"),
-    "teaching-quality": ("Course Feedback", "Teaching Quality"),
-    "learning-materials": ("Course Feedback", "Learning Materials"),
-    "assignments-exams": ("Course Feedback", "Assignments and Exams"),
-    "course-organization": ("Course Feedback", "Course Organization"),
-    "website-design": ("Website Feedback", "Website Design"),
-    "navigation": ("Website Feedback", "Navigation"),
-    "website-performance": ("Website Feedback", "Website Performance"),
-    "accessibility": ("Website Feedback", "Accessibility"),
-    "technical-issues": ("Website Feedback", "Technical Issues"),
-    "event-organization": ("Event Feedback", "Event Organization"),
-    "event-content": ("Event Feedback", "Event Content"),
-    "speakers-presentations": ("Event Feedback", "Speakers and Presentations"),
-    "event-facilities": ("Event Feedback", "Event Facilities"),
-    "overall-experience": ("Event Feedback", "Overall Experience"),
-    "pippuri-pannu": ("Restaurant Feedback", "Pippuri & Pannu"),
-    "kuulas-kallio": ("Restaurant Feedback", "Kuulas Kallio"),
-    "satamasilta-bistro": ("Restaurant Feedback", "Satamasilta Bistro"),
-    "metsamarja": ("Restaurant Feedback", "Metsämarja"),
-    "kultainen-kettu": ("Restaurant Feedback", "Kultainen Kettu"),
-}
+from .constants import topic_groups
+from .forms import FeedbackForm
+from .models import Feedback, Topic
 
 
 def home(request):
@@ -42,44 +22,36 @@ def dashboard(request):
 
 @login_required(login_url="login")
 def feedback_form(request):
-    error_message = ""
+    """Show the feedback form and save the submitted feedback.
+
+    Saving always records ``request.user`` as the feedback author. Login is
+    handled by Django's auth (`login_required` + `AUTH_USER_MODEL`), so a
+    custom account model or an external login can be added later without
+    changing how feedback is stored.
+    """
     success_message = ""
 
     if request.method == "POST":
-        topic_key = request.POST.get("topic", "")
-        rating_value = request.POST.get("rating", "")
-        topic_details = FEEDBACK_TOPICS.get(topic_key)
+        form = FeedbackForm(request.POST)
 
-        try:
-            grade = int(rating_value)
-        except (TypeError, ValueError):
-            grade = 0
-
-        if topic_details is None or not 1 <= grade <= 5:
-            error_message = "Please select a topic and rating from 1 to 5."
-        else:
-            category_name, topic_name = topic_details
-            category, _ = Category.objects.get_or_create(name=category_name)
-            topic, _ = Topic.objects.get_or_create(
-                category=category,
-                name=topic_name,
-                defaults={"is_active": True},
+        if form.is_valid():
+            _, created = form.save(user=request.user)
+            success_message = (
+                "Feedback saved successfully."
+                if created
+                else "Your earlier feedback for this topic was updated."
             )
-            Feedback.objects.create(
-                user=request.user,
-                topic=topic,
-                grade=grade,
-                good=request.POST.get("good", "").strip(),
-                bad=request.POST.get("bad", "").strip(),
-                ideas=request.POST.get("improve", "").strip(),
-            )
-            success_message = "Feedback saved successfully."
+            # Start again with an empty form, keeping the topic selected.
+            form = FeedbackForm(initial={"topic": form.cleaned_data["topic"]})
+    else:
+        form = FeedbackForm(initial={"topic": request.GET.get("topic", "")})
 
     return render(
         request,
         "feedback/feedback.html",
         {
-            "error_message": error_message,
+            "form": form,
+            "topic_groups": topic_groups(),
             "success_message": success_message,
         },
     )
@@ -134,6 +106,8 @@ def results(request):
 
 def login(request):
     error_message = ""
+    # `next` lets login_required send the user back to the feedback form.
+    next_url = request.POST.get("next") or request.GET.get("next", "")
 
     if request.method == "POST":
         username = request.POST.get("username", "")
@@ -142,6 +116,15 @@ def login(request):
 
         if user is not None:
             auth_login(request, user)
+
+            # Only redirect to a local, safe address.
+            if next_url and url_has_allowed_host_and_scheme(
+                next_url,
+                allowed_hosts={request.get_host()},
+                require_https=request.is_secure(),
+            ):
+                return redirect(next_url)
+
             return redirect("home")
 
         error_message = "Invalid username or password."
@@ -149,7 +132,7 @@ def login(request):
     return render(
         request,
         "feedback/login.html",
-        {"error_message": error_message},
+        {"error_message": error_message, "next_url": next_url},
     )
 
 

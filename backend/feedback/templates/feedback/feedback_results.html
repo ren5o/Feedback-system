@@ -29,8 +29,14 @@
             <a href="{% url 'manage_topics' %}">Manage Topics</a>
             <a href="{% url 'results' %}">Results</a>
         </nav>
-        <!-- Tämä on vain esikatselulinkki, ei oikea uloskirjautuminen. -->
-        <div class="auth-actions"><a class="btn btn-outline" href="login.html">Log Out</a></div>
+        <!-- Uloskirjautuminen CSRF-suojatulla POST-pyynnöllä. -->
+        <div class="auth-actions">
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="btn btn-outline">Log Out</button></form>
+            {% else %}
+                <a class="btn btn-outline" href="{% url 'login' %}">Log In</a>
+            {% endif %}
+        </div>
     </header>
 
     <main class="results-container wrap">

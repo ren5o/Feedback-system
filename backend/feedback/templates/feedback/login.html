@@ -70,12 +70,16 @@
             <h1>Welcome Back!</h1>
             <p>Log in to share your feedback.</p>
 
-            <!-- KIRJAUTUMISLOMAKE -->
-            <!-- Käyttäjä voi syöttää käyttäjänimen ja salasanan. -->
-            <!-- Varsinainen kirjautuminen toteutetaan myöhemmin Flask-backendissä. -->
+            <!-- Kirjautumislomake lähettää tiedot Django-näkymälle. -->
             <form id="login-form" method="post" action="{% url 'login' %}">
 
                 {% csrf_token %}
+
+                <!-- Palauttaa käyttäjän kirjautumisen jälkeen takaisin
+                     esimerkiksi palautelomakkeeseen. -->
+                {% if next_url %}
+                    <input type="hidden" name="next" value="{{ next_url }}">
+                {% endif %}
 
                 <!-- KÄYTTÄJÄNIMIKENTTÄ -->
                 <div class="form-group">

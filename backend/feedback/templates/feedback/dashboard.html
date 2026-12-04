@@ -38,8 +38,17 @@
                 <a href="{% url 'admin_dashboard' %}">Admin</a>
             </nav>
 
+            <!-- Kirjautumis- ja rekisteröitymispainikkeet. -->
             <div class="auth-actions">
-                <a href="{% url 'home' %}" class="btn btn-outline">Log Out</a>
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline">Log Out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline">Log In</a>
+                    <a href="{% url 'register' %}" class="btn btn-light">Register</a>
+                {% endif %}
             </div>
         </header>
 

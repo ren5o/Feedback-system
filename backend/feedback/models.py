@@ -35,10 +35,10 @@ class Feedback(models.Model):
     bad = models.TextField(blank=True)
     ideas = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
-    verbose_name_plural = "feedback"
 
     class Meta:
         unique_together = (("user", "topic"),)
+        verbose_name_plural = "feedback"
 
     def __str__(self):
         return f"{self.user} – {self.topic} ({self.grade}/5)"
