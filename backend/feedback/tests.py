@@ -4,16 +4,13 @@ from django.db import IntegrityError, transaction
 from django.template import Context, Template
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
+from django.utils.html import escape
 
-from .constants import (
-    FEEDBACK_TOPICS,
-    VISIBLE_FEEDBACK_CATEGORIES,
-    topic_choices,
-    topic_groups,
-)
+from .constants import default_topic_seeds
 from .forms import FeedbackForm
 from .models import Category, Feedback, Topic
 from .template_tags import static_v
+from .topics import create_topic, topic_choices, topic_groups, topic_slugs
 
 
 class FeedbackStatisticsTests(TestCase):
@@ -21,8 +18,19 @@ class FeedbackStatisticsTests(TestCase):
         User = get_user_model()
         self.user = User.objects.create_user(username="marko", password="test-pass-123")
         self.other_user = User.objects.create_user(username="other", password="test-pass-123")
-        self.category = Category.objects.create(name="Restaurant Feedback")
-        self.topic = Topic.objects.create(category=self.category, name="Pippuri & Pannu")
+        # Oletusravintolat tulevat migraatiosta, joten niitä ei luoda uudelleen.
+        self.category, _ = Category.objects.get_or_create(name="Restaurant Feedback")
+        self.topic, _ = Topic.objects.get_or_create(
+            category=self.category, name="Pippuri & Pannu"
+        )
+
+    def topic_stats(self, response, slug):
+        """Return the results statistics of one topic."""
+        return next(
+            topic
+            for topic in response.context["results_data"]["topics"]
+            if topic["slug"] == slug
+        )
 
     def test_category_name_is_unique(self):
         with self.assertRaises(IntegrityError), transaction.atomic():
@@ -32,10 +40,14 @@ class FeedbackStatisticsTests(TestCase):
         with self.assertRaises(IntegrityError), transaction.atomic():
             Topic.objects.create(category=self.category, name="Pippuri & Pannu")
 
-    def test_topic_name_can_exist_in_another_category(self):
-        other_category = Category.objects.create(name="Events")
-        other_topic = Topic.objects.create(category=other_category, name="Content")
-        self.assertNotEqual(other_topic.category, self.topic.category)
+    def test_new_topic_is_created_in_the_restaurant_category(self):
+        # Sovellus kerää palautetta vain ravintoloista, joten uusi aihe päätyy
+        # aina ravintolakategoriaan.
+        topic = create_topic("Uusi Ravintola")
+
+        self.assertEqual(topic.category.name, "Restaurant Feedback")
+        self.assertEqual(topic.slug, "uusi-ravintola")
+        self.assertTrue(topic.is_active)
 
     def test_user_can_submit_once_per_topic(self):
         Feedback.objects.create(user=self.user, topic=self.topic, grade=4)
@@ -53,18 +65,136 @@ class FeedbackStatisticsTests(TestCase):
             Feedback.objects.create(user=user, topic=self.topic, grade=grade)
 
         response = self.client.get(reverse("results"))
-        stats = response.context["results_data"]["topics"][0]
+        stats = self.topic_stats(response, "pippuri-pannu")
         self.assertEqual(stats["average"], "3.00")
         self.assertEqual(stats["total"], 5)
         self.assertEqual(stats["distribution"], [1, 1, 1, 1, 1])
 
     def test_empty_topic_has_no_average_and_zero_distribution(self):
         response = self.client.get(reverse("results"))
-        stats = response.context["results_data"]["topics"][0]
+        stats = self.topic_stats(response, "pippuri-pannu")
         self.assertIsNone(stats["average"])
         self.assertEqual(stats["total"], 0)
         self.assertEqual(stats["distribution"], [0, 0, 0, 0, 0])
         self.assertContains(response, "Ei palautteita")
+
+    def test_results_filter_offers_the_topics_that_can_be_given(self):
+        # Suodattimen vaihtoehdot tulevat samasta lähteestä kuin
+        # palautelomakkeen select, joten ne vastaavat annettavissa olevaa
+        # palautetta myös tekstin osalta.
+        response = self.client.get(reverse("results"))
+
+        self.assertEqual(response.context["topic_groups"], topic_groups())
+
+        for group in topic_groups():
+            with self.subTest(optgroup=group["name"]):
+                self.assertContains(
+                    response, f'<optgroup label="{escape(group["name"])}">'
+                )
+
+        for slug, label in topic_choices():
+            with self.subTest(slug=slug):
+                self.assertContains(
+                    response,
+                    f'<option value="{escape(slug)}">{escape(label)}</option>',
+                )
+
+        # Kategorian nimi näytetään optgroup-otsikkona, ei joka rivillä.
+        self.assertNotContains(response, "Restaurant Feedback / Pippuri")
+
+    def test_results_filter_hides_topics_that_cannot_be_given(self):
+        removed_topic = Topic.objects.create(
+            category=self.category, name="Vanha ravintola", is_active=False
+        )
+        Feedback.objects.create(user=self.user, topic=removed_topic, grade=2)
+
+        response = self.client.get(reverse("results"))
+
+        self.assertNotContains(response, "Vanha ravintola")
+        self.assertEqual(
+            [topic["slug"] for topic in response.context["results_data"]["topics"]],
+            [slug for slug, _ in topic_choices()],
+        )
+        # Myöskään poistetun aiheen palaute ei näy tuloksissa.
+        self.assertEqual(response.context["results_data"]["feedback"], [])
+
+    def test_results_feedback_carries_the_form_topic_slug(self):
+        Feedback.objects.create(user=self.user, topic=self.topic, grade=4)
+
+        response = self.client.get(reverse("results"))
+        item = response.context["results_data"]["feedback"][0]
+
+        self.assertEqual(item["topic"], "pippuri-pannu")
+        self.assertEqual(item["topic_name"], "Pippuri & Pannu")
+
+
+class PublicResultsPageTests(TestCase):
+    """Tulossivu on julkinen: kuka tahansa voi selata tuloksia ilman kirjautumista."""
+
+    def setUp(self):
+        self.url = reverse("results")
+
+    def test_anyone_can_open_the_results_page(self):
+        # Kirjautumaton kävijä näkee tulokset ilman ylläpitäjän oikeuksia.
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Feedback Results")
+        self.assertIn("results_data", response.context)
+
+    def test_navigation_marks_results_instead_of_admin_as_the_current_page(self):
+        response = self.client.get(self.url)
+
+        self.assertContains(
+            response,
+            f'<a class="active" href="{self.url}" aria-current="page">Results</a>',
+        )
+        self.assertNotContains(
+            response, f'class="active" href="{reverse("admin_dashboard")}"'
+        )
+
+    def test_results_page_does_not_look_like_an_admin_page(self):
+        response = self.client.get(self.url)
+
+        self.assertNotContains(response, "ADMINISTRATION")
+        self.assertNotContains(response, "Back to Admin")
+        self.assertContains(response, "PUBLIC RESULTS")
+        self.assertContains(response, 'aria-label="Main navigation"')
+        self.assertContains(response, reverse("dashboard"))
+
+    def test_results_page_texts_have_translations(self):
+        # Sivun tekstit käännetään JavaScriptissä, joten jokaisella uudella
+        # tekstillä täytyy olla käännösavain language.js:ssä.
+        language_js = (
+            settings.BASE_DIR / "feedback" / "static" / "js" / "language.js"
+        ).read_text(encoding="utf-8")
+
+        # `results`-avain on jokaisessa kuudessa kielessä (valikon Results-linkki).
+        self.assertEqual(language_js.count('results: "'), 6)
+
+        for text in ("PUBLIC RESULTS", "← Back to Feedback"):
+            with self.subTest(text=text):
+                self.assertIn(f'["{text}"', language_js)
+
+    def test_old_staff_results_url_redirects_to_the_public_page(self):
+        response = self.client.get("/staff/results/")
+
+        self.assertRedirects(response, self.url, status_code=301)
+
+    def test_public_pages_link_to_the_results_page(self):
+        for url_name in ("home", "about", "dashboard"):
+            with self.subTest(page=url_name):
+                response = self.client.get(reverse(url_name))
+                self.assertContains(response, f'href="{self.url}"')
+
+    def test_feedback_page_links_to_the_results_page(self):
+        self.client.force_login(
+            get_user_model().objects.create_user(username="results-viewer")
+        )
+
+        response = self.client.get(reverse("feedback"))
+
+        self.assertContains(response, f'href="{self.url}"')
 
 
 class FeedbackSavingTests(TestCase):
@@ -111,6 +241,47 @@ class FeedbackSavingTests(TestCase):
         self.assertEqual(feedback.topic.name, "Pippuri & Pannu")
         self.assertEqual(feedback.topic.category.name, "Restaurant Feedback")
         self.assertTrue(feedback.topic.is_active)
+
+    def test_successful_submission_shows_a_confirmation_dialog(self):
+        self.client.force_login(self.user)
+        response = self.client.post(self.url, self.payload)
+
+        # Vahvistus näytetään koko näkymän ilmoituksena, ei pelkkänä
+        # rivinä lomakkeen alla.
+        self.assertContains(response, "data-success-dialog")
+        self.assertContains(response, 'role="dialog"')
+        self.assertContains(response, "Thank you for your feedback!")
+        self.assertContains(response, "Feedback saved successfully.")
+        self.assertContains(response, "Pippuri &amp; Pannu")
+        self.assertContains(response, "4 / 5")
+        self.assertContains(
+            response, 'class="feedback-success-star filled"', count=4
+        )
+        self.assertContains(response, reverse("results"))
+        self.assertContains(
+            response, f"{reverse('feedback')}?topic=pippuri-pannu"
+        )
+
+    def test_confirmation_dialog_is_not_shown_before_submitting(self):
+        self.client.force_login(self.user)
+        response = self.client.get(self.url)
+
+        self.assertNotContains(response, "data-success-dialog")
+        self.assertNotContains(response, "Thank you for your feedback!")
+
+    def test_updating_feedback_shows_the_update_confirmation(self):
+        self.client.force_login(self.user)
+        self.client.post(self.url, self.payload)
+
+        response = self.client.post(self.url, {**self.payload, "rating": "2"})
+
+        self.assertContains(response, "Feedback updated!")
+        self.assertContains(
+            response, "Your earlier feedback for this topic was updated."
+        )
+        self.assertContains(
+            response, 'class="feedback-success-star filled"', count=2
+        )
 
     def test_text_fields_may_be_left_empty(self):
         self.client.force_login(self.user)
@@ -230,15 +401,334 @@ class FeedbackSavingTests(TestCase):
         self.assertRedirects(response, reverse("home"))
 
 
-class FeedbackTopicConfigTests(SimpleTestCase):
-    def test_only_visible_categories_are_offered_in_the_form(self):
-        expected = [
-            slug
-            for slug, (category_name, _) in FEEDBACK_TOPICS.items()
-            if category_name in VISIBLE_FEEDBACK_CATEGORIES
-        ]
+class AdminDashboardTests(TestCase):
+    """The admin dashboard must show the feedback that was actually saved."""
 
-        self.assertEqual([slug for slug, _ in topic_choices()], expected)
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username="marko", password="test-pass-123"
+        )
+        self.other_user = get_user_model().objects.create_user(
+            username="other", password="test-pass-123"
+        )
+        self.category, _ = Category.objects.get_or_create(name="Restaurant Feedback")
+        self.topic, _ = Topic.objects.get_or_create(
+            category=self.category, name="Pippuri & Pannu"
+        )
+        self.url = reverse("admin_dashboard")
+
+    def test_recent_feedback_table_lists_saved_feedback(self):
+        Feedback.objects.create(
+            user=self.user,
+            topic=self.topic,
+            grade=4,
+            good="Friendly staff",
+            bad="Slow service",
+            ideas="Add a lunch menu",
+        )
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Restaurant Feedback / Pippuri &amp; Pannu")
+        self.assertContains(response, "★ 4/5")
+        self.assertContains(
+            response, "Friendly staff · Slow service · Add a lunch menu"
+        )
+        self.assertEqual(response.context["total_feedback"], 1)
+        self.assertEqual(response.context["average_grade"], 4.0)
+        self.assertEqual(
+            response.context["active_topics"],
+            Topic.objects.filter(is_active=True).count(),
+        )
+
+    def test_feedback_submitted_with_the_form_appears_on_the_dashboard(self):
+        self.client.force_login(self.user)
+
+        self.client.post(
+            reverse("feedback"),
+            {"topic": "pippuri-pannu", "rating": "5", "good": "Fresh bread"},
+        )
+        response = self.client.get(self.url)
+
+        self.assertContains(response, "Fresh bread")
+        self.assertContains(response, "★ 5/5")
+        self.assertEqual(response.context["total_feedback"], 1)
+
+    def test_dashboard_shows_an_empty_state_without_feedback(self):
+        response = self.client.get(self.url)
+
+        self.assertContains(response, "No feedback has been submitted yet.")
+        self.assertEqual(response.context["total_feedback"], 0)
+        self.assertIsNone(response.context["average_grade"])
+
+    def test_latest_feedback_is_listed_first(self):
+        older = Feedback.objects.create(
+            user=self.user, topic=self.topic, grade=3, good="Older feedback"
+        )
+        newer_topic, _ = Topic.objects.get_or_create(
+            category=self.category, name="Kuulas Kallio"
+        )
+        newer = Feedback.objects.create(
+            user=self.other_user, topic=newer_topic, grade=5, good="Newer feedback"
+        )
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(
+            [item.pk for item in response.context["feedback_items"]],
+            [newer.pk, older.pk],
+        )
+
+    def test_only_the_ten_latest_entries_are_listed(self):
+        for index in range(12):
+            user = get_user_model().objects.create_user(username=f"user-{index}")
+            Feedback.objects.create(user=user, topic=self.topic, grade=3)
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(len(response.context["feedback_items"]), 10)
+
+    def test_inactive_topics_are_not_counted_in_the_statistics(self):
+        inactive = Topic.objects.create(
+            category=self.category, name="Closed Kitchen", is_active=False
+        )
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(
+            response.context["active_topics"],
+            Topic.objects.filter(is_active=True).count(),
+        )
+        self.assertEqual(
+            response.context["active_topics"], Topic.objects.count() - 1
+        )
+        self.assertFalse(inactive.is_active)
+
+    def test_comment_combines_written_answers(self):
+        feedback = Feedback.objects.create(
+            user=self.user,
+            topic=self.topic,
+            grade=4,
+            good="  Good   food  ",
+            bad="",
+            ideas="More vegan\noptions",
+        )
+
+        self.assertEqual(feedback.comment, "Good food · More vegan options")
+
+    def test_admin_texts_have_translations(self):
+        # Uudet tekstit käännetään JavaScriptissä, joten jokaisella
+        # näkyvällä tekstillä täytyy olla käännösavain language.js:ssä.
+        language_js = (
+            settings.BASE_DIR / "feedback" / "static" / "js" / "language.js"
+        ).read_text(encoding="utf-8")
+
+        for text in ("Recent Feedback", "No feedback has been submitted yet."):
+            with self.subTest(text=text):
+                self.assertIn(f'["{text}"', language_js)
+
+
+class ManageTopicsTests(TestCase):
+    """Manage Topics -sivu lisää ja poistaa aiheet, joita lomake tarjoaa."""
+
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username="marko", password="test-pass-123"
+        )
+        self.url = reverse("manage_topics")
+
+    def test_page_lists_every_topic_with_status_and_feedback_count(self):
+        topic = Topic.objects.get(slug="pippuri-pannu")
+        Feedback.objects.create(user=self.user, topic=topic, grade=4)
+        Topic.objects.filter(slug="kuulas-kallio").update(is_active=False)
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+        rows = {item.slug: item for item in response.context["topics"]}
+
+        self.assertEqual(
+            set(rows), set(Topic.objects.values_list("slug", flat=True))
+        )
+        self.assertEqual(rows["pippuri-pannu"].feedback_count, 1)
+        self.assertEqual(rows["kuulas-kallio"].feedback_count, 0)
+        self.assertTrue(rows["pippuri-pannu"].is_active)
+        self.assertFalse(rows["kuulas-kallio"].is_active)
+        self.assertEqual(response.context["total_topics"], len(rows))
+        self.assertContains(response, f"{len(rows)} Restaurants")
+        self.assertContains(response, "Pippuri &amp; Pannu")
+
+    def test_topic_added_on_the_page_is_offered_by_the_feedback_form(self):
+        response = self.client.post(
+            self.url,
+            {"action": "add", "name": "Uusi Ravintola"},
+        )
+
+        self.assertContains(response, "Topic added successfully.")
+
+        topic = Topic.objects.get(name="Uusi Ravintola")
+        self.assertEqual(topic.slug, "uusi-ravintola")
+        self.assertEqual(topic.category.name, "Restaurant Feedback")
+        self.assertTrue(topic.is_active)
+        self.assertIn(("uusi-ravintola", "Uusi Ravintola"), topic_choices())
+
+        self.client.force_login(self.user)
+        self.assertContains(
+            self.client.get(reverse("feedback")), 'value="uusi-ravintola"'
+        )
+
+    def test_added_topic_is_always_restaurant_feedback(self):
+        # Lomake ei enää tarjoa kategoriavalintaa, ja lähetetyt
+        # kategoria-arvot jätetään huomiotta.
+        self.client.post(
+            self.url,
+            {
+                "action": "add",
+                "name": "Uusi Ravintola",
+                "category": "Website Feedback",
+                "new_category": "Course Feedback",
+            },
+        )
+
+        topic = Topic.objects.get(name="Uusi Ravintola")
+        self.assertEqual(topic.category.name, "Restaurant Feedback")
+        self.assertEqual(
+            list(Category.objects.values_list("name", flat=True)),
+            ["Restaurant Feedback"],
+        )
+        self.assertEqual(
+            [group["name"] for group in topic_groups()], ["Restaurant Feedback"]
+        )
+
+    def test_duplicate_topic_name_is_rejected(self):
+        response = self.client.post(
+            self.url,
+            {"action": "add", "name": "pippuri & pannu"},
+        )
+
+        self.assertContains(response, "A topic with this name already exists.")
+        self.assertEqual(
+            Topic.objects.filter(name__iexact="Pippuri & Pannu").count(), 1
+        )
+
+    def test_topic_name_is_required(self):
+        response = self.client.post(
+            self.url,
+            {"action": "add", "name": "   "},
+        )
+
+        self.assertContains(response, "Please fill in all required fields.")
+        self.assertEqual(len(topic_choices()), len(default_topic_seeds()))
+
+    def test_removed_topic_is_hidden_but_keeps_its_feedback(self):
+        topic = Topic.objects.get(slug="pippuri-pannu")
+        Feedback.objects.create(user=self.user, topic=topic, grade=4)
+
+        response = self.client.post(
+            self.url, {"action": "remove", "topic_id": topic.pk}
+        )
+
+        self.assertContains(response, "Topic deactivated successfully.")
+
+        topic.refresh_from_db()
+        self.assertFalse(topic.is_active)
+        self.assertNotIn("pippuri-pannu", [slug for slug, _ in topic_choices()])
+        self.assertEqual(Feedback.objects.filter(topic=topic).count(), 1)
+        # Aihe jää luetteloon, jotta sen voi palauttaa myöhemmin.
+        self.assertIn(topic, response.context["topics"])
+
+    def test_removed_topic_disappears_from_the_form_and_results(self):
+        topic = Topic.objects.get(slug="kuulas-kallio")
+        self.client.post(self.url, {"action": "remove", "topic_id": topic.pk})
+
+        self.client.force_login(self.user)
+        self.assertNotContains(
+            self.client.get(reverse("feedback")), 'value="kuulas-kallio"'
+        )
+
+        results = self.client.get(reverse("results"))
+        self.assertNotIn(
+            "kuulas-kallio",
+            [item["slug"] for item in results.context["results_data"]["topics"]],
+        )
+
+    def test_removed_topic_can_be_restored(self):
+        topic = Topic.objects.get(slug="pippuri-pannu")
+        self.client.post(self.url, {"action": "remove", "topic_id": topic.pk})
+
+        response = self.client.post(
+            self.url, {"action": "restore", "topic_id": topic.pk}
+        )
+
+        self.assertContains(response, "Topic activated successfully.")
+
+        topic.refresh_from_db()
+        self.assertTrue(topic.is_active)
+        self.assertIn("pippuri-pannu", [slug for slug, _ in topic_choices()])
+
+    def test_unknown_topic_cannot_be_changed(self):
+        response = self.client.post(
+            self.url, {"action": "remove", "topic_id": 9999}
+        )
+
+        self.assertContains(response, "The topic was not found.")
+        self.assertEqual(Topic.objects.filter(is_active=False).count(), 0)
+
+
+    def test_page_texts_have_translations(self):
+        # Uudet näkyvät tekstit käännetään JavaScriptissä, joten jokaisella
+        # tekstillä täytyy olla käännösavain language.js:ssä.
+        language_js = (
+            settings.BASE_DIR / "feedback" / "static" / "js" / "language.js"
+        ).read_text(encoding="utf-8")
+
+        for text in (
+            "These are the restaurants the feedback form currently offers.",
+            "Add New Restaurant",
+            "Restaurants you add here appear in the feedback form immediately.",
+            (
+                "Remove a restaurant to stop offering it in the feedback form. "
+                "Its feedback is kept and the restaurant can be restored at any "
+                "time."
+            ),
+            "Restaurant Name",
+            "Enter restaurant name",
+            "Add Restaurant",
+            "Existing Restaurants",
+            "Restaurants",
+            "Remove",
+            "Restore",
+            "Actions",
+        ):
+            with self.subTest(text=text):
+                self.assertIn(f'["{text}"', language_js)
+
+
+class FeedbackTopicTests(TestCase):
+    """Lomake, koontinäyttö ja tulokset käyttävät samoja tietokanta-aiheita."""
+
+    def test_default_topics_are_seeded(self):
+        seeded = {slug for _, _, slug in default_topic_seeds()}
+
+        self.assertEqual(
+            set(Topic.objects.values_list("slug", flat=True)), seeded
+        )
+        self.assertEqual(
+            [category.name for category in Category.objects.all()],
+            ["Restaurant Feedback"],
+        )
+
+    def test_form_offers_every_active_topic(self):
+        expected = list(
+            Topic.objects.filter(is_active=True)
+            .order_by("category__name", "name")
+            .values_list("slug", flat=True)
+        )
+
+        self.assertEqual(
+            [slug for slug, _ in FeedbackForm().fields["topic"].choices], expected
+        )
 
     def test_topic_groups_use_category_slugs_and_contain_topics(self):
         groups = topic_groups()
@@ -249,7 +739,64 @@ class FeedbackTopicConfigTests(SimpleTestCase):
         self.assertTrue(all(group["description"] for group in groups))
         self.assertTrue(all(group["topics_label"] for group in groups))
 
-    def test_dashboard_lists_only_categories_that_can_be_given_feedback(self):
+    def test_only_restaurant_feedback_topics_exist(self):
+        # Sovelluksessa on vain ravintolapalautetta: ei kursseja, verkkosivua
+        # eikä tapahtumia.
+        self.assertEqual(
+            list(Category.objects.values_list("name", flat=True)),
+            ["Restaurant Feedback"],
+        )
+        self.assertFalse(
+            Topic.objects.exclude(category__name="Restaurant Feedback").exists()
+        )
+        self.assertEqual(
+            [group["slug"] for group in topic_groups()], ["restaurant"]
+        )
+
+    def test_pages_do_not_offer_other_feedback_categories(self):
+        self.client.force_login(
+            get_user_model().objects.create_user(username="viewer")
+        )
+
+        for url_name in ("dashboard", "feedback", "results", "manage_topics"):
+            with self.subTest(page=url_name):
+                response = self.client.get(reverse(url_name))
+                self.assertEqual(response.status_code, 200)
+
+                for text in (
+                    "Website Feedback",
+                    "Course Feedback",
+                    "Event Feedback",
+                    "Accessibility",
+                ):
+                    self.assertNotContains(response, text)
+
+    def test_language_file_has_no_removed_category_texts(self):
+        language_js = (
+            settings.BASE_DIR / "feedback" / "static" / "js" / "language.js"
+        ).read_text(encoding="utf-8")
+
+        for text in (
+            "Website Feedback",
+            "Course Feedback",
+            "Event Feedback",
+            "Accessibility",
+        ):
+            with self.subTest(text=text):
+                self.assertNotIn(f'["{text}"', language_js)
+
+    def test_topic_slugs_map_topics_back_to_the_form_slugs(self):
+        self.assertEqual(
+            topic_slugs(),
+            {
+                (topic.category.name, topic.name): topic.slug
+                for topic in Topic.objects.filter(is_active=True).select_related(
+                    "category"
+                )
+            },
+        )
+
+    def test_dashboard_lists_the_categories_that_can_be_given_feedback(self):
         response = self.client.get(reverse("dashboard"))
 
         self.assertEqual(response.status_code, 200)
@@ -265,13 +812,14 @@ class FeedbackTopicConfigTests(SimpleTestCase):
         self.assertContains(response, "css/style.css?v=")
         self.assertContains(response, "css/improvements.css?v=")
 
-        for hidden_category in (
-            "Course Feedback",
-            "Website Feedback",
-            "Event Feedback",
-        ):
-            with self.subTest(category=hidden_category):
-                self.assertNotContains(response, hidden_category)
+    def test_dashboard_hides_categories_without_active_topics(self):
+        Topic.objects.filter(category__name="Restaurant Feedback").update(
+            is_active=False
+        )
+
+        response = self.client.get(reverse("dashboard"))
+
+        self.assertNotContains(response, "Restaurant Feedback")
 
     def test_dashboard_card_texts_have_translations(self):
         # Korttien tekstit käännetään JavaScriptissä, joten jokaisella
@@ -285,11 +833,12 @@ class FeedbackTopicConfigTests(SimpleTestCase):
                 with self.subTest(text=text):
                     self.assertIn(f'["{text}"', language_js)
 
-    def test_every_form_choice_maps_to_a_category_and_topic(self):
+    def test_every_form_choice_maps_to_an_active_topic(self):
         for slug, label in FeedbackForm().fields["topic"].choices:
             with self.subTest(slug=slug):
-                self.assertIn(slug, FEEDBACK_TOPICS)
-                self.assertEqual(FEEDBACK_TOPICS[slug][1], label)
+                topic = Topic.objects.get(slug=slug)
+                self.assertTrue(topic.is_active)
+                self.assertEqual(topic.name, label)
 
 
 class LogoutTests(TestCase):

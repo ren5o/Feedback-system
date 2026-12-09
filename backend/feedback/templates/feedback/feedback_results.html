@@ -21,13 +21,15 @@
         <a class="brand" href="{% url 'home' %}">Feedback System</a>
         <!-- Mobiilivalikko avataan main.js-tiedoston yhteisellä toiminnolla. -->
         <button class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="results-navigation">☰</button>
-        <nav class="nav-links" id="results-navigation" aria-label="Admin navigation">
+        <!-- Tulokset ovat julkisia, joten käytössä on tavallinen päävalikko
+             eikä ylläpitäjän valikko. -->
+        <nav class="nav-links" id="results-navigation" aria-label="Main navigation">
             <a href="{% url 'home' %}">Home</a>
             <a href="{% url 'about' %}">About</a>
             <a href="{% url 'dashboard' %}">Feedback</a>
-            <a class="active" href="{% url 'admin_dashboard' %}">Admin</a>
+            <a href="{% url 'admin_dashboard' %}">Admin</a>
             <a href="{% url 'manage_topics' %}">Manage Topics</a>
-            <a href="{% url 'results' %}">Results</a>
+            <a class="active" href="{% url 'results' %}" aria-current="page">Results</a>
         </nav>
         <!-- Uloskirjautuminen CSRF-suojatulla POST-pyynnöllä. -->
         <div class="auth-actions">
@@ -40,9 +42,11 @@
     </header>
 
     <main class="results-container wrap">
-        <!-- Otsikko ja merkintä esimerkkitiedoista. -->
+        <!-- Otsikko ja merkintä siitä, että tulokset ovat julkisia. -->
         <div class="results-heading">
-            <span class="dashboard-label">ADMINISTRATION</span>
+            <!-- Tulokset ovat kaikkien nähtävillä, joten merkintä ei viittaa
+                 ylläpitoon. -->
+            <span class="dashboard-label">PUBLIC RESULTS</span>
             <h1>Feedback Results</h1>
             <p>Explore feedback ratings and comments by topic.</p>
         </div>
@@ -58,7 +62,15 @@
                     <label for="results-topic">Feedback Topic</label>
                     <select id="results-topic">
                         <option value="all">All Topics</option>
-                        {% for topic in topics %}<option value="{{ topic.pk }}">{{ topic.category.name }} / {{ topic.name }}</option>{% endfor %}
+                        <!-- Samat aiheet kuin palautelomakkeessa (constants.py),
+                             jotta suodatin vastaa annettavissa olevaa palautetta. -->
+                        {% for group in topic_groups %}
+                            <optgroup label="{{ group.name }}">
+                                {% for topic in group.topics %}
+                                    <option value="{{ topic.slug }}">{{ topic.name }}</option>
+                                {% endfor %}
+                            </optgroup>
+                        {% endfor %}
                     </select>
                 </div>
             </div>
@@ -86,7 +98,7 @@
             </div>
             <div id="results-comments" class="results-comments" aria-live="polite"></div>
         </section>
-        <div class="results-back"><a class="btn btn-outline" href="{% url 'admin_dashboard' %}">← Back to Admin</a></div>
+        <div class="results-back"><a class="btn btn-outline" href="{% url 'dashboard' %}">← Back to Feedback</a></div>
     </main>
     {{ results_data|json_script:"feedback-results-data" }}
 </div>

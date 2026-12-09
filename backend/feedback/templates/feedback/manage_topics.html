@@ -104,11 +104,7 @@
                 <h1>Manage Topics</h1>
 
                 <p>
-                    Create, edit and manage feedback topics.
-                </p>
-
-                <p class="manage-demo-notice">
-                    Demo mode – changes are saved in this browser only.
+                    These are the restaurants the feedback form currently offers.
                 </p>
 
             </section>
@@ -117,93 +113,58 @@
             <section class="manage-card" aria-labelledby="topic-form-title">
 
                 <h2 id="topic-form-title">
-                    Add New Topic
+                    Add New Restaurant
                 </h2>
 
                 <p class="manage-description">
-                    Create a new topic for users to give feedback on.
+                    Restaurants you add here appear in the feedback form immediately.
                 </p>
 
-                <!-- Lomakkeella voidaan lisätä ja muokata aiheita. -->
-                <form id="topic-form">
+                <form id="topic-form" method="post" action="{% url 'manage_topics' %}">
 
-                    <!-- AIHEEN NIMI -->
-                    <div class="form-group">
+                    {% csrf_token %}
 
-                        <label for="topic-name">
-                            Topic Name
-                        </label>
+                    <input type="hidden" name="action" value="add">
 
-                        <input
-                            type="text"
-                            id="topic-name"
-                            name="name"
-                            placeholder="Enter topic name"
-                            maxlength="100"
-                            required
-                        >
+                    <div class="topic-form-grid">
 
-                    </div>
+                        <div class="form-group">
 
-                    <!-- AIHEEN KUVAUS -->
-                    <div class="form-group">
+                            <label for="topic-name">Restaurant Name</label>
 
-                        <label for="topic-description">
-                            Description
-                        </label>
+                            <input
+                                type="text"
+                                id="topic-name"
+                                name="name"
+                                maxlength="100"
+                                placeholder="Enter restaurant name"
+                                value="{{ form_name }}"
+                                required>
 
-                        <textarea
-                            id="topic-description"
-                            name="description"
-                            placeholder="Describe the feedback topic..."
-                            rows="4"
-                            maxlength="500"
-                            required></textarea>
+                        </div>
 
                     </div>
 
-                    <!-- AIHEEN AKTIIVISUUS -->
-                    <div class="manage-checkbox">
-
-                        <input
-                            type="checkbox"
-                            id="topic-active"
-                            name="is_active"
-                            checked
-                        >
-
-                        <label for="topic-active">
-                            Active topic
-                        </label>
-
-                    </div>
-
-                    <!-- LOMAKKEEN PAINIKKEET -->
                     <div class="manage-form-actions">
 
-                        <button
-                            type="submit"
-                            class="login-submit"
-                            id="topic-submit">
-                            Add Topic
-                        </button>
-
-                        <button
-                            type="button"
-                            class="btn btn-outline"
-                            id="topic-cancel"
-                            hidden>
-                            Cancel Edit
+                        <button type="submit" class="login-submit">
+                            Add Restaurant
                         </button>
 
                     </div>
 
-                    <!-- JavaScript näyttää ilmoitukset tässä. -->
-                    <p
-                        id="topic-message"
-                        class="manage-message"
-                        role="status"
-                        aria-live="polite"></p>
+                    {% if error_message %}
+                        <p class="form-error" role="alert">{{ error_message }}</p>
+                    {% endif %}
+
+                    {% if success_message %}
+                        <p
+                            id="topic-status"
+                            class="manage-message"
+                            role="status"
+                            aria-live="polite"
+                        >{{ success_message }}</p>
+                    {% endif %}
 
                 </form>
 
@@ -217,18 +178,20 @@
                     <div>
 
                         <h2 id="topics-list-title">
-                            Existing Topics
+                            Existing Restaurants
                         </h2>
 
                         <p class="manage-description">
-                            Manage the topics available in the system.
+                            Remove a restaurant to stop offering it in the
+                            feedback form. Its feedback is kept and the
+                            restaurant can be restored at any time.
                         </p>
 
                     </div>
 
-                    <!-- Aiheiden määrä päivitetään JavaScriptillä. -->
+                    <!-- Aiheiden määrä tulee näkymästä. -->
                     <span id="topics-count" class="topics-count">
-                        0 Topics
+                        {{ total_topics }} Restaurants
                     </span>
 
                 </div>
@@ -244,15 +207,54 @@
 
                         <thead>
                             <tr>
-                                <th scope="col">Topic Name</th>
-                                <th scope="col">Description</th>
+                                <th scope="col">Restaurant Name</th>
+                                <th scope="col">Feedback</th>
                                 <th scope="col">Status</th>
                                 <th scope="col">Actions</th>
                             </tr>
                         </thead>
 
-                        <!-- JavaScript lisää aiheet tähän. -->
-                        <tbody id="topics-table-body"></tbody>
+                        <tbody id="topics-table-body">
+
+                            {% for topic in topics %}
+                                <tr>
+                                    <td class="topic-name-cell">{{ topic.name }}</td>
+                                    <td>{{ topic.feedback_count }}</td>
+                                    <td>
+                                        <span class="topic-status {% if topic.is_active %}active{% else %}inactive{% endif %}">
+                                            {% if topic.is_active %}Active{% else %}Inactive{% endif %}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="topic-table-actions">
+
+                                            <form method="post" action="{% url 'manage_topics' %}">
+                                                {% csrf_token %}
+
+                                                <input type="hidden" name="topic_id" value="{{ topic.pk }}">
+
+                                                {% if topic.is_active %}
+                                                    <button type="submit" name="action" value="remove" class="topic-toggle-btn">
+                                                        Remove
+                                                    </button>
+                                                {% else %}
+                                                    <button type="submit" name="action" value="restore" class="topic-toggle-btn">
+                                                        Restore
+                                                    </button>
+                                                {% endif %}
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4">No topics available.</td>
+                                </tr>
+                            {% endfor %}
+
+                        </tbody>
 
                     </table>
 

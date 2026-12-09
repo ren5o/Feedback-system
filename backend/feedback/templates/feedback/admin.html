@@ -102,15 +102,10 @@
                 Manage feedback topics and monitor user feedback.
             </p>
 
-            <!-- Ilmoittaa, että sivulla näkyy esimerkkitietoja. -->
-            <p class="admin-demo-notice">
-                Demo preview – statistics are example data.
-            </p>
-
         </section>
 
         <!-- TILASTOKORTIT -->
-        <!-- Arvot korvataan myöhemmin tietokannasta haetuilla tiedoilla. -->
+        <!-- Arvot haetaan tietokannasta admin_dashboard-näkymässä. -->
         <section
             class="admin-stats"
             aria-label="Feedback statistics">
@@ -124,7 +119,7 @@
 
                 <p>Total Feedback</p>
 
-                <h2>128</h2>
+                <h2>{{ total_feedback }}</h2>
 
                 <span>Submitted feedback</span>
 
@@ -139,7 +134,11 @@
 
                 <p>Average Rating</p>
 
-                <h2>4.2 / 5</h2>
+                {% if average_grade %}
+                    <h2>{{ average_grade|floatformat:1 }} / 5</h2>
+                {% else %}
+                    <h2>–</h2>
+                {% endif %}
 
                 <span>Average feedback score</span>
 
@@ -154,7 +153,7 @@
 
                 <p>Active Topics</p>
 
-                <h2>3</h2>
+                <h2>{{ active_topics }}</h2>
 
                 <span>Available feedback topics</span>
 
@@ -242,7 +241,7 @@
                 <table class="admin-table">
 
                     <caption class="visually-hidden">
-                        Example recent feedback
+                        Recent Feedback
                     </caption>
 
                     <thead>
@@ -256,41 +255,27 @@
 
                     <tbody>
 
-                        <!-- Esimerkkipalaute 1 -->
-                        <tr>
-                            <td>Course Feedback</td>
-                            <td>
-                                <span class="rating-badge">
-                                    ★ 5/5
-                                </span>
-                            </td>
-                            <td>Great learning experience!</td>
-                            <td>01.11.2026</td>
-                        </tr>
-
-                        <!-- Esimerkkipalaute 2 -->
-                        <tr>
-                            <td>Website Feedback</td>
-                            <td>
-                                <span class="rating-badge">
-                                    ★ 4/5
-                                </span>
-                            </td>
-                            <td>Easy to navigate.</td>
-                            <td>02.11.2026</td>
-                        </tr>
-
-                        <!-- Esimerkkipalaute 3 -->
-                        <tr>
-                            <td>Event Feedback</td>
-                            <td>
-                                <span class="rating-badge">
-                                    ★ 3/5
-                                </span>
-                            </td>
-                            <td>Good event, but more time was needed.</td>
-                            <td>03.11.2026</td>
-                        </tr>
+                        <!-- Rivit muodostuvat admin_dashboard-näkymän
+                             tietokantakyselystä, joten uusi palaute näkyy
+                             sivulla heti seuraavalla latauksella. -->
+                        {% for item in feedback_items %}
+                            <tr>
+                                <td>{{ item.topic.category.name }} / {{ item.topic.name }}</td>
+                                <td>
+                                    <span class="rating-badge">
+                                        ★ {{ item.grade }}/5
+                                    </span>
+                                </td>
+                                <td>{{ item.comment|default:"–" }}</td>
+                                <td>{{ item.created_at|date:"d.m.Y" }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4">
+                                    No feedback has been submitted yet.
+                                </td>
+                            </tr>
+                        {% endfor %}
 
                     </tbody>
 

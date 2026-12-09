@@ -20,22 +20,24 @@
         <a class="brand" href="index.html">Feedback System</a>
         <!-- Mobiilivalikko avataan main.js-tiedoston yhteisellä toiminnolla. -->
         <button class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="results-navigation">☰</button>
-        <nav class="nav-links" id="results-navigation" aria-label="Admin navigation">
+        <!-- Tulokset ovat julkisia, joten käytössä on tavallinen päävalikko
+             eikä ylläpitäjän valikko. -->
+        <nav class="nav-links" id="results-navigation" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="dashboard.html">Feedback</a>
-            <a class="active" href="admin.html">Admin</a>
+            <a href="admin.html">Admin</a>
             <a href="manage_topics.html">Manage Topics</a>
-            <a href="feedback_results.html">Results</a>
+            <a class="active" href="feedback_results.html" aria-current="page">Results</a>
         </nav>
         <!-- Tämä on vain esikatselulinkki, ei oikea uloskirjautuminen. -->
         <div class="auth-actions"><a class="btn btn-outline" href="login.html">Log Out</a></div>
     </header>
 
     <main class="results-container wrap">
-        <!-- Otsikko ja merkintä esimerkkitiedoista. -->
+        <!-- Otsikko ja merkintä siitä, että tulokset ovat julkisia. -->
         <div class="results-heading">
-            <span class="dashboard-label">ADMINISTRATION</span>
+            <span class="dashboard-label">PUBLIC RESULTS</span>
             <h1>Feedback Results</h1>
             <p>Explore feedback ratings and comments by topic.</p>
             <p class="results-demo-notice">Demo preview – example feedback, not database results.</p>
@@ -84,7 +86,7 @@
             </div>
             <div id="results-comments" class="results-comments" aria-live="polite"></div>
         </section>
-        <div class="results-back"><a class="btn btn-outline" href="admin.html">← Back to Admin</a></div>
+        <div class="results-back"><a class="btn btn-outline" href="dashboard.html">← Back to Feedback</a></div>
     </main>
 </div>
 </body>

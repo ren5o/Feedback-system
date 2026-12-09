@@ -36,6 +36,7 @@
                 <a href="{% url 'about' %}">About</a>
                 <a href="{% url 'dashboard' %}" class="active" aria-current="page">Feedback</a>
                 <a href="{% url 'admin_dashboard' %}">Admin</a>
+                <a href="{% url 'results' %}">Results</a>
             </nav>
 
             <div class="auth-actions">
@@ -218,15 +219,6 @@
 
                     </div>
 
-                    {% if success_message %}
-                        <p
-                            id="feedback-status"
-                            class="feedback-status"
-                            role="status"
-                            aria-live="polite"
-                        >{{ success_message }}</p>
-                    {% endif %}
-
                     {% if form.errors %}
                         <p class="form-error" role="alert">
                             Please check the form and try again.
@@ -236,6 +228,78 @@
                 </form>
 
             </section>
+
+            {% if success_message %}
+                <!-- Vahvistus: palaute on tallennettu. Ilmoitus peittää
+                     näkymän, jotta käyttäjä huomaa tallennuksen varmasti. -->
+                <div class="feedback-success" data-success-dialog>
+
+                    <div
+                        class="feedback-success-card"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="feedback-success-title"
+                        aria-describedby="feedback-success-text"
+                        tabindex="-1"
+                    >
+
+                        <a
+                            class="feedback-success-close"
+                            href="{% url 'feedback' %}?topic={{ saved_feedback.topic.slug }}"
+                            data-success-close
+                            aria-label="Close"
+                        >&times;</a>
+
+                        <span class="feedback-success-icon" aria-hidden="true">&#10003;</span>
+
+                        <h2 id="feedback-success-title" class="feedback-success-title">
+                            {% if saved_is_update %}
+                                Feedback updated!
+                            {% else %}
+                                Thank you for your feedback!
+                            {% endif %}
+                        </h2>
+
+                        <p id="feedback-success-text" class="feedback-success-text">
+                            {{ success_message }}
+                        </p>
+
+                        <p class="feedback-success-summary">
+
+                            <strong class="feedback-success-restaurant">
+                                {{ saved_feedback.topic.name }}
+                            </strong>
+
+                            <span class="feedback-success-stars" aria-hidden="true">
+                                {% for star in "12345" %}<span class="feedback-success-star{% if forloop.counter <= saved_feedback.grade %} filled{% endif %}">&#9733;</span>{% endfor %}
+                            </span>
+
+                            <span class="feedback-success-grade">
+                                {{ saved_feedback.grade }} / 5
+                            </span>
+
+                        </p>
+
+                        <div class="feedback-success-actions">
+
+                            <a class="btn btn-light" href="{% url 'results' %}">
+                                See Results
+                            </a>
+
+                            <a
+                                class="btn btn-outline"
+                                href="{% url 'feedback' %}?topic={{ saved_feedback.topic.slug }}"
+                                data-success-close
+                            >
+                                Give Another Feedback
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            {% endif %}
 
         </main>
     </div>

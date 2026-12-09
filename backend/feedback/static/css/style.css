@@ -1123,14 +1123,6 @@ textarea:focus-visible {
     min-height: 50px;
 }
 
-.feedback-status {
-    min-height: 20px;
-    margin-top: 20px;
-
-    color: #d2ffda;
-    font-weight: 600;
-}
-
 /* 12. ADMIN DASHBOARD */
 
 .admin-container {

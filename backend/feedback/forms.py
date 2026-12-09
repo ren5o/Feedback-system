@@ -1,8 +1,8 @@
 from django import forms
 from django.db import transaction
 
-from .constants import FEEDBACK_TOPICS, topic_choices
-from .models import Category, Feedback, Topic
+from .models import Feedback, Topic
+from .topics import topic_choices
 
 
 class FeedbackForm(forms.Form):
@@ -36,12 +36,9 @@ class FeedbackForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Choices are set here so constants.py stays the single source of truth.
+        # Vaihtoehdot luetaan tietokannasta, joten Manage Topics -sivulla
+        # lisätty tai poistettu aihe näkyy lomakkeessa heti.
         self.fields["topic"].choices = topic_choices()
-
-    def topic_details(self):
-        """Return the ``(category name, topic name)`` for the selected slug."""
-        return FEEDBACK_TOPICS[self.cleaned_data["topic"]]
 
     @transaction.atomic
     def save(self, user):
@@ -52,13 +49,7 @@ class FeedbackForm(forms.Form):
         account later without changing this form. The feedback author is
         always the user who is logged in when the form is submitted.
         """
-        category_name, topic_name = self.topic_details()
-        category, _ = Category.objects.get_or_create(name=category_name)
-        topic, _ = Topic.objects.get_or_create(
-            category=category,
-            name=topic_name,
-            defaults={"is_active": True},
-        )
+        topic = Topic.objects.get(slug=self.cleaned_data["topic"])
 
         return Feedback.objects.update_or_create(
             user=user,

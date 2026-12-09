@@ -6,9 +6,9 @@ from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from .constants import topic_groups
 from .forms import FeedbackForm
 from .models import Feedback, Topic
+from .topics import create_topic, topic_groups, topic_slugs
 
 
 def home(request):
@@ -35,12 +35,15 @@ def feedback_form(request):
     changing how feedback is stored.
     """
     success_message = ""
+    saved_feedback = None
+    saved_is_update = False
 
     if request.method == "POST":
         form = FeedbackForm(request.POST)
 
         if form.is_valid():
-            _, created = form.save(user=request.user)
+            saved_feedback, created = form.save(user=request.user)
+            saved_is_update = not created
             success_message = (
                 "Feedback saved successfully."
                 if created
@@ -58,34 +61,145 @@ def feedback_form(request):
             "form": form,
             "topic_groups": topic_groups(),
             "success_message": success_message,
+            # Tallennettu palaute näytetään vahvistusilmoituksessa, jotta
+            # käyttäjä näkee heti, mitä tallentui (ravintola ja arvosana).
+            "saved_feedback": saved_feedback,
+            "saved_is_update": saved_is_update,
         },
     )
 
 def admin_dashboard(request):
-    return render(request, "feedback/admin.html")
+    """Show database-backed statistics and the latest feedback entries.
+
+    The dashboard reads everything from the database, so a feedback that was
+    just submitted with the feedback form shows up here immediately. The
+    statistics and the table are limited to a small number of rows to keep
+    the page readable.
+    """
+    feedback_items = (
+        Feedback.objects.select_related("topic", "topic__category")
+        .order_by("-created_at")[:10]
+    )
+    average_grade = Feedback.objects.aggregate(average=Avg("grade"))["average"]
+
+    return render(
+        request,
+        "feedback/admin.html",
+        {
+            "feedback_items": feedback_items,
+            "total_feedback": Feedback.objects.count(),
+            "average_grade": average_grade,
+            "active_topics": Topic.objects.filter(is_active=True).count(),
+        },
+    )
 
 def manage_topics(request):
-    return render(request, "feedback/manage_topics.html")
+    """Add and remove the restaurants the feedback form offers.
+
+    Aiheet tallennetaan tietokantaan, joten tällä sivulla tehdyt muutokset
+    näkyvät heti palautelomakkeessa, koontinäytössä ja tulossivulla. Kaikki
+    aiheet ovat ravintoloita (``Restaurant Feedback``), joten kategoriaa ei
+    valita: uusi aihe lisätään aina ravintolakategoriaan.
+    Poistaminen ei tuhoa palautteita: aihe merkitään passiiviseksi, jolloin se
+    poistuu lomakkeesta mutta säilyy luettelossa palautettavaksi.
+    """
+    success_message = ""
+    error_message = ""
+    form_name = ""
+
+    if request.method == "POST":
+        action = request.POST.get("action", "")
+
+        if action == "add":
+            form_name = request.POST.get("name", "").strip()
+
+            if not form_name:
+                error_message = "Please fill in all required fields."
+            elif len(form_name) > 100:
+                error_message = "The name can be at most 100 characters."
+            elif Topic.objects.filter(name__iexact=form_name).exists():
+                error_message = "A topic with this name already exists."
+            else:
+                create_topic(form_name)
+                success_message = "Topic added successfully."
+                form_name = ""
+
+        elif action in {"remove", "restore"}:
+            topic = Topic.objects.filter(pk=request.POST.get("topic_id")).first()
+            is_active = action == "restore"
+
+            if topic is None:
+                error_message = "The topic was not found."
+            else:
+                if topic.is_active != is_active:
+                    topic.is_active = is_active
+                    topic.save(update_fields=["is_active"])
+                success_message = (
+                    "Topic activated successfully."
+                    if is_active
+                    else "Topic deactivated successfully."
+                )
+
+    topics = list(
+        Topic.objects.select_related("category")
+        .annotate(feedback_count=Count("feedbacks"))
+        .order_by("name")
+    )
+
+    return render(
+        request,
+        "feedback/manage_topics.html",
+        {
+            "topics": topics,
+            "total_topics": len(topics),
+            "active_topics": sum(1 for topic in topics if topic.is_active),
+            "form_name": form_name,
+            "success_message": success_message,
+            "error_message": error_message,
+        },
+    )
 
 def results(request):
-    topics = Topic.objects.filter(category__name="Restaurant Feedback").annotate(
-        average_grade=Avg("feedbacks__grade"),
-        feedback_count=Count("feedbacks"),
-        **{
-            f"grade_{grade}_count": Count(
-                "feedbacks", filter=Q(feedbacks__grade=grade)
-            )
-            for grade in range(1, 6)
-        },
-    ).order_by("category__name", "name")
-    feedback_items = list(
-        Feedback.objects.select_related("topic", "topic__category").order_by("-created_at")
-    )
+    """Show the public feedback results page.
+
+    Tulokset ovat julkisia: sivu näytetään myös kirjautumattomalle kävijälle,
+    joten näkymässä ei ole ``login_required``- eikä ylläpitotarkistusta.
+    """
+    # Suodatin listaa vain ne aiheet, joista palautetta voi antaa juuri nyt, eli
+    # vaihtoehdot tulevat samasta lähteestä kuin lomakkeen select
+    # (feedback/topics.py).
+    slug_map = topic_slugs()
+    topics = [
+        topic
+        for topic in Topic.objects.filter(
+            category__name__in={category_name for category_name, _ in slug_map}
+        )
+        .select_related("category")
+        .annotate(
+            average_grade=Avg("feedbacks__grade"),
+            feedback_count=Count("feedbacks"),
+            **{
+                f"grade_{grade}_count": Count(
+                    "feedbacks", filter=Q(feedbacks__grade=grade)
+                )
+                for grade in range(1, 6)
+            },
+        )
+        .order_by("category__name", "name")
+        if (topic.category.name, topic.name) in slug_map
+    ]
+    feedback_items = [
+        item
+        for item in Feedback.objects.select_related("topic", "topic__category").order_by("-created_at")
+        # Aiheet, joita ei enää voi arvioida, eivät näy tulossivulla, jotta
+        # suodatin ja kommenttilista pysyvät samoina.
+        if (item.topic.category.name, item.topic.name) in slug_map
+    ]
     results_data = {
         "topics": [
             {
-                "id": topic.pk,
-                "name": f"{topic.category.name} / {topic.name}",
+                "slug": slug_map[(topic.category.name, topic.name)],
+                "name": topic.name,
                 "average": f"{topic.average_grade:.2f}" if topic.average_grade is not None else None,
                 "total": topic.feedback_count,
                 "distribution": [getattr(topic, f"grade_{grade}_count") for grade in range(1, 6)],
@@ -94,8 +208,8 @@ def results(request):
         ],
         "feedback": [
             {
-                "topic": item.topic_id,
-                "topic_name": f"{item.topic.category.name} / {item.topic.name}",
+                "topic": slug_map[(item.topic.category.name, item.topic.name)],
+                "topic_name": item.topic.name,
                 "grade": item.grade,
                 "good": item.good,
                 "bad": item.bad,
@@ -106,7 +220,7 @@ def results(request):
     }
     return render(
         request, "feedback/feedback_results.html",
-        {"topics": topics, "results_data": results_data},
+        {"topic_groups": topic_groups(), "results_data": results_data},
     )
 
 def login(request):

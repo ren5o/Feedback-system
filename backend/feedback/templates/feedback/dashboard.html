@@ -36,6 +36,7 @@
                 <a href="{% url 'about' %}">About</a>
                 <a href="{% url 'dashboard' %}" class="active" aria-current="page">Feedback</a>
                 <a href="{% url 'admin_dashboard' %}">Admin</a>
+                <a href="{% url 'results' %}">Results</a>
             </nav>
 
             <!-- Kirjautumis- ja rekisteröitymispainikkeet. -->
@@ -63,8 +64,8 @@
                 <p>Tell us about your experience. Your feedback helps us improve.</p>
             </div>
 
-            <!-- Palautekortit: yksi kortti jokaiselle kategorialle, josta
-                 palautetta voi antaa (VISIBLE_FEEDBACK_CATEGORIES). -->
+            <!-- Palautekortit: yksi kortti jokaiselle kategorialle, jossa on
+                 vähintään yksi aktiivinen aihe (feedback/topics.py). -->
             <section class="topics-grid{% if topic_groups|length == 1 %} topics-grid-single{% endif %}"
                      aria-label="Feedback topics">
 
