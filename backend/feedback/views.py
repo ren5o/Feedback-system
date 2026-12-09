@@ -74,12 +74,19 @@ staff_required = user_passes_test(lambda user: user.is_authenticated and user.is
 
 @staff_required
 def admin_dashboard(request):
-    feedback = Feedback.objects.select_related("topic", "topic__category").order_by("-created_at")
+    restaurant_feedback = Feedback.objects.filter(
+        topic__category__name="Restaurant Feedback"
+    )
+    recent_feedback = restaurant_feedback.select_related(
+        "topic", "topic__category"
+    ).order_by("-created_at")
     return render(request, "feedback/admin.html", {
-        "feedback_count": feedback.count(),
-        "active_topic_count": Topic.objects.filter(is_active=True).count(),
-        "average_grade": Feedback.objects.aggregate(value=Avg("grade"))["value"],
-        "recent_feedback": feedback[:5],
+        "feedback_count": restaurant_feedback.count(),
+        "active_topic_count": Topic.objects.filter(
+            is_active=True, category__name="Restaurant Feedback"
+        ).count(),
+        "average_grade": restaurant_feedback.aggregate(value=Avg("grade"))["value"],
+        "recent_feedback": recent_feedback[:5],
     })
 
 @staff_required

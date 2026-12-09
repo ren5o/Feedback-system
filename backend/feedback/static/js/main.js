@@ -79,7 +79,7 @@ if (registerForm) {
         row.className = "distribution-row";
 
         const label = document.createElement("span");
-        label.textContent = rating + " â˜…";
+        label.textContent = rating + " \u2605";
 
         const track = document.createElement("div");
         track.className = "distribution-track";
@@ -103,7 +103,7 @@ if (registerForm) {
         card.className = "result-comment-card";
 
         const heading = document.createElement("h3");
-        heading.textContent = item.topic_name + " â€“ " + item.grade + "/5 â˜…";
+        heading.textContent = item.topic_name + " – " + item.grade + "/5 \u2605";
 
         card.appendChild(heading);
 

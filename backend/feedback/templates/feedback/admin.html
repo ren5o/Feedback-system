@@ -1,1 +1,72 @@
-{% load static_version %}<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Dashboard | Feedback System</title><link rel="stylesheet" href="{% static_v 'css/style.css' %}"><link rel="stylesheet" href="{% static_v 'css/improvements.css' %}"><script src="{% static_v 'js/language.js' %}" defer></script></head><body><div class="landing"><header class="site-header wrap"><a class="brand" href="{% url 'home' %}">Feedback System</a><nav class="nav-links" aria-label="Admin navigation"><a href="{% url 'dashboard' %}">Feedback</a><a href="{% url 'manage_topics' %}">Manage Topics</a><a href="{% url 'results' %}">Results</a></nav><div class="auth-actions"><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-outline">Log Out</button></form></div></header><main class="admin-container wrap"><h1>Admin Dashboard</h1><section class="admin-stats" aria-label="Feedback statistics"><article class="stat-card"><p>Total Feedback</p><h2>{{ feedback_count }}</h2></article><article class="stat-card"><p>Average Rating</p><h2>{% if average_grade != None %}{{ average_grade|floatformat:2 }} / 5{% else %}No feedback{% endif %}</h2></article><article class="stat-card"><p>Active Topics</p><h2>{{ active_topic_count }}</h2></article></section><section class="admin-section"><h2>Recent Feedback</h2>{% if recent_feedback %}<div class="admin-table-wrapper"><table class="admin-table"><thead><tr><th>Restaurant</th><th>Rating</th><th>Comments</th><th>Date</th></tr></thead><tbody>{% for item in recent_feedback %}<tr><td>{{ item.topic.name }}</td><td>{{ item.grade }}/5</td><td>{{ item.good }} {{ item.bad }} {{ item.ideas }}</td><td>{{ item.created_at }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>No feedback has been submitted yet.</p>{% endif %}</section><p><a class="topic-button" href="{% url 'results' %}">View results</a> <a class="topic-button" href="{% url 'manage_topics' %}">Manage topics</a></p></main></div></body></html>
+{% load static_version %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard | Feedback System</title>
+    <link rel="stylesheet" href="{% static_v 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static_v 'css/improvements.css' %}">
+    <script src="{% static_v 'js/language.js' %}" defer></script>
+</head>
+<body>
+    <div class="landing">
+        <header class="site-header wrap">
+            <a class="brand" href="{% url 'home' %}">Feedback System</a>
+            <nav class="nav-links" aria-label="Admin navigation">
+                <a href="{% url 'dashboard' %}">Feedback</a>
+                <a href="{% url 'manage_topics' %}">Manage Topics</a>
+                <a href="{% url 'results' %}">Results</a>
+            </nav>
+            <div class="auth-actions">
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="btn btn-outline" type="submit">Log Out</button>
+                </form>
+            </div>
+        </header>
+        <main class="admin-container wrap">
+            <h1>Admin Dashboard</h1>
+            <section class="admin-stats" aria-label="Feedback statistics">
+                <article class="stat-card"><p>Total Feedback</p><h2>{{ feedback_count }}</h2></article>
+                <article class="stat-card">
+                    <p>Average Rating</p>
+                    <h2>{% if average_grade != None %}{{ average_grade|floatformat:2 }} / 5{% else %}No feedback{% endif %}</h2>
+                </article>
+                <article class="stat-card"><p>Active Topics</p><h2>{{ active_topic_count }}</h2></article>
+            </section>
+            <section class="admin-section">
+                <h2>Recent Feedback</h2>
+                {% if recent_feedback %}
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <caption class="visually-hidden">Recent restaurant feedback</caption>
+                            <thead><tr><th scope="col">Restaurant</th><th scope="col">Rating</th><th scope="col">Comments</th><th scope="col">Date</th></tr></thead>
+                            <tbody>
+                                {% for item in recent_feedback %}
+                                    <tr>
+                                        <td>{{ item.topic.name }}</td>
+                                        <td>{{ item.grade }}/5</td>
+                                        <td>
+                                            {% if item.good %}<p><strong>Good:</strong> {{ item.good }}</p>{% endif %}
+                                            {% if item.bad %}<p><strong>Needs improvement:</strong> {{ item.bad }}</p>{% endif %}
+                                            {% if item.ideas %}<p><strong>Ideas:</strong> {{ item.ideas }}</p>{% endif %}
+                                        </td>
+                                        <td>{{ item.created_at|date:"j.n.Y H:i" }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p>No feedback has been submitted yet.</p>
+                {% endif %}
+            </section>
+            <p>
+                <a class="topic-button" href="{% url 'results' %}">View results</a>
+                <a class="topic-button" href="{% url 'manage_topics' %}">Manage topics</a>
+            </p>
+        </main>
+    </div>
+</body>
+</html>

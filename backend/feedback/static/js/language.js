@@ -535,6 +535,12 @@
     ]);
 
     addTranslations([
+        ["Restaurant", "Ravintola", "Restaurang", "Ресторан", "Restaurant", "Restaurace"],
+        ["Comments", "Kommentit", "Kommentarer", "Комментарии", "Kommentare", "Komentáře"],
+        ["Good:", "Hyvää:", "Bra:", "Хорошее:", "Gut:", "Dobré:"],
+        ["Needs improvement:", "Kehitettävää:", "Behöver förbättras:", "Что улучшить:", "Verbesserungsbedarf:", "Co zlepšit:"],
+        ["Ideas:", "Ideat:", "Idéer:", "Идеи:", "Ideen:", "Nápady:"],
+        ["No feedback", "Ei palautteita", "Ingen respons", "Нет отзывов", "Kein Feedback", "Žádná zpětná vazba"],
         ["Admin Dashboard", "Ylläpidon etusivu", "Administratörens startsida", "Панель администратора", "Admin-Dashboard", "Nástěnka správce"],
         ["Admin navigation", "Ylläpidon navigaatio", "Administratörsnavigering", "Навигация администратора", "Admin-Navigation", "Navigace správce"],
         ["No feedback has been submitted yet.", "Palautteita ei ole vielä annettu.", "Ingen respons har skickats ännu.", "Отзывы ещё не отправлялись.", "Es wurde noch kein Feedback abgegeben.", "Zatím nebyla odeslána žádná zpětná vazba."],
