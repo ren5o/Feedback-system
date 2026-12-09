@@ -21,7 +21,7 @@
     --cream: #fff0e7;
     --orange: #ff922f;
     --pink: #ff4d6d;
-    --dark: #100c40;
+    --dark: #000000;
 
     /* Läpinäkyvät pinnat ja tekstit */
     --muted: rgba(255, 255, 255, 0.85);
@@ -52,22 +52,10 @@
     --toggle-hover-border: var(--glass-border);
 
     /* Etusivun tausta ja koristeet */
-    --landing-bg:
-        radial-gradient(
-            ellipse at 90% 40%,
-            rgba(170, 35, 190, 0.38),
-            transparent 45%
-        ),
-        linear-gradient(
-            120deg,
-            #3823aa 0%,
-            #2821a1 42%,
-            #211b87 74%,
-            #4b1aa8 100%
-        );
-    --landing-glow-opacity: 1;
-    --wave-opacity: 0.8;
-    --wave-secondary-opacity: 0.7;
+    --landing-bg: #000000;
+    --landing-glow-opacity: 0;
+    --wave-opacity: 0;
+    --wave-secondary-opacity: 0;
 }
 
 /* ---------- LIGHT MODE ---------- */
@@ -78,7 +66,7 @@
     --cream: #fff3e8;
     --orange: #ff922f;
     --pink: #ff4d6d;
-    --dark: #f5f3fb;
+    --dark: #ffffff;
 
     /* Läpinäkyvät pinnat ja tekstit */
     --muted: rgba(33, 27, 60, 0.78);
@@ -110,21 +98,10 @@
     --toggle-hover-border: rgba(55, 42, 105, 0.38);
 
     /* Etusivun tausta ja koristeet */
-    --landing-bg:
-        radial-gradient(
-            ellipse at 90% 40%,
-            rgba(218, 179, 255, 0.45),
-            transparent 48%
-        ),
-        linear-gradient(
-            120deg,
-            #f5edff 0%,
-            #e9eaff 45%,
-            #f5e9f4 100%
-        );
-    --landing-glow-opacity: 0.18;
-    --wave-opacity: 0.12;
-    --wave-secondary-opacity: 0.08;
+    --landing-bg: #ffffff;
+    --landing-glow-opacity: 0;
+    --wave-opacity: 0;
+    --wave-secondary-opacity: 0;
 }
 
 *,
@@ -2456,11 +2433,18 @@ textarea:focus-visible {
     padding: 0;
     border: 1px solid var(--glass-border);
     border-radius: 50%;
-    background: var(--glass);
+    background: #111111;
+    color: #ffffff;
     color: inherit;
     font-size: 22px;
     line-height: 1;
     transition: background-color 160ms ease, transform 160ms ease;
+}
+
+:root[data-theme="light"] .theme-toggle {
+    border-color: #111111;
+    background: #ffffff;
+    color: #111111;
 }
 
 .theme-toggle:hover {
