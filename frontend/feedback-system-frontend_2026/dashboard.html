@@ -48,58 +48,38 @@
             <div class="dashboard-header">
                 <span class="dashboard-label">USER DASHBOARD</span>
 
-                <h1>Choose a Feedback Topic</h1>
+                <h1>Give Feedback</h1>
 
-                <p>
-                    Select a topic below and share your experience.
-                    Your feedback helps us improve.
-                </p>
+                <p>Tell us about your experience. Your feedback helps us improve.</p>
             </div>
 
-            <!-- Palautekortit -->
-            <section class="topics-grid" aria-label="Feedback topics">
+            <!-- Palautekortit: vain ne aiheet, joista palautetta voi antaa. -->
+            <section class="topics-grid topics-grid-single" aria-label="Feedback topics">
 
                 <article class="topic-card">
-                    <div class="topic-icon" aria-hidden="true">📚</div>
+                    <div class="topic-icon" aria-hidden="true">🍽️</div>
 
-                    <h2>Course Feedback</h2>
-
-                    <p>
-                        Share your thoughts about courses,
-                        teaching and learning experiences.
-                    </p>
-
-                    <a class="topic-button" href="feedback.html?category=course">
-                        Give Feedback →
-                    </a>
-                </article>
-
-                <article class="topic-card">
-                    <div class="topic-icon" aria-hidden="true">💻</div>
-
-                    <h2>Website Feedback</h2>
+                    <h2>Restaurant Feedback</h2>
 
                     <p>
-                        Tell us what you think about the website
-                        and its usability.
+                        Rate the restaurants you have visited and tell us
+                        what was good, what could be better and how we can
+                        improve.
                     </p>
 
-                    <a class="topic-button" href="feedback.html?category=website">
-                        Give Feedback →
-                    </a>
-                </article>
+                    <div class="topic-card-topics">
+                        <span class="dashboard-label">RESTAURANTS YOU CAN RATE</span>
 
-                <article class="topic-card">
-                    <div class="topic-icon" aria-hidden="true">🗓️</div>
+                        <ul class="topic-card-list" aria-label="Restaurant Feedback topics">
+                            <li>Pippuri &amp; Pannu</li>
+                            <li>Kuulas Kallio</li>
+                            <li>Satamasilta Bistro</li>
+                            <li>Metsämarja</li>
+                            <li>Kultainen Kettu</li>
+                        </ul>
+                    </div>
 
-                    <h2>Event Feedback</h2>
-
-                    <p>
-                        Rate your experience and suggest
-                        improvements for future events.
-                    </p>
-
-                    <a class="topic-button" href="feedback.html?category=event">
+                    <a class="topic-button" href="feedback.html?category=restaurant">
                         Give Feedback →
                     </a>
                 </article>

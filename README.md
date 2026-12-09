@@ -16,6 +16,7 @@ Projekti 2026 – palautesovellus.
 - Lomake validoi aiheen ja arvosanan (1–5) palvelimella ja säilyttää syötetyt arvot, jos lähetys epäonnistuu.
 - Saman käyttäjän uusi palaute samasta aiheesta päivittää aiemman palautteen sen sijaan, että syntyisi duplikaatti.
 - Palautteen aiheet luetaan yhdestä paikasta (`backend/feedback/constants.py`), joten uusia aiheita voi lisätä ilman template-muutoksia.
+- Dashboardin aihekortit muodostuvat samasta paikasta (`VISIBLE_FEEDBACK_CATEGORIES`), joten sivulla näkyy vain ravintolapalaute ja sen viisi aihetta: juuri ne, joista palautetta voi antaa.
 - Rekisteröitymis- ja palautelomakkeissa on CSRF-suojaus ja palvelinpuolen validointi.
 - Palautelomakkeen kentät validoidaan `backend/feedback/forms.py`-tiedoston `FeedbackForm`-luokassa ja tallennus tehdään transaktion sisällä.
 - Uloskirjautumispainike toimii POST-lomakkeella kaikilla sivuilla (etusivu, dashboard, admin, aiheiden hallinta ja tulokset), joten kirjautuminen päättyy oikeasti.
@@ -28,6 +29,7 @@ Projekti 2026 – palautesovellus.
 - `backend/feedback/views.py` – kirjautuminen, rekisteröityminen, uloskirjautuminen ja palautteen tallennus.
 - `backend/feedback/models.py` – kategoriat, aiheet ja palautteet.
 - `backend/feedback/constants.py` – palautteen aiheet ja kategoriat yhdessä paikassa.
+- `backend/feedback/template_tags.py` – staattisten tiedostojen versiointitagi `static_v`, joka pitää CSS- ja JS-muutokset tuoreina kehityksessä.
 - `backend/feedback/forms.py` – palautelomakkeen validointi ja tallennus.
 - `backend/feedback/templates/feedback/` – Djangon HTML-templatet.
 - `backend/feedback/static/` – CSS- ja JavaScript-tiedostot.
@@ -50,7 +52,7 @@ Avaa selaimessa `http://127.0.0.1:8000/`.
 - `/login/` – kirjautuminen
 - `/register/` – rekisteröityminen
 - `/logout/` – uloskirjautuminen POST-pyynnöllä
-- `/dashboard/` – palautekategorioiden valinta
+- `/dashboard/` – palautekategorian valinta (näyttää vain aiheet, joista palautetta voi antaa)
 - `/feedback/` – palautteen lähetys
 - `/staff/results/` – palautekooste ja arvosanajakauma (ravintola-aiheet)
 
@@ -64,7 +66,7 @@ Suorita testit `backend`-kansiossa:
 python manage.py test feedback
 ```
 
-Testit kattavat muun muassa kirjautumispakon, palautteen tallennuksen kirjautuneelle käyttäjälle, arvosanan rajat (1–5), tekstikenttien siistimisen, saman aiheen uudelleenlähetyksen päivityksenä sekä sen, ettei toisen käyttäjän palaute muutu. Lisäksi testataan uloskirjautuminen (vain POST sallittu) ja se, että palautelomakkeen aihevalinnat muodostuvat `constants.py`-tiedostosta.
+Testit kattavat muun muassa kirjautumispakon, palautteen tallennuksen kirjautuneelle käyttäjälle, arvosanan rajat (1–5), tekstikenttien siistimisen, saman aiheen uudelleenlähetyksen päivityksenä sekä sen, ettei toisen käyttäjän palaute muutu. Lisäksi testataan uloskirjautuminen (vain POST sallittu), se että palautelomakkeen aihevalinnat muodostuvat `constants.py`-tiedostosta ja se, että dashboard listaa vain ne kategoriat, joista palautetta voi antaa.
 
 ## Huomio frontend-versiosta
 

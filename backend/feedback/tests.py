@@ -1,5 +1,7 @@
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
+from django.template import Context, Template
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
@@ -11,6 +13,7 @@ from .constants import (
 )
 from .forms import FeedbackForm
 from .models import Category, Feedback, Topic
+from .template_tags import static_v
 
 
 class FeedbackStatisticsTests(TestCase):
@@ -242,6 +245,45 @@ class FeedbackTopicConfigTests(SimpleTestCase):
 
         self.assertEqual([group["slug"] for group in groups], ["restaurant"])
         self.assertTrue(all(group["topics"] for group in groups))
+        self.assertTrue(all(group["icon"] for group in groups))
+        self.assertTrue(all(group["description"] for group in groups))
+        self.assertTrue(all(group["topics_label"] for group in groups))
+
+    def test_dashboard_lists_only_categories_that_can_be_given_feedback(self):
+        response = self.client.get(reverse("dashboard"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["topic_groups"], topic_groups())
+        self.assertContains(response, "Restaurant Feedback")
+
+        for group in topic_groups():
+            self.assertContains(response, group["topics_label"])
+
+        self.assertContains(response, f"{reverse('feedback')}?category=restaurant")
+
+        # Staattiset tiedostot versioidaan, jotta selain ei käytä vanhaa CSS:ää.
+        self.assertContains(response, "css/style.css?v=")
+        self.assertContains(response, "css/improvements.css?v=")
+
+        for hidden_category in (
+            "Course Feedback",
+            "Website Feedback",
+            "Event Feedback",
+        ):
+            with self.subTest(category=hidden_category):
+                self.assertNotContains(response, hidden_category)
+
+    def test_dashboard_card_texts_have_translations(self):
+        # Korttien tekstit käännetään JavaScriptissä, joten jokaisella
+        # näkyvällä tekstillä täytyy olla käännösavain language.js:ssä.
+        language_js = (
+            settings.BASE_DIR / "feedback" / "static" / "js" / "language.js"
+        ).read_text(encoding="utf-8")
+
+        for group in topic_groups():
+            for text in (group["name"], group["description"], group["topics_label"]):
+                with self.subTest(text=text):
+                    self.assertIn(f'["{text}"', language_js)
 
     def test_every_form_choice_maps_to_a_category_and_topic(self):
         for slug, label in FeedbackForm().fields["topic"].choices:
@@ -291,3 +333,24 @@ class LogoutTests(TestCase):
                 response = self.client.get(reverse(url_name))
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, f'action="{reverse("logout")}"')
+
+
+class StaticVersionTagTests(SimpleTestCase):
+    def test_static_v_appends_modification_time_as_version(self):
+        url = static_v("css/improvements.css")
+
+        self.assertTrue(url.startswith(settings.STATIC_URL))
+        self.assertRegex(url, r"\?v=\d+$")
+
+    def test_unknown_static_file_keeps_plain_url(self):
+        self.assertEqual(
+            static_v("css/does-not-exist.css"),
+            f"{settings.STATIC_URL}css/does-not-exist.css",
+        )
+
+    def test_library_is_usable_in_templates(self):
+        rendered = Template(
+            "{% load static_version %}{% static_v 'css/improvements.css' %}"
+        ).render(Context())
+
+        self.assertRegex(rendered, r"\?v=\d+$")

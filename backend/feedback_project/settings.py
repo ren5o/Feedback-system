@@ -64,6 +64,11 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
+            # Staattisten tiedostojen versiointitagi `{% load static_version %}`.
+            # Rekisteröinti tässä, jotta erillistä templatetags-pakettia ei tarvita.
+            'libraries': {
+                'static_version': 'feedback.template_tags',
+            },
         },
     },
 ]

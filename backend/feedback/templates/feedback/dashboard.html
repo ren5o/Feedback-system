@@ -1,4 +1,4 @@
-{% load static %}
+{% load static_version %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,12 +7,12 @@
     <title>Dashboard | Feedback System</title>
 
     <!-- Yhteiset tyylit -->
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <link rel="stylesheet" href="{% static 'css/improvements.css' %}">
+    <link rel="stylesheet" href="{% static_v 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static_v 'css/improvements.css' %}">
 
     <!-- Yhteiset toiminnot -->
-    <script src="{% static 'js/main.js' %}" defer></script>
-    <script src="{% static 'js/language.js' %}" defer></script>
+    <script src="{% static_v 'js/main.js' %}" defer></script>
+    <script src="{% static_v 'js/language.js' %}" defer></script>
 </head>
 
 <body>
@@ -58,61 +58,39 @@
             <div class="dashboard-header">
                 <span class="dashboard-label">USER DASHBOARD</span>
 
-                <h1>Choose a Feedback Topic</h1>
+                <h1>Give Feedback</h1>
 
-                <p>
-                    Select a topic below and share your experience.
-                    Your feedback helps us improve.
-                </p>
+                <p>Tell us about your experience. Your feedback helps us improve.</p>
             </div>
 
-            <!-- Palautekortit -->
-            <section class="topics-grid" aria-label="Feedback topics">
+            <!-- Palautekortit: yksi kortti jokaiselle kategorialle, josta
+                 palautetta voi antaa (VISIBLE_FEEDBACK_CATEGORIES). -->
+            <section class="topics-grid{% if topic_groups|length == 1 %} topics-grid-single{% endif %}"
+                     aria-label="Feedback topics">
 
-                <article class="topic-card">
-                    <div class="topic-icon" aria-hidden="true">📚</div>
+                {% for group in topic_groups %}
+                    <article class="topic-card">
+                        <div class="topic-icon" aria-hidden="true">{{ group.icon }}</div>
 
-                    <h2>Course Feedback</h2>
+                        <h2>{{ group.name }}</h2>
 
-                    <p>
-                        Share your thoughts about courses,
-                        teaching and learning experiences.
-                    </p>
+                        <p>{{ group.description }}</p>
 
-                    <a class="topic-button" href="{% url 'feedback' %}?category=course">
-                        Give Feedback →
-                    </a>
-                </article>
+                        <div class="topic-card-topics">
+                            <span class="dashboard-label">{{ group.topics_label }}</span>
 
-                <article class="topic-card">
-                    <div class="topic-icon" aria-hidden="true">💻</div>
+                            <ul class="topic-card-list" aria-label="{{ group.name }} topics">
+                                {% for topic in group.topics %}
+                                    <li>{{ topic.name }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
 
-                    <h2>Website Feedback</h2>
-
-                    <p>
-                        Tell us what you think about the website
-                        and its usability.
-                    </p>
-
-                    <a class="topic-button" href="{% url 'feedback' %}?category=website">
-                        Give Feedback →
-                    </a>
-                </article>
-
-                <article class="topic-card">
-                    <div class="topic-icon" aria-hidden="true">🗓️</div>
-
-                    <h2>Event Feedback</h2>
-
-                    <p>
-                        Rate your experience and suggest
-                        improvements for future events.
-                    </p>
-
-                    <a class="topic-button" href="{% url 'feedback' %}?category=event">
-                        Give Feedback →
-                    </a>
-                </article>
+                        <a class="topic-button" href="{% url 'feedback' %}?category={{ group.slug }}">
+                            Give Feedback →
+                        </a>
+                    </article>
+                {% endfor %}
 
             </section>
 

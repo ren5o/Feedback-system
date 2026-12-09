@@ -1,4 +1,4 @@
-{% load static %}
+{% load static_version %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,14 +11,14 @@
     <title>Manage Topics – Feedback System</title>
 
     <!-- Sovelluksen yhteinen CSS-tiedosto. -->
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static_v 'css/style.css' %}">
 
     <!-- Fonttikokojen ja ulkoasun parannukset. -->
-    <link rel="stylesheet" href="{% static 'css/improvements.css' %}">
+    <link rel="stylesheet" href="{% static_v 'css/improvements.css' %}">
 
     <!-- Sovelluksen JavaScript-tiedosto. -->
-    <script src="{% static 'js/main.js' %}" defer></script>
-    <script src="{% static 'js/language.js' %}" defer></script>
+    <script src="{% static_v 'js/main.js' %}" defer></script>
+    <script src="{% static_v 'js/language.js' %}" defer></script>
 </head>
 
 <body>

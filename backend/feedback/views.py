@@ -18,7 +18,12 @@ def about(request):
     return render(request, "feedback/about.html")
 
 def dashboard(request):
-    return render(request, "feedback/dashboard.html")
+    """List the feedback topics the user can actually give feedback for."""
+    return render(
+        request,
+        "feedback/dashboard.html",
+        {"topic_groups": topic_groups()},
+    )
 
 @login_required(login_url="login")
 def feedback_form(request):
