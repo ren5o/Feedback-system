@@ -175,6 +175,119 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
 
+/* Yksittäinen aihekortti: rajataan luettavan levyiseksi ja keskitetään,
+   jotta kortti ei veny koko ikkunan levyiseksi. */
+
+.dashboard-container .topics-grid-single {
+    grid-template-columns: minmax(0, 1000px);
+    justify-content: center;
+}
+
+/* Kortin aihelista kertoo, mistä aiheista palautetta voi antaa. */
+
+.dashboard-container .topic-card-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+
+    margin: 0 0 25px;
+    padding: 0;
+
+    list-style: none;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.dashboard-container .topic-card-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    padding: 7px 14px;
+
+    border: 1px solid rgba(255, 146, 47, 0.35);
+    border-radius: 999px;
+
+    background: rgba(255, 146, 47, 0.14);
+
+    overflow-wrap: anywhere;
+}
+
+.dashboard-container .topic-card-list li::before {
+    content: "•";
+    flex: none;
+    color: var(--pink);
+}
+
+/* Leveällä näytöllä kortin sisältö jaetaan kahdelle palstalle, jotta
+   yksittäinen kortti ei näytä tyhjältä koko ikkunan levyisenä. */
+
+@media (min-width: 900px) {
+
+    .dashboard-container .topics-grid-single .topic-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        grid-template-rows: auto auto 1fr auto;
+
+        column-gap: 44px;
+
+        min-height: 340px;
+        padding: 44px 48px;
+
+        align-items: start;
+    }
+
+    .dashboard-container .topics-grid-single .topic-card p {
+        max-width: 46ch;
+        margin-bottom: 30px;
+    }
+
+    /* Aiheet omassa paneelissaan oikealla palstalla. */
+
+    .dashboard-container .topics-grid-single .topic-card-topics {
+        grid-column: 2;
+        grid-row: 1 / -1;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+
+        align-self: stretch;
+
+        margin: 0;
+        padding: 26px 24px;
+
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+
+        background: rgba(255, 255, 255, 0.06);
+    }
+
+    .dashboard-container .topics-grid-single .topic-card-topics .dashboard-label {
+        margin-bottom: 0;
+    }
+
+    .dashboard-container .topics-grid-single .topic-card-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+
+        margin: 0;
+    }
+
+    .dashboard-container .topics-grid-single .topic-button {
+        justify-self: start;
+
+        width: auto;
+        min-width: 240px;
+        margin-top: 0;
+    }
+}
+
 /* Kortin otsikko skaalautuu kortin leveyden mukaan. */
 .dashboard-container .topic-card {
     container-type: inline-size;

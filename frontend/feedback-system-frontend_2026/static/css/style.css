@@ -34,7 +34,6 @@
     --accent-number: #ffad33;
     --accent-count: #ffcb88;
     --accent-step: #ffbd72;
-    --accent-chip: #ffe0ae;
     --accent-label: #ffffff;
 
     /* Reunat, taustat ja varjot */
@@ -93,7 +92,6 @@
     --accent-number: #e68c33;
     --accent-count: #e68c33;
     --accent-step: #e68c33;
-    --accent-chip: #e68c33;
     --accent-label: #c56703;
 
     /* Reunat, taustat ja varjot */
@@ -817,16 +815,10 @@ textarea:focus-visible {
     padding: 28px;
 
     border-radius: 24px;
-
-    transition:
-        transform 0.2s,
-        box-shadow 0.2s;
 }
 
-.topic-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
-}
+/* Kortti ei ole klikattava, joten hover ei nosta sitä eikä lisää varjoa.
+   Ainoa hover-tehoste on Give Feedback -painikkeessa. */
 
 .topic-icon {
     display: flex;
@@ -1744,32 +1736,6 @@ textarea:focus-visible {
     color: var(--muted);
     font-size: 15px;
     line-height: 1.7;
-}
-
-/* Teknologiatunnisteet, jos vanha About-HTML on käytössä. */
-
-.about-tech-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-
-    margin-top: 20px;
-}
-
-.about-tech-list span {
-    display: inline-flex;
-    align-items: center;
-
-    padding: 9px 15px;
-
-    border: 1px solid rgba(255, 190, 110, 0.5);
-    border-radius: 999px;
-
-    background: rgba(255, 146, 47, 0.15);
-    color: var(--accent-chip);
-
-    font-size: 14px;
-    font-weight: 700;
 }
 
 .about-development-note {

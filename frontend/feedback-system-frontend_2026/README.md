@@ -4,7 +4,7 @@ Responsiivinen palautesovelluksen käyttöliittymä HTML:llä, CSS:llä ja JavaS
 
 ## Sivut
 - `index.html` – etusivu; `about.html` – sovelluksen esittely.
-- `dashboard.html` – valitse Course-, Website- tai Event Feedback.
+- `dashboard.html` – valitse ravintolapalaute (Restaurant Feedback).
 - `feedback.html` – valitse aliaihe, anna 1–5 tähden arvio ja kommentit.
 - `login.html` ja `register.html` – kirjautumis- ja rekisteröitymislomakkeet.
 - `admin.html` – ylläpidon yhteenveto.
