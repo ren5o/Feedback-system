@@ -534,6 +534,22 @@
         ["Send updates more often.", "Lähetä päivityksiä useammin.", "Skicka uppdateringar oftare.", "Отправлять обновления чаще.", "Häufiger Updates senden.", "Posílat aktualizace častěji."]
     ]);
 
+    addTranslations([
+        ["Admin Dashboard", "Ylläpidon etusivu", "Administratörens startsida", "Панель администратора", "Admin-Dashboard", "Nástěnka správce"],
+        ["Admin navigation", "Ylläpidon navigaatio", "Administratörsnavigering", "Навигация администратора", "Admin-Navigation", "Navigace správce"],
+        ["No feedback has been submitted yet.", "Palautteita ei ole vielä annettu.", "Ingen respons har skickats ännu.", "Отзывы ещё не отправлялись.", "Es wurde noch kein Feedback abgegeben.", "Zatím nebyla odeslána žádná zpětná vazba."],
+        ["View results", "Näytä tulokset", "Visa resultat", "Посмотреть результаты", "Ergebnisse ansehen", "Zobrazit výsledky"],
+        ["Manage topics", "Hallinnoi aiheita", "Hantera ämnen", "Управление темами", "Themen verwalten", "Spravovat témata"],
+        ["Manage Topics", "Aiheiden hallinta", "Hantera ämnen", "Управление темами", "Themen verwalten", "Správa témat"],
+        ["Add restaurants, rename them or deactivate them in Django administration. Only active topics appear on the feedback form.", "Lisää ravintoloita, nimeä niitä uudelleen tai poista ne käytöstä Djangon ylläpidossa. Vain aktiiviset aiheet näkyvät palautelomakkeella.", "Lägg till restauranger, byt namn på dem eller inaktivera dem i Djangos administration. Endast aktiva ämnen visas i formuläret.", "Добавляйте рестораны, переименовывайте их или отключайте в панели Django. В форме отображаются только активные темы.", "Fügen Sie Restaurants hinzu, benennen Sie sie um oder deaktivieren Sie sie in der Django-Verwaltung. Im Feedbackformular erscheinen nur aktive Themen.", "Přidávejte restaurace, přejmenovávejte je nebo deaktivujte v administraci Django. Ve formuláři se zobrazují pouze aktivní témata."],
+        ["Open topic management", "Avaa aiheiden hallinta", "Öppna ämneshanteringen", "Открыть управление темами", "Themenverwaltung öffnen", "Otevřít správu témat"],
+        ["Topics", "Aiheet", "Ämnen", "Темы", "Themen", "Témata"],
+        ["Active", "Aktiivinen", "Aktiv", "Активно", "Aktiv", "Aktivní"],
+        ["Inactive", "Ei aktiivinen", "Inaktiv", "Неактивно", "Inaktiv", "Neaktivní"],
+        ["Back to Admin", "Takaisin ylläpitoon", "Tillbaka till administrationen", "Назад в панель администратора", "Zurück zum Admin-Dashboard", "Zpět na nástěnku správce"],
+        ["Django topic management", "Aiheiden hallinta Djangossa", "Ämneshantering i Django", "Управление темами Django", "Django-Themenverwaltung", "Správa témat v Djangu"]
+    ]);
+
     function ensureLanguageControls() {
         const header = document.querySelector(".site-header");
         if (!header) {

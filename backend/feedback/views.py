@@ -131,6 +131,9 @@ def results(request):
     )
 
 def login(request):
+    if request.user.is_authenticated:
+        return redirect("dashboard")
+
     error_message = ""
     # `next` lets login_required send the user back to the feedback form.
     next_url = request.POST.get("next") or request.GET.get("next", "")
@@ -168,6 +171,9 @@ def logout(request):
     return redirect("home")
 
 def register(request):
+    if request.user.is_authenticated:
+        return redirect("dashboard")
+
     error_message = ""
 
     if request.method == "POST":

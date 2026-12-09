@@ -1,1 +1,44 @@
-{% load static_version %}<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage Topics | Feedback System</title><link rel="stylesheet" href="{% static_v 'css/style.css' %}"><link rel="stylesheet" href="{% static_v 'css/improvements.css' %}"></head><body><div class="landing"><header class="site-header wrap"><a class="brand" href="{% url 'home' %}">Feedback System</a><nav class="nav-links" aria-label="Admin navigation"><a href="{% url 'admin_dashboard' %}">Admin</a><a href="{% url 'results' %}">Results</a><a href="{% url 'admin:feedback_topic_changelist' %}">Django topic management</a></nav><div class="auth-actions"><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-outline">Log Out</button></form></div></header><main class="manage-container wrap"><h1>Manage Topics</h1><p>Add restaurants, rename them or deactivate them in Django administration. Only active topics appear on the feedback form.</p><p><a class="topic-button" href="{% url 'admin:feedback_topic_changelist' %}">Open topic management</a></p><h2>Topics</h2><ul>{% for topic in topics %}<li>{{ topic.name }} ({{ topic.category.name }}) — {% if topic.is_active %}Active{% else %}Inactive{% endif %}</li>{% empty %}<li>No topics available.</li>{% endfor %}</ul><p><a class="btn btn-outline" href="{% url 'admin_dashboard' %}">Back to Admin</a></p></main></div></body></html>
+{% load static_version %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage Topics | Feedback System</title>
+    <link rel="stylesheet" href="{% static_v 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static_v 'css/improvements.css' %}">
+    <script src="{% static_v 'js/language.js' %}" defer></script>
+</head>
+<body>
+    <div class="landing">
+        <header class="site-header wrap">
+            <a class="brand" href="{% url 'home' %}">Feedback System</a>
+            <nav class="nav-links" aria-label="Admin navigation">
+                <a href="{% url 'admin_dashboard' %}">Admin</a>
+                <a href="{% url 'results' %}">Results</a>
+                <a href="{% url 'admin:feedback_topic_changelist' %}">Django topic management</a>
+            </nav>
+            <div class="auth-actions">
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="btn btn-outline" type="submit">Log Out</button>
+                </form>
+            </div>
+        </header>
+        <main class="manage-container wrap">
+            <h1>Manage Topics</h1>
+            <p>Add restaurants, rename them or deactivate them in Django administration. Only active topics appear on the feedback form.</p>
+            <p><a class="topic-button" href="{% url 'admin:feedback_topic_changelist' %}">Open topic management</a></p>
+            <h2>Topics</h2>
+            <ul>
+                {% for topic in topics %}
+                    <li>{{ topic.name }} ({{ topic.category.name }}) — {% if topic.is_active %}Active{% else %}Inactive{% endif %}</li>
+                {% empty %}
+                    <li>No topics available.</li>
+                {% endfor %}
+            </ul>
+            <p><a class="btn btn-outline" href="{% url 'admin_dashboard' %}">Back to Admin</a></p>
+        </main>
+    </div>
+</body>
+</html>
