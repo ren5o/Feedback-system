@@ -27,7 +27,7 @@ def fill_slugs(apps, schema_editor):
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('feedback', '0003_alter_feedback_options'),
+        ('feedback', '0004_alter_feedback_options'),
     ]
 
     operations = [

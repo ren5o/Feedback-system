@@ -2,7 +2,7 @@
 
 Sovellus kerää palautetta vain ravintoloista, joten kategorioita on yksi:
 ``Restaurant Feedback``. ``FEEDBACK_TOPICS`` on siemenlista: migraatio
-``0005_seed_topics`` kopioi siitä oletusravintolat tietokantaan, minkä jälkeen
+``0006_seed_topics`` kopioi siitä oletusravintolat tietokantaan, minkä jälkeen
 aiheet luetaan aina tietokannasta (``feedback/topics.py``). Uusia ravintoloita
 lisätään ja poistetaan Manage Topics -sivulla, joten lomake, koontinäyttö ja
 tulokset pysyvät samoina.

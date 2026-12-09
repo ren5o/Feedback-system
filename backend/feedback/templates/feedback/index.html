@@ -52,7 +52,7 @@
                 <a href="{% url 'home' %}" class="active" aria-current="page">Home</a>
                 <a href="{% url 'about' %}">About</a>
                 <a href="{% url 'dashboard' %}">Feedback</a>
-                <a href="{% url 'admin_dashboard' %}">Admin</a>
+                {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}">Admin</a>{% endif %}
                 <a href="{% url 'results' %}" data-i18n="results">Results</a>
             </nav>
 
@@ -99,13 +99,19 @@
                     </p>
 
                     <div class="hero-buttons">
-                        <a href="{% url 'login' %}" class="btn btn-light">
-                            Log In <span aria-hidden="true">⟶</span>
-                        </a>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'dashboard' %}" class="btn btn-light">
+                                Give Feedback <span aria-hidden="true">⟶</span>
+                            </a>
+                        {% else %}
+                            <a href="{% url 'login' %}" class="btn btn-light">
+                                Log In <span aria-hidden="true">⟶</span>
+                            </a>
 
-                        <a href="{% url 'register' %}" class="btn btn-outline">
-                            Register
-                        </a>
+                            <a href="{% url 'register' %}" class="btn btn-outline">
+                                Register
+                            </a>
+                        {% endif %}
                     </div>
 
                 </div>

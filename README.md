@@ -1,6 +1,6 @@
-# Feedback System
+# Feedback System 2026
 
-Projekti 2026 – palautesovellus.
+HAMKin ravintolapalautesovellus. Varsinainen sovellus on Django-backendissa; `frontend/feedback-system-frontend_2026/` sisältää erillisen staattisen demon.
 
 ## Tähän mennessä toteutettu
 
@@ -23,32 +23,58 @@ Projekti 2026 – palautesovellus.
 - Uloskirjautumispainike toimii POST-lomakkeella kaikilla sivuilla (etusivu, dashboard, admin, aiheiden hallinta ja tulokset), joten kirjautuminen päättyy oikeasti.
 - Ylläpidon koontinäyttö (`/staff/`) hakee tilastot ja kymmenen viimeisintä palautetta tietokannasta, joten uusi palaute näkyy taulukossa heti tallennuksen jälkeen.
 - Tulossivu (`/results/`) on julkinen: palautekoosteen näkee ilman kirjautumista ja ylläpitäjän oikeuksia. Sivu käyttää tavallista päävalikkoa ja merkitsee `Results`-linkin aktiiviseksi, ja vanha osoite `/staff/results/` ohjaa pysyvästi uuteen osoitteeseen.
+- Ylläpidon sivut (`/staff/` ja `/staff/topics/`) vaativat kirjautuneen ylläpitäjän (`is_staff`): kirjautumaton käyttäjä ohjataan kirjautumissivulle `next`-parametrilla, eikä `Admin`-linkki näy tavalliselle käyttäjälle.
 - Django-tarkistus on suoritettu onnistuneesti komennolla `python manage.py check`.
 - Testit on suoritettu onnistuneesti komennolla `python manage.py test feedback`.
 
-## Projektin rakenne
+## Rakenne ja teknologiat
 
-- `backend/` – Django-projekti, näkymät, mallit, templatet ja tietokanta.
+- `backend/feedback/` – Django-sovellus, mallit, lomakkeet, näkymät, testit ja staattiset tiedostot.
+- `backend/feedback_project/` – Django-asetukset ja URL-reitit.
+- SQLite tallennukseen ja Djangon ORM tietokantakyselyihin.
+- Python 3.11+ ja Django 6.1 (ks. `backend/requirements.txt`).
 - `backend/feedback/views.py` – kirjautuminen, rekisteröityminen, uloskirjautuminen ja palautteen tallennus.
 - `backend/feedback/models.py` – kategoriat, aiheet (slug-tunnisteineen) ja palautteet.
 - `backend/feedback/topics.py` – aiheiden luku tietokannasta: lomakkeen vaihtoehdot, dashboardin kortit ja tulossivun suodatin.
-- `backend/feedback/constants.py` – oletusravintolat ja ravintolakortin ulkoasu; migraatio `0005_seed_topics` lisää oletusravintolat tietokantaan ja `0006_restaurant_topics_only` poistaa muut kuin ravintolapalautteet.
+- `backend/feedback/constants.py` – oletusravintolat ja ravintolakortin ulkoasu; migraatio `0006_seed_topics` lisää oletusravintolat tietokantaan ja `0007_restaurant_topics_only` poistaa muut kuin ravintolapalautteet. Myös migraatio `0003_add_restaurant_feedback_topics` ja komento `seed_restaurants` varmistavat viisi alkuperäistä ravintolaa.
+- `backend/feedback/management/commands/seed_restaurants.py` – luo viisi alkuperäistä ravintolaa ilman että olemassa olevia aiheita ylikirjoitetaan.
 - `backend/feedback/template_tags.py` – staattisten tiedostojen versiointitagi `static_v`, joka pitää CSS- ja JS-muutokset tuoreina kehityksessä.
 - `backend/feedback/forms.py` – palautelomakkeen validointi ja tallennus.
 - `backend/feedback/templates/feedback/` – Djangon HTML-templatet.
 - `backend/feedback/static/` – CSS- ja JavaScript-tiedostot.
 - `frontend/feedback-system-frontend_2026/` – erillinen staattinen frontend-versio ja käyttöliittymän demot.
 
-## Django-backendin käynnistys
+## Paikallinen käyttöönotto
 
-Suorita komennot `backend`-kansiossa:
+Suorita komennot `backend`-kansiossa.
+
+Windows PowerShell:
 
 ```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python manage.py migrate
+python manage.py seed_restaurants
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+macOS:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_restaurants
+python manage.py createsuperuser
 python manage.py runserver
 ```
 
 Avaa selaimessa `http://127.0.0.1:8000/`.
+
+`seed_restaurants` luo tarvittaessa viisi alkuperäistä ravintolaa eikä poista tai ylikirjoita olemassa olevia aiheita. Ylläpitäjä luodaan Django-komennolla `createsuperuser`; Django Admin on osoitteessa `/admin/`. SQLite-tietokantaa (`backend/db.sqlite3`) ei toimiteta versionhallinnassa, joten tietokanta syntyy komennolla `python manage.py migrate`.
 
 ## Keskeiset reitit
 
@@ -58,20 +84,40 @@ Avaa selaimessa `http://127.0.0.1:8000/`.
 - `/logout/` – uloskirjautuminen POST-pyynnöllä
 - `/dashboard/` – palautekohteiden valinta (näyttää vain ravintolat, joista palautetta voi antaa)
 - `/feedback/` – palautteen lähetys
+- `/staff/` – ylläpidon koontinäyttö; vaatii kirjautuneen ylläpitäjän (`is_staff`)
 - `/staff/topics/` – aiheiden hallinta: uuden ravintolan lisääminen ja ravintolan poistaminen käytöstä; poistettu ravintola ei enää näy lomakkeessa, mutta sen palautteet säilyvät ja ravintolan voi palauttaa
 - `/results/` – palautekooste ja arvosanajakauma; sivu on julkinen, eli sen näkee ilman kirjautumista ja ylläpitäjän oikeuksia. Vanha osoite `/staff/results/` ohjaa pysyvästi tähän. Aihesuodattimen vaihtoehdot tulevat samoista aktiivisista aiheista kuin palautelomake, joten suodatin listaa vain aiheet, joista palautetta voi antaa
 
 Palautteen lähetys edellyttää kirjautumista. Kirjautumaton käyttäjä ohjataan kirjautumissivulle, ja onnistuneen kirjautumisen jälkeen takaisin palautelomakkeeseen (`next`-parametri).
 
+Ylläpidon sivut (`/staff/` ja `/staff/topics/`) edellyttävät `is_staff`-oikeutta. Tulossivu (`/results/`) on tarkoituksella julkinen.
+
+## Asetukset tuotantoon
+
+Aseta ympäristömuuttujat ennen käynnistystä:
+
+- `DJANGO_SECRET_KEY`: satunnainen salainen avain.
+- `DJANGO_DEBUG=false`
+- `DJANGO_ALLOWED_HOSTS`: pilkuilla erotettu hostlista.
+- `DJANGO_CSRF_TRUSTED_ORIGINS`: tarvittaessa pilkuilla erotellut `https://`-alkuiset origin-osoitteet.
+- `DJANGO_SECURE_SSL_REDIRECT=true` HTTPS-palvelimen takana.
+- `FEEDBACK_DB_PATH`: vaihtoehtoinen polku SQLite-tietokannalle.
+
+Paikallisesti kehitystila käynnistyy oletusarvoisesti ilman ympäristömuuttujia. Tuotannossa käytä HTTPS:ää, aseta salaiset avaimet palvelimen ympäristöön ja suorita `python manage.py collectstatic`.
+
 ## Testit
 
-Suorita testit `backend`-kansiossa:
+Suorita `backend`-kansiossa:
 
 ```powershell
+python manage.py check
+python manage.py makemigrations --check --dry-run
 python manage.py test feedback
 ```
 
-Testit kattavat muun muassa kirjautumispakon, palautteen tallennuksen kirjautuneelle käyttäjälle, arvosanan rajat (1–5), tekstikenttien siistimisen, saman aiheen uudelleenlähetyksen päivityksenä sekä sen, ettei toisen käyttäjän palaute muutu. Lisäksi testataan uloskirjautuminen (vain POST sallittu), se että oletusaiheet siirtyvät migraatiosta tietokantaan ja lomake tarjoaa täsmälleen aktiiviset aiheet, se että dashboard listaa vain ne kategoriat, joista palautetta voi antaa, ja se, että ylläpidon koontinäyttö näyttää tallennetut palautteet, tilastot ja tyhjän tilan oikein, sekä se, että tulossivun aihesuodatin listaa täsmälleen annettavissa olevat aiheet lomakkeen slug-tunnisteilla. Aiheiden hallintasivulta testataan uuden aiheen lisääminen (myös uuteen kategoriaan), duplikaatin ja tyhjän nimen hylkääminen, poistaminen käytöstä, palauttaminen sekä se, että poistettu aihe katoaa lomakkeesta ja tuloksista mutta säilyttää palautteensa.
+Viimeisimmät suoritetut tulokset dokumentoidaan tiedostoon [LOPPUTESTAUS.md](LOPPUTESTAUS.md).
+
+Testit kattavat muun muassa kirjautumispakon, palautteen tallennuksen kirjautuneelle käyttäjälle, arvosanan rajat (1–5), tekstikenttien siistimisen, saman aiheen uudelleenlähetyksen päivityksenä sekä sen, ettei toisen käyttäjän palaute muutu. Lisäksi testataan uloskirjautuminen (vain POST sallittu), se että oletusaiheet siirtyvät migraatiosta tietokantaan ja lomake tarjoaa täsmälleen aktiiviset aiheet, se että dashboard listaa vain ne kategoriat, joista palautetta voi antaa, ja se, että ylläpidon koontinäyttö näyttää tallennetut palautteet, tilastot ja tyhjän tilan oikein, sekä se, että tulossivun aihesuodatin listaa täsmälleen annettavissa olevat aiheet lomakkeen slug-tunnisteilla. Aiheiden hallintasivulta testataan uuden aiheen lisääminen (myös uuteen kategoriaan), duplikaatin ja tyhjän nimen hylkääminen, poistaminen käytöstä, palauttaminen sekä se, että poistettu aihe katoaa lomakkeesta ja tuloksista mutta säilyttää palautteensa. Lisäksi testataan, että tulossivu on julkinen, että ylläpidon sivut vaativat `is_staff`-oikeuden (`Admin`-linkki piilotetaan muilta) ja että `seed_restaurants`-komento on idempotentti.
 
 ## Huomio frontend-versiosta
 

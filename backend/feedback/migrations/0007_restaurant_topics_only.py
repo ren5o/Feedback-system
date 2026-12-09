@@ -28,7 +28,7 @@ def keep_restaurant_topics_only(apps, schema_editor):
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('feedback', '0005_seed_topics'),
+        ('feedback', '0006_seed_topics'),
     ]
 
     operations = [

@@ -1,5 +1,5 @@
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.forms import UserCreationForm
 from django.db.models import Avg, Count, Q
 from django.shortcuts import redirect, render
@@ -68,6 +68,15 @@ def feedback_form(request):
         },
     )
 
+# Ylläpidon sivut vaativat kirjautuneen ylläpitäjän. Tulossivu ei käytä tätä,
+# koska tulokset ovat julkisia (ks. results).
+staff_required = user_passes_test(
+    lambda user: user.is_authenticated and user.is_staff,
+    login_url="login",
+)
+
+
+@staff_required
 def admin_dashboard(request):
     """Show database-backed statistics and the latest feedback entries.
 
@@ -93,6 +102,7 @@ def admin_dashboard(request):
         },
     )
 
+@staff_required
 def manage_topics(request):
     """Add and remove the restaurants the feedback form offers.
 
@@ -224,6 +234,10 @@ def results(request):
     )
 
 def login(request):
+    # Kirjautunut käyttäjä ohjataan suoraan koontinäytölle.
+    if request.user.is_authenticated:
+        return redirect("dashboard")
+
     error_message = ""
     # `next` lets login_required send the user back to the feedback form.
     next_url = request.POST.get("next") or request.GET.get("next", "")
@@ -261,6 +275,10 @@ def logout(request):
     return redirect("home")
 
 def register(request):
+    # Kirjautunut käyttäjä ei voi rekisteröityä uudelleen.
+    if request.user.is_authenticated:
+        return redirect("dashboard")
+
     error_message = ""
 
     if request.method == "POST":

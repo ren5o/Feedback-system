@@ -28,7 +28,7 @@ def seed_topics(apps, schema_editor):
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('feedback', '0004_topic_slug'),
+        ('feedback', '0005_topic_slug'),
     ]
 
     operations = [

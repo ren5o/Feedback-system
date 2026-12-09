@@ -35,7 +35,7 @@
                 <a href="{% url 'home' %}">Home</a>
                 <a href="{% url 'about' %}">About</a>
                 <a href="{% url 'dashboard' %}" class="active" aria-current="page">Feedback</a>
-                <a href="{% url 'admin_dashboard' %}">Admin</a>
+                {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}">Admin</a>{% endif %}
                 <a href="{% url 'results' %}">Results</a>
             </nav>
 
@@ -82,12 +82,12 @@
 
                             <ul class="topic-card-list" aria-label="{{ group.name }} topics">
                                 {% for topic in group.topics %}
-                                    <li>{{ topic.name }}</li>
+                                    <li><a href="{% url 'feedback' %}?topic={{ topic.slug }}">{{ topic.name }}</a></li>
                                 {% endfor %}
                             </ul>
                         </div>
 
-                        <a class="topic-button" href="{% url 'feedback' %}?category={{ group.slug }}">
+                        <a class="topic-button" href="{% url 'feedback' %}?topic={{ group.topics.0.slug }}">
                             Give Feedback →
                         </a>
                     </article>

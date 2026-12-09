@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.template import Context, Template
 from django.test import SimpleTestCase, TestCase
@@ -405,8 +406,9 @@ class AdminDashboardTests(TestCase):
     """The admin dashboard must show the feedback that was actually saved."""
 
     def setUp(self):
+        # Ylläpidon koontinäyttö vaatii is_staff-oikeuden (staff_required).
         self.user = get_user_model().objects.create_user(
-            username="marko", password="test-pass-123"
+            username="marko", password="test-pass-123", is_staff=True
         )
         self.other_user = get_user_model().objects.create_user(
             username="other", password="test-pass-123"
@@ -416,6 +418,7 @@ class AdminDashboardTests(TestCase):
             category=self.category, name="Pippuri & Pannu"
         )
         self.url = reverse("admin_dashboard")
+        self.client.force_login(self.user)
 
     def test_recent_feedback_table_lists_saved_feedback(self):
         Feedback.objects.create(
@@ -533,10 +536,12 @@ class ManageTopicsTests(TestCase):
     """Manage Topics -sivu lisää ja poistaa aiheet, joita lomake tarjoaa."""
 
     def setUp(self):
+        # Aiheiden hallinta vaatii is_staff-oikeuden (staff_required).
         self.user = get_user_model().objects.create_user(
-            username="marko", password="test-pass-123"
+            username="marko", password="test-pass-123", is_staff=True
         )
         self.url = reverse("manage_topics")
+        self.client.force_login(self.user)
 
     def test_page_lists_every_topic_with_status_and_feedback_count(self):
         topic = Topic.objects.get(slug="pippuri-pannu")
@@ -754,8 +759,10 @@ class FeedbackTopicTests(TestCase):
         )
 
     def test_pages_do_not_offer_other_feedback_categories(self):
+        # Ylläpidon sivut vaativat is_staff-oikeuden, joten sivukierros
+        # testataan ylläpitäjänä.
         self.client.force_login(
-            get_user_model().objects.create_user(username="viewer")
+            get_user_model().objects.create_user(username="viewer", is_staff=True)
         )
 
         for url_name in ("dashboard", "feedback", "results", "manage_topics"):
@@ -806,7 +813,11 @@ class FeedbackTopicTests(TestCase):
         for group in topic_groups():
             self.assertContains(response, group["topics_label"])
 
-        self.assertContains(response, f"{reverse('feedback')}?category=restaurant")
+            # Kortin aiheet linkittyvät suoraan lomakkeeseen slug-tunnisteella.
+            for topic in group["topics"]:
+                self.assertContains(
+                    response, f"{reverse('feedback')}?topic={topic['slug']}"
+                )
 
         # Staattiset tiedostot versioidaan, jotta selain ei käytä vanhaa CSS:ää.
         self.assertContains(response, "css/style.css?v=")
@@ -843,8 +854,10 @@ class FeedbackTopicTests(TestCase):
 
 class LogoutTests(TestCase):
     def setUp(self):
+        # Ylläpitäjän sivut vaativat is_staff-oikeuden, joten sivukierros
+        # testataan ylläpitäjänä.
         self.user = get_user_model().objects.create_user(
-            username="marko", password="test-pass-123"
+            username="marko", password="test-pass-123", is_staff=True
         )
 
     def test_logout_requires_post(self):
@@ -903,3 +916,86 @@ class StaticVersionTagTests(SimpleTestCase):
         ).render(Context())
 
         self.assertRegex(rendered, r"\?v=\d+$")
+
+
+class AdminAccessTests(TestCase):
+    """Ylläpidon sivut vaativat is_staff-oikeuden; tulokset ovat julkisia."""
+
+    def setUp(self):
+        User = get_user_model()
+        self.member = User.objects.create_user(
+            username="member", password="test-pass-123"
+        )
+        self.staff = User.objects.create_user(
+            username="staff", password="test-pass-123", is_staff=True
+        )
+        self.protected = ("admin_dashboard", "manage_topics")
+
+    def test_anonymous_user_is_redirected_to_login(self):
+        for url_name in self.protected:
+            with self.subTest(page=url_name):
+                response = self.client.get(reverse(url_name))
+
+                self.assertRedirects(
+                    response,
+                    f"{reverse('login')}?next={reverse(url_name)}",
+                )
+
+    def test_member_without_staff_rights_is_redirected_to_login(self):
+        self.client.force_login(self.member)
+
+        for url_name in self.protected:
+            with self.subTest(page=url_name):
+                response = self.client.get(reverse(url_name))
+
+                # Kirjautunut mutta ei-ylläpitäjä ohjataan kirjautumissivulle.
+                # Sivua ei seurata, koska login-näkymä ohjaa kirjautuneen
+                # käyttäjän edelleen koontinäytölle.
+                self.assertEqual(response.status_code, 302)
+                self.assertEqual(
+                    response.url,
+                    f"{reverse('login')}?next={reverse(url_name)}",
+                )
+
+    def test_staff_user_can_open_the_admin_pages(self):
+        self.client.force_login(self.staff)
+
+        for url_name in self.protected:
+            with self.subTest(page=url_name):
+                self.assertEqual(
+                    self.client.get(reverse(url_name)).status_code, 200
+                )
+
+    def test_results_page_is_public_for_every_visitor(self):
+        self.assertEqual(self.client.get(reverse("results")).status_code, 200)
+
+        self.client.force_login(self.member)
+        self.assertEqual(self.client.get(reverse("results")).status_code, 200)
+
+    def test_admin_link_is_only_shown_to_staff_users(self):
+        admin_url = f'href="{reverse("admin_dashboard")}"'
+
+        # Etusivun päävalikko näyttää Admin-linkin vain ylläpitäjälle.
+        self.assertNotContains(self.client.get(reverse("home")), admin_url)
+
+        self.client.force_login(self.member)
+        self.assertNotContains(self.client.get(reverse("home")), admin_url)
+
+        self.client.force_login(self.staff)
+        self.assertContains(self.client.get(reverse("home")), admin_url)
+
+
+class SeedRestaurantsCommandTests(TestCase):
+    """`seed_restaurants` varmistaa oletusravintolat eikä riko olemassa olevia."""
+
+    def test_command_is_idempotent_and_keeps_the_five_names(self):
+        call_command("seed_restaurants", verbosity=0)
+        call_command("seed_restaurants", verbosity=0)
+
+        names = set(
+            Topic.objects.filter(category__name="Restaurant Feedback")
+            .values_list("name", flat=True)
+        )
+
+        self.assertEqual(len(names), 5)
+        self.assertIn("Metsämarja", names)
