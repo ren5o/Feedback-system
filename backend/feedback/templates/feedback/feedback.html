@@ -35,7 +35,7 @@
                 <a href="{% url 'home' %}">Home</a>
                 <a href="{% url 'about' %}">About</a>
                 <a href="{% url 'dashboard' %}" class="active" aria-current="page">Feedback</a>
-                <a href="{% url 'admin_dashboard' %}">Admin</a>
+                {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}">Admin</a>{% endif %}
             </nav>
 
             <div class="auth-actions">
@@ -86,12 +86,8 @@
                             required
                         >
                             <option value="">Select a topic</option>
-                            {% for group in topic_groups %}
-                                <optgroup label="{{ group.name }}" data-category="{{ group.slug }}">
-                                    {% for topic in group.topics %}
-                                        <option value="{{ topic.slug }}"{% if form.topic.value == topic.slug %} selected{% endif %}>{{ topic.name }}</option>
-                                    {% endfor %}
-                                </optgroup>
+                            {% for value, label in form.topic.field.choices %}
+                                <option value="{{ value }}"{% if form.topic.value|stringformat:"s" == value|stringformat:"s" %} selected{% endif %}>{{ label }}</option>
                             {% endfor %}
                         </select>
                         <p id="feedback-topic-hint" class="feedback-topic-hint">

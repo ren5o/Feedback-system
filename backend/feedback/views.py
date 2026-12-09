@@ -1,12 +1,12 @@
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.forms import UserCreationForm
 from django.db.models import Avg, Count, Q
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from .constants import topic_groups
+from .constants import CATEGORY_PRESENTATION
 from .forms import FeedbackForm
 from .models import Feedback, Topic
 
@@ -19,10 +19,18 @@ def about(request):
 
 def dashboard(request):
     """List the feedback topics the user can actually give feedback for."""
+    topics = Topic.objects.filter(
+        is_active=True, category__name="Restaurant Feedback"
+    ).order_by("name")
+    group = {
+        "name": "Restaurant Feedback", "slug": "restaurant",
+        **CATEGORY_PRESENTATION["Restaurant Feedback"],
+        "topics": topics,
+    }
     return render(
         request,
         "feedback/dashboard.html",
-        {"topic_groups": topic_groups()},
+        {"topic_groups": [group] if topics else []},
     )
 
 @login_required(login_url="login")
@@ -56,18 +64,33 @@ def feedback_form(request):
         "feedback/feedback.html",
         {
             "form": form,
-            "topic_groups": topic_groups(),
             "success_message": success_message,
         },
     )
 
+staff_required = user_passes_test(lambda user: user.is_authenticated and user.is_staff,
+                                  login_url="login")
+
+
+@staff_required
 def admin_dashboard(request):
-    return render(request, "feedback/admin.html")
+    feedback = Feedback.objects.select_related("topic", "topic__category").order_by("-created_at")
+    return render(request, "feedback/admin.html", {
+        "feedback_count": feedback.count(),
+        "active_topic_count": Topic.objects.filter(is_active=True).count(),
+        "average_grade": Feedback.objects.aggregate(value=Avg("grade"))["value"],
+        "recent_feedback": feedback[:5],
+    })
 
+@staff_required
 def manage_topics(request):
-    return render(request, "feedback/manage_topics.html")
+    return render(request, "feedback/manage_topics.html", {
+        "topics": Topic.objects.select_related("category").order_by("category__name", "name")
+    })
 
+@staff_required
 def results(request):
+    feedback = Feedback.objects.filter(topic__category__name="Restaurant Feedback")
     topics = Topic.objects.filter(category__name="Restaurant Feedback").annotate(
         average_grade=Avg("feedbacks__grade"),
         feedback_count=Count("feedbacks"),
@@ -78,9 +101,7 @@ def results(request):
             for grade in range(1, 6)
         },
     ).order_by("category__name", "name")
-    feedback_items = list(
-        Feedback.objects.select_related("topic", "topic__category").order_by("-created_at")
-    )
+    feedback_items = list(feedback.select_related("topic", "topic__category").order_by("-created_at"))
     results_data = {
         "topics": [
             {

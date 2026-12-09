@@ -53,7 +53,7 @@
 
             <a href="{% url 'dashboard' %}">Feedback</a>
 
-            <a href="{% url 'admin_dashboard' %}">Admin</a>
+            {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}">Admin</a>{% endif %}
 
         </nav>
     </header>

@@ -1,8 +1,7 @@
 from django import forms
 from django.db import transaction
 
-from .constants import FEEDBACK_TOPICS, topic_choices
-from .models import Category, Feedback, Topic
+from .models import Feedback, Topic
 
 
 class FeedbackForm(forms.Form):
@@ -36,12 +35,17 @@ class FeedbackForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Choices are set here so constants.py stays the single source of truth.
-        self.fields["topic"].choices = topic_choices()
+        self.fields["topic"].choices = [
+            (str(topic.pk), topic.name)
+            for topic in Topic.objects.filter(
+                is_active=True, category__name="Restaurant Feedback"
+            ).order_by("name")
+        ]
 
     def topic_details(self):
-        """Return the ``(category name, topic name)`` for the selected slug."""
-        return FEEDBACK_TOPICS[self.cleaned_data["topic"]]
+        """Return the validated active topic selected by its database id."""
+        return Topic.objects.get(pk=self.cleaned_data["topic"], is_active=True,
+                                 category__name="Restaurant Feedback")
 
     @transaction.atomic
     def save(self, user):
@@ -52,13 +56,7 @@ class FeedbackForm(forms.Form):
         account later without changing this form. The feedback author is
         always the user who is logged in when the form is submitted.
         """
-        category_name, topic_name = self.topic_details()
-        category, _ = Category.objects.get_or_create(name=category_name)
-        topic, _ = Topic.objects.get_or_create(
-            category=category,
-            name=topic_name,
-            defaults={"is_active": True},
-        )
+        topic = self.topic_details()
 
         return Feedback.objects.update_or_create(
             user=user,

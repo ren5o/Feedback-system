@@ -1,73 +1,67 @@
-# Feedback System
+# Feedback System 2026
 
-Projekti 2026 – palautesovellus.
+HAMKin ravintolapalautesovellus. Varsinainen sovellus on Django backendissa; `frontend/` sisältää erillisen staattisen demon.
 
-## Tähän mennessä toteutettu
+## Rakenne ja teknologiat
 
-- Django-backendin etusivu, navigointi ja sivureitit.
-- Käyttäjän rekisteröityminen ja tallennus Djangon käyttäjätauluun.
-- Käyttäjän kirjautuminen ja session hallinta.
-- Etusivun kirjautumistilan mukainen navigointi: kirjautumattomalle näytetään `Log In` ja `Register`, kirjautuneelle `Log Out`.
-- Uloskirjautuminen CSRF-suojatulla POST-pyynnöllä.
-- Palautelomakkeen backend-tallennus kirjautuneelle käyttäjälle.
-- Palautteeseen tallennetaan aihe, arvosana, positiivinen palaute, negatiivinen palaute ja kehitysehdotukset.
-- Palautteen aiheet ja kategoriat luodaan tarvittaessa tietokantaan.
-- Palautelomake tallentaa kirjautuneen käyttäjän palautteen tekijäksi.
-- Lomake validoi aiheen ja arvosanan (1–5) palvelimella ja säilyttää syötetyt arvot, jos lähetys epäonnistuu.
-- Saman käyttäjän uusi palaute samasta aiheesta päivittää aiemman palautteen sen sijaan, että syntyisi duplikaatti.
-- Palautteen aiheet luetaan yhdestä paikasta (`backend/feedback/constants.py`), joten uusia aiheita voi lisätä ilman template-muutoksia.
-- Dashboardin aihekortit muodostuvat samasta paikasta (`VISIBLE_FEEDBACK_CATEGORIES`), joten sivulla näkyy vain ravintolapalaute ja sen viisi aihetta: juuri ne, joista palautetta voi antaa.
-- Rekisteröitymis- ja palautelomakkeissa on CSRF-suojaus ja palvelinpuolen validointi.
-- Palautelomakkeen kentät validoidaan `backend/feedback/forms.py`-tiedoston `FeedbackForm`-luokassa ja tallennus tehdään transaktion sisällä.
-- Uloskirjautumispainike toimii POST-lomakkeella kaikilla sivuilla (etusivu, dashboard, admin, aiheiden hallinta ja tulokset), joten kirjautuminen päättyy oikeasti.
-- Django-tarkistus on suoritettu onnistuneesti komennolla `python manage.py check`.
-- Testit on suoritettu onnistuneesti komennolla `python manage.py test feedback`.
+- `backend/feedback/`: Django-sovellus, mallit, lomakkeet, näkymät, testit ja staattiset tiedostot.
+- `backend/feedback_project/`: Django-asetukset ja URL-reitit.
+- SQLite tallennukseen ja Djangon ORM tietokantakyselyihin.
+- Python 3.11+ ja Django 6.1 (ks. `backend/requirements.txt`).
 
-## Projektin rakenne
+## Paikallinen käyttöönotto
 
-- `backend/` – Django-projekti, näkymät, mallit, templatet ja tietokanta.
-- `backend/feedback/views.py` – kirjautuminen, rekisteröityminen, uloskirjautuminen ja palautteen tallennus.
-- `backend/feedback/models.py` – kategoriat, aiheet ja palautteet.
-- `backend/feedback/constants.py` – palautteen aiheet ja kategoriat yhdessä paikassa.
-- `backend/feedback/template_tags.py` – staattisten tiedostojen versiointitagi `static_v`, joka pitää CSS- ja JS-muutokset tuoreina kehityksessä.
-- `backend/feedback/forms.py` – palautelomakkeen validointi ja tallennus.
-- `backend/feedback/templates/feedback/` – Djangon HTML-templatet.
-- `backend/feedback/static/` – CSS- ja JavaScript-tiedostot.
-- `frontend/feedback-system-frontend_2026/` – erillinen staattinen frontend-versio ja käyttöliittymän demot.
+Suorita `backend`-hakemistossa.
 
-## Django-backendin käynnistys
-
-Suorita komennot `backend`-kansiossa:
+Windows PowerShell:
 
 ```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python manage.py migrate
+python manage.py seed_restaurants
+python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Avaa selaimessa `http://127.0.0.1:8000/`.
+macOS:
 
-## Keskeiset reitit
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_restaurants
+python manage.py createsuperuser
+python manage.py runserver
+```
 
-- `/` – etusivu
-- `/login/` – kirjautuminen
-- `/register/` – rekisteröityminen
-- `/logout/` – uloskirjautuminen POST-pyynnöllä
-- `/dashboard/` – palautekategorian valinta (näyttää vain aiheet, joista palautetta voi antaa)
-- `/feedback/` – palautteen lähetys
-- `/staff/results/` – palautekooste ja arvosanajakauma (ravintola-aiheet)
+Avaa `http://127.0.0.1:8000/`. `seed_restaurants` luo tarvittaessa viisi alkuperäistä ravintolaa eikä poista tai ylikirjoita olemassa olevia aiheita. Ylläpitäjä luodaan Django-komennolla `createsuperuser`; Django Admin on osoitteessa `/admin/`.
 
-Palautteen lähetys edellyttää kirjautumista. Kirjautumaton käyttäjä ohjataan kirjautumissivulle, ja onnistuneen kirjautumisen jälkeen takaisin palautelomakkeeseen (`next`-parametri).
+## Käyttö
+
+Käyttäjä voi rekisteröityä, kirjautua sisään ja antaa palautetta aktiivisesta ravintolasta. Arvosana on 1–5 ja kolme kommenttikenttää ovat valinnaisia. Saman käyttäjän uusi palaute samasta ravintolasta päivittää aiemman rivin. Vain `is_staff`-käyttäjä näkee ylläpitonäkymät ja palautetulokset. Ravintoloita lisätään, muokataan ja poistetaan käytöstä salasanalla suojatussa Django Adminissa.
+
+## Asetukset tuotantoon
+
+Aseta ympäristömuuttujat ennen käynnistystä:
+
+- `DJANGO_SECRET_KEY`: satunnainen salainen avain.
+- `DJANGO_DEBUG=false`
+- `DJANGO_ALLOWED_HOSTS`: pilkuilla eroteltu hostlista.
+- `DJANGO_CSRF_TRUSTED_ORIGINS`: tarvittaessa pilkuilla erotellut `https://`-alkuiset origin-osoitteet.
+- `DJANGO_SECURE_SSL_REDIRECT=true` HTTPS-palvelimen takana.
+
+Paikallisesti kehitystila käynnistyy oletusarvoisesti ilman ympäristömuuttujia. Tuotannossa käytä HTTPS:ää, aseta salaiset avaimet palvelimen ympäristöön ja suorita `python manage.py collectstatic`. SQLite-tietokantaa ei toimiteta versionhallinnassa.
 
 ## Testit
 
-Suorita testit `backend`-kansiossa:
-
 ```powershell
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py migrate
 python manage.py test feedback
 ```
 
-Testit kattavat muun muassa kirjautumispakon, palautteen tallennuksen kirjautuneelle käyttäjälle, arvosanan rajat (1–5), tekstikenttien siistimisen, saman aiheen uudelleenlähetyksen päivityksenä sekä sen, ettei toisen käyttäjän palaute muutu. Lisäksi testataan uloskirjautuminen (vain POST sallittu), se että palautelomakkeen aihevalinnat muodostuvat `constants.py`-tiedostosta ja se, että dashboard listaa vain ne kategoriat, joista palautetta voi antaa.
-
-## Huomio frontend-versiosta
-
-`frontend/feedback-system-frontend_2026/` sisältää erillisen staattisen käyttöliittymäversion. Django-toiminnallisuudet, kuten käyttäjien ja palautteiden tallennus, toimivat backendin templatessa ja Django-palvelimen kautta.
+Viimeisimmät suoritetut tulokset dokumentoidaan tiedostoon [LOPPUTESTAUS.md](LOPPUTESTAUS.md).
