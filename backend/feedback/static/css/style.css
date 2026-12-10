@@ -860,7 +860,10 @@ textarea:focus-visible {
 /* Kortti ei ole klikattava, joten hover ei nosta sitä eikä lisää varjoa.
    Ainoa hover-tehoste on Give Feedback -painikkeessa. */
 
-.topic-icon {
+/* Sama ikonilaatta palvelee dashboardin korttia ja About-sivun
+   vaihenumeroa (.about-step viimeistelee vain värin ja fontin). */
+.topic-icon,
+.about-step {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1673,19 +1676,28 @@ textarea:focus-visible {
 /* 15. ABOUT – SAMA MITOITUS KUIN MUUILLA SIVUILLA */
 
 /* Sivun säiliö (.dashboard-container.wrap) ja otsikkoalue
-   (.dashboard-header) ovat samat kuin muilla sivuilla, joten niitä ei
-   määritellä tässä uudelleen. Alla olevat säännöt viimeistelevät vain
-   About-sivun omat kortit samoilla mitoilla kuin dashboardin kortit. */
+   (.dashboard-header) tulevat yhteisistä säännöistä. Kortit, osiot ja
+   painikkeet käyttävät samoja mittoja kuin dashboardin kortit, joten
+   sisältö on samassa linjassa ja saman levyinen. */
 
-.about-card {
-    /* Sama keskitetty sisältöpalsta kuin dashboardin kortilla, jotta
-       sivujen sisältö on saman levyinen ja samassa linjassa. */
+/* Sama keskitetty sisältöpalsta kuin dashboardin yksittäisellä kortilla. */
+.about-card,
+.about-section,
+.about-actions {
     max-width: 1000px;
     margin-inline: auto;
-    margin-bottom: 20px;
+}
+
+/* Korttien sisätila ja pyöristys kuten dashboardin kortissa. */
+.about-card,
+.about-feature-card {
     padding: 38px 32px;
 
     border-radius: 24px;
+}
+
+.about-card {
+    margin-bottom: 20px;
 }
 
 .about-card h2,
@@ -1696,7 +1708,8 @@ textarea:focus-visible {
     font-size: clamp(1.5rem, 2.5vw, 2rem);
 }
 
-.about-card p {
+.about-card p,
+.about-feature-card p {
     color: var(--muted);
     font-size: 17px;
     line-height: 1.7;
@@ -1706,9 +1719,12 @@ textarea:focus-visible {
     margin-bottom: 0;
 }
 
+.about-feature-card p {
+    margin: 0;
+}
+
 .about-section {
-    max-width: 1000px;
-    margin: 28px auto;
+    margin-block: 28px;
 }
 
 .about-section > h2 {
@@ -1719,33 +1735,14 @@ textarea:focus-visible {
 .about-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Sama väli kuin dashboardin korttiruudukossa. */
     gap: 26px;
 }
 
-.about-feature-card {
-    min-width: 0;
-    padding: 38px 32px;
-
-    border-radius: 24px;
-
-    transition:
-        transform 0.2s,
-        border-color 0.2s;
-}
-
+/* Vaihenumero käyttää samaa ikonilaattaa kuin dashboardin kortti. */
 .about-step {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 62px;
-    height: 62px;
-
     margin-bottom: 18px;
 
-    border-radius: 18px;
-
-    background: rgba(255, 146, 47, 0.2);
     color: var(--accent-step);
 
     font-size: 26px;
@@ -1757,14 +1754,6 @@ textarea:focus-visible {
 
     font-family: Georgia, "Times New Roman", serif;
     font-size: 25px;
-}
-
-.about-feature-card p {
-    margin: 0;
-
-    color: var(--muted);
-    font-size: 17px;
-    line-height: 1.7;
 }
 
 .about-development-note {
@@ -1785,8 +1774,6 @@ textarea:focus-visible {
     flex-wrap: wrap;
     gap: 18px;
 
-    max-width: 1000px;
-    margin-inline: auto;
     margin-top: 55px;
 }
 
@@ -2143,17 +2130,14 @@ textarea:focus-visible {
 
     /* About. Sisältö noudattaa samoja mitoituksia kuin dashboard. */
 
-    .about-card {
+    .about-card,
+    .about-feature-card {
         padding: 28px 24px;
     }
 
     .about-grid {
         grid-template-columns: 1fr;
         gap: 15px;
-    }
-
-    .about-feature-card {
-        padding: 28px 24px;
     }
 
     .about-actions {
