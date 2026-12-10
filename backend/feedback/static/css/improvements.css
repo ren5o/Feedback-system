@@ -161,7 +161,6 @@
 .dashboard-header,
 .feedback-heading,
 .results-heading,
-.about-header,
 .admin-header,
 .manage-header {
     min-width: 0;
@@ -308,7 +307,6 @@
     }
 
     .results-heading h1,
-    .about-header h1,
     .login-card h1 {
         font-size: clamp(1.6rem, 8.5vw, 2rem);
     }

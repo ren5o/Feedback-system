@@ -1177,6 +1177,23 @@ class HeaderAuthControlsTests(TestCase):
                 self.assertNotContains(response, "about-site-header")
                 self.assertNotContains(response, "about-header-top")
 
+    def test_about_page_reuses_the_shared_page_layout(self):
+        """About käyttää samaa sisältörakennetta kuin muut sivut.
+
+        Sivulla oli aiemmin omat säiliö- ja otsikkoluokat
+        (about-container, about-header), joiden vuoksi sisällön leveys,
+        otsikkokoko ja välistys skaalautuivat eri tavalla kuin muilla
+        sivuilla. Siksi sivun tulee käyttää samoja luokkia kuin muutkin.
+        """
+        response = self.client.get(reverse("about"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'class="dashboard-container wrap"')
+        self.assertContains(response, 'class="dashboard-header"')
+        self.assertContains(response, 'class="dashboard-label"')
+        self.assertNotContains(response, 'class="about-container')
+        self.assertNotContains(response, 'class="about-header')
+
     def test_logged_in_pages_offer_a_logout_button(self):
         pages = (
             "home",
