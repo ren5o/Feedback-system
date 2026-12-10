@@ -3,13 +3,32 @@ from django.contrib import admin
 from .models import Category, Feedback, Topic
 
 
+class StaffTopicManagementMixin:
+    """Allow staff users to manage topics without granting feedback access."""
+
+    def has_module_permission(self, request):
+        return request.user.is_active and request.user.is_staff
+
+    def has_view_permission(self, request, obj=None):
+        return request.user.is_active and request.user.is_staff
+
+    def has_add_permission(self, request):
+        return request.user.is_active and request.user.is_staff
+
+    def has_change_permission(self, request, obj=None):
+        return request.user.is_active and request.user.is_staff
+
+    def has_delete_permission(self, request, obj=None):
+        return request.user.is_active and request.user.is_staff
+
+
 @admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
+class CategoryAdmin(StaffTopicManagementMixin, admin.ModelAdmin):
     list_display = ("name",)
 
 
 @admin.register(Topic)
-class TopicAdmin(admin.ModelAdmin):
+class TopicAdmin(StaffTopicManagementMixin, admin.ModelAdmin):
     list_display = ("name", "category", "is_active")
     list_filter = ("category", "is_active")
 
