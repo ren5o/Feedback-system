@@ -59,9 +59,36 @@
 
                 <a href="{% url 'dashboard' %}">Feedback</a>
 
+                <a href="{% url 'results' %}">Results</a>
+
                 {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}">Admin</a>{% endif %}
 
             </nav>
+
+            <!-- Kirjautumis- ja rekisteröitymispainikkeet. -->
+            <div class="auth-actions">
+
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Switch to light mode"
+                    title="Change theme"
+                >
+                    ☀️
+                </button>
+
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline">Log Out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline">Log In</a>
+                    <a href="{% url 'register' %}" class="btn btn-light">Register</a>
+                {% endif %}
+
+            </div>
 
         </header>
 
@@ -80,7 +107,7 @@
                 </p>
 
                 <!-- REKISTERÖITYMISLOMAKE -->
-                <!-- Varsinainen käyttäjätilin luonti toteutetaan Flask-backendissä. -->
+                <!-- Käyttäjätili luodaan Djangon UserCreationForm-lomakkeella. -->
                 <form id="register-form" method="post" action="{% url 'register' %}">
 
                     {% csrf_token %}
@@ -99,7 +126,7 @@
                             placeholder="Choose a username"
                             autocomplete="username"
                             minlength="3"
-                            maxlength="50"
+                            maxlength="150"
                             required
                         >
 

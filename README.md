@@ -17,12 +17,14 @@ HAMKin ravintolapalautesovellus. Varsinainen sovellus on Django-backendissa; `fr
 - Saman käyttäjän uusi palaute samasta aiheesta päivittää aiemman palautteen sen sijaan, että syntyisi duplikaatti.
 - Onnistunut tallennus vahvistetaan koko näkymän ilmoituksella: ilmoitus näyttää ravintolan, annetun arvosanan sekä painikkeet tuloksiin ja uuden palautteen antamiseen (`feedback.html` + `main.js` + `improvements.css`).
 - Palautteen aiheet tallennetaan tietokantaan ja niitä hallitaan `/staff/topics/`-sivulla, joten uuden ravintolan lisääminen tai poistaminen ei vaadi koodimuutoksia.
+- Aiheen voi poistaa pysyvästi `/staff/topics/`-sivun `Delete`-painikkeella, jolloin myös aiheen palautteet poistuvat. `Deactivate` puolestaan säilyttää palautteet: aihe piilotetaan lomakkeelta ja sen voi ottaa uudelleen käyttöön `Activate`-painikkeella.
 - Dashboardin aihekortit muodostuvat tietokannan aktiivisista aiheista, joten sivulla näkyy juuri ne aiheet, joista palautetta voi antaa.
 - Rekisteröitymis- ja palautelomakkeissa on CSRF-suojaus ja palvelinpuolen validointi.
 - Palautelomakkeen kentät validoidaan `backend/feedback/forms.py`-tiedoston `FeedbackForm`-luokassa ja tallennus tehdään transaktion sisällä.
 - Uloskirjautumispainike toimii POST-lomakkeella kaikilla sivuilla (etusivu, dashboard, admin, aiheiden hallinta ja tulokset), joten kirjautuminen päättyy oikeasti.
-- Ylläpidon koontinäyttö (`/staff/`) hakee tilastot ja kymmenen viimeisintä palautetta tietokannasta, joten uusi palaute näkyy taulukossa heti tallennuksen jälkeen.
+- Ylläpidon koontinäyttö (`/staff/`) hakee tilastot ja kymmenen viimeisintä palautetta tietokannasta, joten uusi palaute näkyy taulukossa heti tallennuksen jälkeen. Taulukon `Delete`-painike poistaa yksittäisen palautteen pysyvästi, ja poisto näkyy heti tilastoissa ja tulossivulla.
 - Tulossivu (`/results/`) on julkinen: palautekoosteen näkee ilman kirjautumista ja ylläpitäjän oikeuksia. Sivu käyttää tavallista päävalikkoa ja merkitsee `Results`-linkin aktiiviseksi, ja vanha osoite `/staff/results/` ohjaa pysyvästi uuteen osoitteeseen.
+- Tulossivun tyhjä keskiarvo näytetään englanninkielisenä käännösavaimena (`No feedback`), jonka `language.js` kääntää valitulle kielelle, joten myös tyhjä tila seuraa kielivalintaa.
 - Ylläpidon sivut (`/staff/` ja `/staff/topics/`) vaativat kirjautuneen ylläpitäjän (`is_staff`): kirjautumaton käyttäjä ohjataan kirjautumissivulle `next`-parametrilla, eikä `Admin`-linkki näy tavalliselle käyttäjälle.
 - Django-tarkistus on suoritettu onnistuneesti komennolla `python manage.py check`.
 - Testit on suoritettu onnistuneesti komennolla `python manage.py test feedback`.
@@ -32,7 +34,7 @@ HAMKin ravintolapalautesovellus. Varsinainen sovellus on Django-backendissa; `fr
 - `backend/feedback/` – Django-sovellus, mallit, lomakkeet, näkymät, testit ja staattiset tiedostot.
 - `backend/feedback_project/` – Django-asetukset ja URL-reitit.
 - SQLite tallennukseen ja Djangon ORM tietokantakyselyihin.
-- Python 3.11+ ja Django 6.1 (ks. `backend/requirements.txt`).
+- Python 3.12+ ja Django 6.1 (ks. `backend/requirements.txt`).
 - `backend/feedback/views.py` – kirjautuminen, rekisteröityminen, uloskirjautuminen ja palautteen tallennus.
 - `backend/feedback/models.py` – kategoriat, aiheet (slug-tunnisteineen) ja palautteet.
 - `backend/feedback/topics.py` – aiheiden luku tietokannasta: lomakkeen vaihtoehdot, dashboardin kortit ja tulossivun suodatin.
@@ -42,7 +44,7 @@ HAMKin ravintolapalautesovellus. Varsinainen sovellus on Django-backendissa; `fr
 - `backend/feedback/forms.py` – palautelomakkeen validointi ja tallennus.
 - `backend/feedback/templates/feedback/` – Djangon HTML-templatet.
 - `backend/feedback/static/` – CSS- ja JavaScript-tiedostot.
-- `frontend/feedback-system-frontend_2026/` – erillinen staattinen frontend-versio ja käyttöliittymän demot.
+- `frontend/feedback-system-frontend_2026/` – erillinen staattinen frontend-versio ja käyttöliittymän demot; demon etusivu avautuu tiedostosta `index.html`.
 
 ## Paikallinen käyttöönotto
 
@@ -84,8 +86,8 @@ Avaa selaimessa `http://127.0.0.1:8000/`.
 - `/logout/` – uloskirjautuminen POST-pyynnöllä
 - `/dashboard/` – palautekohteiden valinta (näyttää vain ravintolat, joista palautetta voi antaa)
 - `/feedback/` – palautteen lähetys
-- `/staff/` – ylläpidon koontinäyttö; vaatii kirjautuneen ylläpitäjän (`is_staff`)
-- `/staff/topics/` – aiheiden hallinta: uuden ravintolan lisääminen ja ravintolan poistaminen käytöstä; poistettu ravintola ei enää näy lomakkeessa, mutta sen palautteet säilyvät ja ravintolan voi palauttaa
+- `/staff/` – ylläpidon koontinäyttö; vaatii kirjautuneen ylläpitäjän (`is_staff`). Kymmenen viimeisimmän palautteen taulukossa on `Delete`-painike, joka poistaa palautteen pysyvästi
+- `/staff/topics/` – aiheiden hallinta: uuden ravintolan lisääminen, ravintolan poistaminen käytöstä (`Deactivate`/`Activate`) ja pysyvä poistaminen (`Delete`). Käytöstä poistettu ravintola ei enää näy lomakkeessa, mutta sen palautteet säilyvät ja ravintolan voi ottaa uudelleen käyttöön. `Delete` poistaa ravintolan ja sen palautteet pysyvästi
 - `/results/` – palautekooste ja arvosanajakauma; sivu on julkinen, eli sen näkee ilman kirjautumista ja ylläpitäjän oikeuksia. Vanha osoite `/staff/results/` ohjaa pysyvästi tähän. Aihesuodattimen vaihtoehdot tulevat samoista aktiivisista aiheista kuin palautelomake, joten suodatin listaa vain aiheet, joista palautetta voi antaa
 
 Palautteen lähetys edellyttää kirjautumista. Kirjautumaton käyttäjä ohjataan kirjautumissivulle, ja onnistuneen kirjautumisen jälkeen takaisin palautelomakkeeseen (`next`-parametri).
@@ -115,9 +117,9 @@ python manage.py makemigrations --check --dry-run
 python manage.py test feedback
 ```
 
-Viimeisimmät suoritetut tulokset dokumentoidaan tiedostoon [LOPPUTESTAUS.md](LOPPUTESTAUS.md).
+Testisarjassa on tällä hetkellä 94 testiä, ja ne kaikki läpäisevät.
 
-Testit kattavat muun muassa kirjautumispakon, palautteen tallennuksen kirjautuneelle käyttäjälle, arvosanan rajat (1–5), tekstikenttien siistimisen, saman aiheen uudelleenlähetyksen päivityksenä sekä sen, ettei toisen käyttäjän palaute muutu. Lisäksi testataan uloskirjautuminen (vain POST sallittu), se että oletusaiheet siirtyvät migraatiosta tietokantaan ja lomake tarjoaa täsmälleen aktiiviset aiheet, se että dashboard listaa vain ne kategoriat, joista palautetta voi antaa, ja se, että ylläpidon koontinäyttö näyttää tallennetut palautteet, tilastot ja tyhjän tilan oikein, sekä se, että tulossivun aihesuodatin listaa täsmälleen annettavissa olevat aiheet lomakkeen slug-tunnisteilla. Aiheiden hallintasivulta testataan uuden aiheen lisääminen (myös uuteen kategoriaan), duplikaatin ja tyhjän nimen hylkääminen, poistaminen käytöstä, palauttaminen sekä se, että poistettu aihe katoaa lomakkeesta ja tuloksista mutta säilyttää palautteensa. Lisäksi testataan, että tulossivu on julkinen, että ylläpidon sivut vaativat `is_staff`-oikeuden (`Admin`-linkki piilotetaan muilta) ja että `seed_restaurants`-komento on idempotentti.
+Testit kattavat muun muassa kirjautumispakon, palautteen tallennuksen kirjautuneelle käyttäjälle, arvosanan rajat (1–5), tekstikenttien siistimisen, saman aiheen uudelleenlähetyksen päivityksenä sekä sen, ettei toisen käyttäjän palaute muutu. Lisäksi testataan uloskirjautuminen (vain POST sallittu), se että oletusaiheet siirtyvät migraatiosta tietokantaan ja lomake tarjoaa täsmälleen aktiiviset aiheet, se että dashboard listaa vain ne kategoriat, joista palautetta voi antaa, ja se, että ylläpidon koontinäyttö näyttää tallennetut palautteet, tilastot ja tyhjän tilan oikein, sekä se, että tulossivun aihesuodatin listaa täsmälleen annettavissa olevat aiheet lomakkeen slug-tunnisteilla. Lisäksi testataan, että tulossivun tyhjä keskiarvo näytetään englanninkielisenä käännösavaimena eikä suomea ole kirjoitettu suoraan mallipohjaan tai JavaScriptiin. Aiheiden hallintasivulta testataan uuden aiheen lisääminen (myös uuteen kategoriaan), duplikaatin ja tyhjän nimen hylkääminen, poistaminen käytöstä, palauttaminen, pysyvä poistaminen sekä se, että poistettu aihe katoaa lomakkeesta ja tuloksista mutta säilyttää palautteensa. Lisäksi testataan, että yksittäinen palaute voidaan poistaa koontinäytöltä, että poisto varmistetaan `data-confirm`-attribuutin kysymyksellä, että poisto vaatii POST-pyynnön ja `is_staff`-oikeuden, että poisto päivittää tilastot heti ja että ei-numeerinen tai vääränlainen Unicode-numero (esim. `²`) käsitellään virheilmoituksena eikä kaada näkymää. Lopuksi testataan, että tulossivu on julkinen, että ylläpidon sivut vaativat `is_staff`-oikeuden (`Admin`-linkki piilotetaan muilta) ja että `seed_restaurants`-komento on idempotentti.
 
 ## Huomio frontend-versiosta
 

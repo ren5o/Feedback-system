@@ -56,6 +56,31 @@
                     ☰
                 </button>
 
+                <!-- Kirjautumis-, rekisteröitymis- ja teemapainikkeet. -->
+                <div class="auth-actions">
+
+                    <button
+                        type="button"
+                        id="theme-toggle"
+                        class="theme-toggle"
+                        aria-label="Switch to light mode"
+                        title="Change theme"
+                    >
+                        ☀️
+                    </button>
+
+                    {% if user.is_authenticated %}
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline">Log Out</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-outline">Log In</a>
+                        <a href="{% url 'register' %}" class="btn btn-light">Register</a>
+                    {% endif %}
+
+                </div>
+
             </div>
 
             <nav

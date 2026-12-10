@@ -11,8 +11,30 @@ from .models import Feedback, Topic
 from .topics import create_topic, topic_groups, topic_slugs
 
 
+def posted_id(request, field_name):
+    """Return the numeric id in ``field_name`` of the POST data, or ``None``.
+
+    Puuttuva, ei-numeerinen tai negatiivinen tunniste käsitellään samoin kuin
+    tuntematon tunniste. Ilman tarkistusta manipuloitu lomake kaataisi näkymän,
+    koska ORM odottaa pääavaimen arvoksi kokonaislukua.
+    """
+    value = str(request.POST.get(field_name, "")).strip()
+
+    # ``str.isdigit`` hyväksyy myös merkkejä, joita ``int`` ei osaa muuntaa
+    # (esimerkiksi yläindeksi ²). Muunnos tehdään siksi try/exceptilla, jotta
+    # manipuloitu lomake ei kaada näkymää.
+    if not value.isdigit():
+        return None
+
+    try:
+        return int(value)
+    except ValueError:
+        return None
+
+
 def home(request):
     return render(request, "feedback/index.html")
+
 
 def about(request):
     return render(request, "feedback/about.html")
@@ -36,18 +58,18 @@ def feedback_form(request):
     """
     success_message = ""
     saved_feedback = None
-    saved_is_update = False
 
     if request.method == "POST":
         form = FeedbackForm(request.POST)
 
         if form.is_valid():
             saved_feedback, created = form.save(user=request.user)
-            saved_is_update = not created
+            # Vahvistus kiittää palautteesta aina; viesti kertoo lisäksi,
+            # tallentuiko uusi palaute vai päivitettiinkö aiempi palaute.
             success_message = (
                 "Feedback saved successfully."
                 if created
-                else "Your earlier feedback for this topic was updated."
+                else "Thanks! Your earlier feedback for this topic was updated."
             )
             # Start again with an empty form, keeping the topic selected.
             form = FeedbackForm(initial={"topic": form.cleaned_data["topic"]})
@@ -64,9 +86,9 @@ def feedback_form(request):
             # Tallennettu palaute näytetään vahvistusilmoituksessa, jotta
             # käyttäjä näkee heti, mitä tallentui (ravintola ja arvosana).
             "saved_feedback": saved_feedback,
-            "saved_is_update": saved_is_update,
         },
     )
+
 
 # Ylläpidon sivut vaativat kirjautuneen ylläpitäjän. Tulossivu ei käytä tätä,
 # koska tulokset ovat julkisia (ks. results).
@@ -84,7 +106,26 @@ def admin_dashboard(request):
     just submitted with the feedback form shows up here immediately. The
     statistics and the table are limited to a small number of rows to keep
     the page readable.
+
+    Ylläpitäjä voi poistaa yksittäisen palautteen taulukon Delete-painikkeella.
+    Poisto tehdään POST-pyynnöllä, joten pelkkä sivun avaaminen ei muuta dataa.
+    Poistettu palaute katoaa myös tulossivulta ja tilastoista, koska kaikki
+    sivut lukevat samaa tietokantaa.
     """
+    success_message = ""
+    error_message = ""
+
+    if request.method == "POST" and request.POST.get("action") == "delete_feedback":
+        feedback = Feedback.objects.filter(
+            pk=posted_id(request, "feedback_id")
+        ).first()
+
+        if feedback is None:
+            error_message = "The feedback was not found."
+        else:
+            feedback.delete()
+            success_message = "Feedback deleted successfully."
+
     feedback_items = (
         Feedback.objects.select_related("topic", "topic__category")
         .order_by("-created_at")[:10]
@@ -99,8 +140,11 @@ def admin_dashboard(request):
             "total_feedback": Feedback.objects.count(),
             "average_grade": average_grade,
             "active_topics": Topic.objects.filter(is_active=True).count(),
+            "success_message": success_message,
+            "error_message": error_message,
         },
     )
+
 
 @staff_required
 def manage_topics(request):
@@ -110,8 +154,15 @@ def manage_topics(request):
     näkyvät heti palautelomakkeessa, koontinäytössä ja tulossivulla. Kaikki
     aiheet ovat ravintoloita (``Restaurant Feedback``), joten kategoriaa ei
     valita: uusi aihe lisätään aina ravintolakategoriaan.
-    Poistaminen ei tuhoa palautteita: aihe merkitään passiiviseksi, jolloin se
-    poistuu lomakkeesta mutta säilyy luettelossa palautettavaksi.
+    Sivulla on kaksi eri poistotapaa:
+    * ``remove`` (painike "Deactivate") merkitsee aiheen passiiviseksi, jolloin
+      se poistuu lomakkeesta mutta säilyy luettelossa palautettavaksi ja sen
+      palautteet säilyvät. ``restore`` (painike "Activate") ottaa aiheen taas
+      käyttöön. Kumpikaan ei poista mitään pysyvästi, joten painikkeissa
+      vältetään sanoja Remove ja Restore.
+    * ``delete`` (painike "Delete") poistaa aiheen pysyvästi tietokannasta.
+      Koska palaute kuuluu aina johonkin aiheeseen, myös aiheen palautteet
+      poistuvat (CASCADE), samalla tavalla kuin Django adminissa.
     """
     success_message = ""
     error_message = ""
@@ -135,7 +186,7 @@ def manage_topics(request):
                 form_name = ""
 
         elif action in {"remove", "restore"}:
-            topic = Topic.objects.filter(pk=request.POST.get("topic_id")).first()
+            topic = Topic.objects.filter(pk=posted_id(request, "topic_id")).first()
             is_active = action == "restore"
 
             if topic is None:
@@ -149,6 +200,18 @@ def manage_topics(request):
                     if is_active
                     else "Topic deactivated successfully."
                 )
+
+        elif action == "delete":
+            topic = Topic.objects.filter(pk=posted_id(request, "topic_id")).first()
+
+            if topic is None:
+                error_message = "The topic was not found."
+            else:
+                # Pysyvä poisto: myös aiheen palautteet poistuvat, koska palaute
+                # kuuluu aina johonkin aiheeseen. Jos palautteet halutaan
+                # säilyttää, käytä remove-toimintoa.
+                topic.delete()
+                success_message = "Topic deleted permanently."
 
     topics = list(
         Topic.objects.select_related("category")
@@ -168,6 +231,7 @@ def manage_topics(request):
             "error_message": error_message,
         },
     )
+
 
 def results(request):
     """Show the public feedback results page.
@@ -233,6 +297,7 @@ def results(request):
         {"topic_groups": topic_groups(), "results_data": results_data},
     )
 
+
 def login(request):
     # Kirjautunut käyttäjä ohjataan suoraan koontinäytölle.
     if request.user.is_authenticated:
@@ -273,6 +338,7 @@ def login(request):
 def logout(request):
     auth_logout(request)
     return redirect("home")
+
 
 def register(request):
     # Kirjautunut käyttäjä ei voi rekisteröityä uudelleen.

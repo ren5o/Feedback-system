@@ -252,12 +252,11 @@
 
                         <span class="feedback-success-icon" aria-hidden="true">&#10003;</span>
 
+                        <!-- Otsikko kiittää aina palautteen antajaa; alatason
+                             teksti kertoo, tallentuiko uusi palaute vai
+                             päivitettiinkö aiempi palaute. -->
                         <h2 id="feedback-success-title" class="feedback-success-title">
-                            {% if saved_is_update %}
-                                Feedback updated!
-                            {% else %}
-                                Thank you for your feedback!
-                            {% endif %}
+                            Thank you for your feedback!
                         </h2>
 
                         <p id="feedback-success-text" class="feedback-success-text">

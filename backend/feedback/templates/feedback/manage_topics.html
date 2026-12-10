@@ -75,7 +75,7 @@
 
             </nav>
 
-            <!-- Uloskirjautuminen CSRF-suojatulla POST-pyynnöllä. -->
+            <!-- Kirjautuminen ja uloskirjautuminen ylätunnisteessa. -->
             <div class="auth-actions">
 
                 {% if user.is_authenticated %}
@@ -84,7 +84,8 @@
                         <button type="submit" class="btn btn-outline">Log Out</button>
                     </form>
                 {% else %}
-                    <a class="btn btn-outline" href="{% url 'login' %}">Log In</a>
+                    <a href="{% url 'login' %}" class="btn btn-outline">Log In</a>
+                    <a href="{% url 'register' %}" class="btn btn-light">Register</a>
                 {% endif %}
 
             </div>
@@ -108,6 +109,22 @@
                 </p>
 
             </section>
+
+            <!-- TOIMINTOJEN PALAUTE: lisäys, käytöstä poisto ja pysyvä poisto
+                 näytetään samassa kohdassa sivun yläosassa, jotta taulukon
+                 riviltä tehty poisto ei näytä viestiä lomakekortin sisällä. -->
+            {% if error_message %}
+                <p class="form-error" role="alert">{{ error_message }}</p>
+            {% endif %}
+
+            {% if success_message %}
+                <p
+                    id="topic-status"
+                    class="manage-message"
+                    role="status"
+                    aria-live="polite"
+                >{{ success_message }}</p>
+            {% endif %}
 
             <!-- UUDEN AIHEEN LISÄÄMINEN -->
             <section class="manage-card" aria-labelledby="topic-form-title">
@@ -153,19 +170,6 @@
 
                     </div>
 
-                    {% if error_message %}
-                        <p class="form-error" role="alert">{{ error_message }}</p>
-                    {% endif %}
-
-                    {% if success_message %}
-                        <p
-                            id="topic-status"
-                            class="manage-message"
-                            role="status"
-                            aria-live="polite"
-                        >{{ success_message }}</p>
-                    {% endif %}
-
                 </form>
 
             </section>
@@ -181,10 +185,19 @@
                             Existing Restaurants
                         </h2>
 
+                        {% comment %}
+                        Käytöstä poistaminen ei poista mitään pysyvästi, joten
+                        sitä ei kutsuta sanalla Remove.
+                        {% endcomment %}
                         <p class="manage-description">
-                            Remove a restaurant to stop offering it in the
+                            Deactivate a restaurant to hide it from the
                             feedback form. Its feedback is kept and the
-                            restaurant can be restored at any time.
+                            restaurant can be activated again at any time.
+                        </p>
+
+                        <p class="manage-description">
+                            Delete removes the restaurant from the database
+                            together with all of its feedback.
                         </p>
 
                     </div>
@@ -233,15 +246,51 @@
 
                                                 <input type="hidden" name="topic_id" value="{{ topic.pk }}">
 
+                                                {% comment %}
+                                                Käytöstä poistaminen ja käyttöönotto eivät poista
+                                                mitään, joten painikkeet eivät käytä sanoja
+                                                Remove/Restore Delete-painikkeen vieressä.
+                                                {% endcomment %}
                                                 {% if topic.is_active %}
-                                                    <button type="submit" name="action" value="remove" class="topic-toggle-btn">
-                                                        Remove
+                                                    <button
+                                                        type="submit"
+                                                        name="action"
+                                                        value="remove"
+                                                        class="topic-toggle-btn"
+                                                        title="Hides the restaurant from the feedback form. Its feedback is kept.">
+                                                        Deactivate
                                                     </button>
                                                 {% else %}
-                                                    <button type="submit" name="action" value="restore" class="topic-toggle-btn">
-                                                        Restore
+                                                    <button
+                                                        type="submit"
+                                                        name="action"
+                                                        value="restore"
+                                                        class="topic-toggle-btn"
+                                                        title="Shows the restaurant in the feedback form again.">
+                                                        Activate
                                                     </button>
                                                 {% endif %}
+
+                                            </form>
+
+                                            <!-- Pysyvä poisto: poistaa myös ravintolan palautteet.
+                                                 Vahvistus kysytään ennen lähetystä (main.js). -->
+                                            <form
+                                                method="post"
+                                                action="{% url 'manage_topics' %}"
+                                                data-confirm="Delete this restaurant and all of its feedback permanently?">
+
+                                                {% csrf_token %}
+
+                                                <input type="hidden" name="topic_id" value="{{ topic.pk }}">
+                                                <input type="hidden" name="action" value="delete">
+
+                                                <button
+                                                    type="submit"
+                                                    class="topic-delete-btn"
+                                                    title="Delete this restaurant and all of its feedback permanently?">
+                                                    Delete
+                                                </button>
 
                                             </form>
 

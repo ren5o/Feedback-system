@@ -33,12 +33,16 @@
             {% endif %}
             <a class="active" href="{% url 'results' %}" aria-current="page">Results</a>
         </nav>
-        <!-- Uloskirjautuminen CSRF-suojatulla POST-pyynnöllä. -->
+        <!-- Kirjautuminen ja uloskirjautuminen ylätunnisteessa. -->
         <div class="auth-actions">
             {% if user.is_authenticated %}
-                <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="btn btn-outline">Log Out</button></form>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline">Log Out</button>
+                </form>
             {% else %}
-                <a class="btn btn-outline" href="{% url 'login' %}">Log In</a>
+                <a href="{% url 'login' %}" class="btn btn-outline">Log In</a>
+                <a href="{% url 'register' %}" class="btn btn-light">Register</a>
             {% endif %}
         </div>
     </header>
@@ -78,10 +82,12 @@
             </div>
         </section>
 
-        <!-- Yhteenvetokortit päivittyvät suodattimen mukaisesti. -->
+        <!-- Yhteenvetokortit päivittyvät suodattimen mukaisesti. Tyhjän
+             keskiarvon teksti on englanninkielinen käännösavain "No feedback",
+             jonka language.js kääntää valitulle kielelle. -->
         <section class="results-stats" aria-label="Feedback summary">
             <article class="results-stat"><span class="results-stat-icon" aria-hidden="true">💬</span><h2>Total Feedback</h2><strong id="results-total">0</strong><p>Submitted reviews</p></article>
-            <article class="results-stat"><span class="results-stat-icon" aria-hidden="true">★</span><h2>Average Rating</h2><strong id="results-average">Ei palautteita</strong><p>Out of 5 stars</p></article>
+            <article class="results-stat"><span class="results-stat-icon" aria-hidden="true">★</span><h2>Average Rating</h2><strong id="results-average">No feedback</strong><p>Out of 5 stars</p></article>
             <article class="results-stat"><span class="results-stat-icon" aria-hidden="true">📁</span><h2>Topics with Feedback</h2><strong id="results-topics">0</strong><p>Different topics</p></article>
         </section>
 

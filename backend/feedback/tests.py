@@ -77,7 +77,31 @@ class FeedbackStatisticsTests(TestCase):
         self.assertIsNone(stats["average"])
         self.assertEqual(stats["total"], 0)
         self.assertEqual(stats["distribution"], [0, 0, 0, 0, 0])
-        self.assertContains(response, "Ei palautteita")
+        self.assertContains(response, ">No feedback<")
+
+    def test_empty_results_placeholder_is_translated_by_the_language_file(self):
+        # Tyhjä keskiarvo näytetään englanninkielisenä käännösavaimena, jonka
+        # language.js kääntää valitulle kielelle. Suomea ei siis kirjoiteta
+        # suoraan mallipohjaan tai JavaScriptiin, jotta teksti seuraa kieltä.
+        response = self.client.get(reverse("results"))
+
+        self.assertContains(response, ">No feedback<")
+        self.assertNotContains(response, "Ei palautteita")
+
+        language_js = (
+            settings.BASE_DIR / "feedback" / "static" / "js" / "language.js"
+        ).read_text(encoding="utf-8")
+        self.assertIn('["No feedback", "Ei palautteita"', language_js)
+
+        for relative_path in (
+            "templates/feedback/feedback_results.html",
+            "static/js/main.js",
+        ):
+            with self.subTest(source=relative_path):
+                source = (settings.BASE_DIR / "feedback" / relative_path).read_text(
+                    encoding="utf-8"
+                )
+                self.assertNotIn("Ei palautteita", source)
 
     def test_results_filter_offers_the_topics_that_can_be_given(self):
         # Suodattimen vaihtoehdot tulevat samasta lähteestä kuin
@@ -276,10 +300,12 @@ class FeedbackSavingTests(TestCase):
 
         response = self.client.post(self.url, {**self.payload, "rating": "2"})
 
-        self.assertContains(response, "Feedback updated!")
+        # Päivitys kiittää palautteesta samalla otsikolla kuin uusi palaute.
+        self.assertContains(response, "Thank you for your feedback!")
         self.assertContains(
-            response, "Your earlier feedback for this topic was updated."
+            response, "Thanks! Your earlier feedback for this topic was updated."
         )
+        self.assertNotContains(response, "Feedback updated!")
         self.assertContains(
             response, 'class="feedback-success-star filled"', count=2
         )
@@ -345,7 +371,7 @@ class FeedbackSavingTests(TestCase):
         )
 
         self.assertContains(
-            response, "Your earlier feedback for this topic was updated."
+            response, "Thanks! Your earlier feedback for this topic was updated."
         )
         self.assertEqual(Feedback.objects.count(), 1)
 
@@ -520,6 +546,100 @@ class AdminDashboardTests(TestCase):
 
         self.assertEqual(feedback.comment, "Good food · More vegan options")
 
+    def test_dashboard_offers_a_delete_button_for_each_feedback(self):
+        feedback = Feedback.objects.create(
+            user=self.user, topic=self.topic, grade=4
+        )
+
+        response = self.client.get(self.url)
+
+        self.assertContains(response, f'name="feedback_id" value="{feedback.pk}"')
+        self.assertContains(response, 'name="action" value="delete_feedback"')
+        self.assertContains(response, "Delete")
+
+    def test_delete_button_asks_for_confirmation(self):
+        # Vahvistuskysymys on data-confirm-attribuutissa: main.js näyttää sen
+        # ennen lähetystä ja language.js kääntää sen valitulle kielelle.
+        Feedback.objects.create(user=self.user, topic=self.topic, grade=4)
+
+        response = self.client.get(self.url)
+
+        self.assertContains(
+            response, 'data-confirm="Delete this feedback permanently?"'
+        )
+
+    def test_feedback_can_be_deleted_from_the_dashboard(self):
+        feedback = Feedback.objects.create(
+            user=self.user, topic=self.topic, grade=4, good="Removed feedback"
+        )
+
+        response = self.client.post(
+            self.url,
+            {"action": "delete_feedback", "feedback_id": feedback.pk},
+        )
+
+        self.assertContains(response, "Feedback deleted successfully.")
+        self.assertFalse(Feedback.objects.filter(pk=feedback.pk).exists())
+        # Poisto näkyy heti taulukossa ja tilastoissa.
+        self.assertEqual(response.context["total_feedback"], 0)
+        self.assertIsNone(response.context["average_grade"])
+        self.assertNotContains(response, "Removed feedback")
+
+    def test_deleting_feedback_keeps_its_topic(self):
+        feedback = Feedback.objects.create(
+            user=self.user, topic=self.topic, grade=3
+        )
+
+        self.client.post(
+            self.url,
+            {"action": "delete_feedback", "feedback_id": feedback.pk},
+        )
+
+        self.assertTrue(Topic.objects.filter(pk=self.topic.pk).exists())
+
+    def test_feedback_is_deleted_only_with_post(self):
+        feedback = Feedback.objects.create(
+            user=self.user, topic=self.topic, grade=4
+        )
+
+        self.client.get(
+            self.url,
+            {"action": "delete_feedback", "feedback_id": feedback.pk},
+        )
+
+        self.assertTrue(Feedback.objects.filter(pk=feedback.pk).exists())
+
+    def test_unknown_feedback_cannot_be_deleted(self):
+        response = self.client.post(
+            self.url,
+            {"action": "delete_feedback", "feedback_id": 9999},
+        )
+
+        self.assertContains(response, "The feedback was not found.")
+
+    def test_non_numeric_feedback_id_is_handled_as_not_found(self):
+        # Manipuloitu lomake ei saa kaataa näkymää, vaan sama virheilmoitus
+        # kuin tuntemattomalla tunnisteella.
+        response = self.client.post(
+            self.url,
+            {"action": "delete_feedback", "feedback_id": "abc"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "The feedback was not found.")
+
+    def test_unicode_numeric_feedback_id_is_handled_as_not_found(self):
+        # str.isdigit() hyväksyy myös yläindeksin ², jota int() ei osaa
+        # muuntaa. Muunnos on tehtävä try/exceptilla, jotta manipuloitu
+        # lomake ei kaada näkymää.
+        response = self.client.post(
+            self.url,
+            {"action": "delete_feedback", "feedback_id": "\u00b2"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "The feedback was not found.")
+
     def test_admin_texts_have_translations(self):
         # Uudet tekstit käännetään JavaScriptissä, joten jokaisella
         # näkyvällä tekstillä täytyy olla käännösavain language.js:ssä.
@@ -527,9 +647,20 @@ class AdminDashboardTests(TestCase):
             settings.BASE_DIR / "feedback" / "static" / "js" / "language.js"
         ).read_text(encoding="utf-8")
 
-        for text in ("Recent Feedback", "No feedback has been submitted yet."):
+        for text in (
+            "Recent Feedback",
+            "No feedback has been submitted yet.",
+            "Delete",
+            "Delete this feedback permanently?",
+            "Feedback deleted successfully.",
+            "The feedback was not found.",
+        ):
             with self.subTest(text=text):
                 self.assertIn(f'["{text}"', language_js)
+
+        # Vahvistuskysymykset käännetään myös, joten data-confirm on mukana
+        # käännettävien attribuuttien listassa.
+        self.assertIn('"data-confirm"', language_js)
 
 
 class ManageTopicsTests(TestCase):
@@ -672,6 +803,23 @@ class ManageTopicsTests(TestCase):
         self.assertTrue(topic.is_active)
         self.assertIn("pippuri-pannu", [slug for slug, _ in topic_choices()])
 
+    def test_toggle_buttons_use_clear_wording(self):
+        # Käytöstä poistaminen ja käyttöönotto eivät poista mitään pysyvästi,
+        # joten painikkeet eivät käytä sanoja Remove/Restore Delete-painikkeen
+        # vieressä.
+        topic = Topic.objects.get(slug="pippuri-pannu")
+
+        response = self.client.get(self.url)
+        self.assertContains(response, "Deactivate")
+        self.assertNotContains(response, "Remove")
+        self.assertNotContains(response, "Restore")
+
+        self.client.post(self.url, {"action": "remove", "topic_id": topic.pk})
+
+        response = self.client.get(self.url)
+        self.assertContains(response, "Activate")
+        self.assertNotContains(response, "Restore")
+
     def test_unknown_topic_cannot_be_changed(self):
         response = self.client.post(
             self.url, {"action": "remove", "topic_id": 9999}
@@ -680,6 +828,73 @@ class ManageTopicsTests(TestCase):
         self.assertContains(response, "The topic was not found.")
         self.assertEqual(Topic.objects.filter(is_active=False).count(), 0)
 
+    def test_delete_button_asks_for_confirmation(self):
+        # Vahvistuskysymys on data-confirm-attribuutissa, jonka main.js näyttää
+        # ennen lähetystä ja language.js kääntää valitulle kielelle.
+        response = self.client.get(self.url)
+
+        self.assertContains(
+            response,
+            'data-confirm="Delete this restaurant and all of its feedback '
+            'permanently?"',
+        )
+
+    def test_topic_can_be_deleted_permanently(self):
+        topic = Topic.objects.get(slug="pippuri-pannu")
+
+        response = self.client.post(
+            self.url, {"action": "delete", "topic_id": topic.pk}
+        )
+
+        self.assertContains(response, "Topic deleted permanently.")
+        self.assertFalse(Topic.objects.filter(pk=topic.pk).exists())
+        self.assertNotIn("pippuri-pannu", [slug for slug, _ in topic_choices()])
+        self.assertEqual(len(response.context["topics"]), len(topic_choices()))
+
+    def test_deleting_a_topic_deletes_its_feedback(self):
+        # Pysyvä poisto poistaa myös palautteet, koska palaute kuuluu aina
+        # johonkin aiheeseen (kuten Django adminissa).
+        topic = Topic.objects.get(slug="pippuri-pannu")
+        Feedback.objects.create(user=self.user, topic=topic, grade=4)
+
+        self.client.post(self.url, {"action": "delete", "topic_id": topic.pk})
+
+        self.assertEqual(Feedback.objects.filter(topic_id=topic.pk).count(), 0)
+
+    def test_topic_is_deleted_only_with_post(self):
+        topic = Topic.objects.get(slug="pippuri-pannu")
+
+        self.client.get(self.url, {"action": "delete", "topic_id": topic.pk})
+
+        self.assertTrue(Topic.objects.filter(pk=topic.pk).exists())
+
+    def test_unknown_topic_cannot_be_deleted(self):
+        response = self.client.post(
+            self.url, {"action": "delete", "topic_id": 9999}
+        )
+
+        self.assertContains(response, "The topic was not found.")
+
+    def test_non_numeric_topic_id_is_handled_as_not_found(self):
+        # Manipuloitu lomake ei saa kaataa näkymää, vaan sama virheilmoitus
+        # kuin tuntemattomalla tunnisteella.
+        response = self.client.post(
+            self.url, {"action": "delete", "topic_id": "abc"}
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "The topic was not found.")
+
+    def test_unicode_numeric_topic_id_is_handled_as_not_found(self):
+        # Sama tarkistus kuin palautteen poistossa: str.isdigit() hyväksyy
+        # yläindeksin ², jota int() ei osaa muuntaa, joten tunniste täytyy
+        # muuntaa try/exceptilla eikä näkymä saa kaatua.
+        response = self.client.post(
+            self.url, {"action": "delete", "topic_id": "\u00b2"}
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "The topic was not found.")
 
     def test_page_texts_have_translations(self):
         # Uudet näkyvät tekstit käännetään JavaScriptissä, joten jokaisella
@@ -693,18 +908,24 @@ class ManageTopicsTests(TestCase):
             "Add New Restaurant",
             "Restaurants you add here appear in the feedback form immediately.",
             (
-                "Remove a restaurant to stop offering it in the feedback form. "
-                "Its feedback is kept and the restaurant can be restored at any "
-                "time."
+                "Deactivate a restaurant to hide it from the feedback form. "
+                "Its feedback is kept and the restaurant can be activated "
+                "again at any time."
             ),
             "Restaurant Name",
             "Enter restaurant name",
             "Add Restaurant",
             "Existing Restaurants",
             "Restaurants",
-            "Remove",
-            "Restore",
+            "Deactivate",
+            "Activate",
+            "Hides the restaurant from the feedback form. Its feedback is kept.",
+            "Shows the restaurant in the feedback form again.",
             "Actions",
+            "Delete",
+            "Delete removes the restaurant from the database together with all of its feedback.",
+            "Delete this restaurant and all of its feedback permanently?",
+            "Topic deleted permanently.",
         ):
             with self.subTest(text=text):
                 self.assertIn(f'["{text}"', language_js)
@@ -885,6 +1106,7 @@ class LogoutTests(TestCase):
 
         for url_name in (
             "home",
+            "about",
             "dashboard",
             "feedback",
             "admin_dashboard",
@@ -895,6 +1117,67 @@ class LogoutTests(TestCase):
                 response = self.client.get(reverse(url_name))
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, f'action="{reverse("logout")}"')
+
+
+class HeaderAuthControlsTests(TestCase):
+    """Jokaisen sivun ylätunnisteessa on kirjautumis- tai uloskirjautumispainike."""
+
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username="marko", password="test-pass-123", is_staff=True
+        )
+
+    def test_anonymous_pages_offer_login_and_register(self):
+        pages = (
+            "home",
+            "about",
+            "dashboard",
+            "results",
+            "login",
+            "register",
+        )
+
+        for url_name in pages:
+            with self.subTest(page=url_name):
+                response = self.client.get(reverse(url_name))
+
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, 'class="auth-actions"')
+                self.assertContains(
+                    response,
+                    f'<a href="{reverse("login")}" class="btn btn-outline">Log In</a>',
+                )
+                self.assertContains(
+                    response,
+                    f'<a href="{reverse("register")}" class="btn btn-light">Register</a>',
+                )
+
+    def test_logged_in_pages_offer_a_logout_button(self):
+        pages = (
+            "home",
+            "about",
+            "dashboard",
+            "feedback",
+            "admin_dashboard",
+            "manage_topics",
+            "results",
+        )
+
+        self.client.force_login(self.user)
+
+        for url_name in pages:
+            with self.subTest(page=url_name):
+                response = self.client.get(reverse(url_name))
+
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, 'class="auth-actions"')
+                self.assertContains(
+                    response, 'class="btn btn-outline">Log Out</button>'
+                )
+                self.assertNotContains(
+                    response,
+                    f'<a href="{reverse("login")}" class="btn btn-outline">Log In</a>',
+                )
 
 
 class StaticVersionTagTests(SimpleTestCase):
@@ -983,6 +1266,35 @@ class AdminAccessTests(TestCase):
 
         self.client.force_login(self.staff)
         self.assertContains(self.client.get(reverse("home")), admin_url)
+
+    def test_deleting_requires_staff_rights(self):
+        # Tavallinen käyttäjä ei voi poistaa aiheita eikä palautteita, vaikka
+        # lähettäisi POST-pyynnön suoraan.
+        topic = Topic.objects.get(slug="pippuri-pannu")
+        feedback = Feedback.objects.create(
+            user=self.member, topic=topic, grade=2
+        )
+
+        self.client.force_login(self.member)
+
+        for url_name, payload in (
+            ("manage_topics", {"action": "delete", "topic_id": topic.pk}),
+            (
+                "admin_dashboard",
+                {"action": "delete_feedback", "feedback_id": feedback.pk},
+            ),
+        ):
+            with self.subTest(page=url_name):
+                response = self.client.post(reverse(url_name), payload)
+
+                self.assertEqual(response.status_code, 302)
+                self.assertEqual(
+                    response.url,
+                    f"{reverse('login')}?next={reverse(url_name)}",
+                )
+
+        self.assertTrue(Topic.objects.filter(pk=topic.pk).exists())
+        self.assertTrue(Feedback.objects.filter(pk=feedback.pk).exists())
 
 
 class SeedRestaurantsCommandTests(TestCase):

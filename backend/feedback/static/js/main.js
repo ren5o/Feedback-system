@@ -6,6 +6,23 @@ if (toggle && header) {
     toggle.setAttribute('aria-expanded', String(expanded));
   });
 }
+
+// ==================================================
+// POISTON VAHVISTUS
+// ==================================================
+
+// Poistolomakkeet (esim. palautteen tai ravintolan poisto) kertovat
+// vahvistuskysymyksen data-confirm-attribuutissa. Kysymys näytetään ennen
+// lomakkeen lähettämistä, jotta vahingossa tehty poisto on mahdollista perua.
+// Attribuutin teksti käännetään language.js-tiedostossa.
+document.addEventListener("submit", function (event) {
+    const message = event.target.dataset.confirm;
+
+    if (message && !window.confirm(message)) {
+        event.preventDefault();
+    }
+});
+
 // REKISTERÖITYMISLOMAKKEEN TARKISTUS
 // Varmistaa, että salasana ja salasanan vahvistus vastaavat toisiaan.
 
@@ -141,9 +158,11 @@ if (registerForm) {
         );
 
         const selectedStats = resultsData.topics.find(topic => topic.slug === selectedTopic);
+        // Tyhjä keskiarvo näytetään englanninkielisenä käännösavaimena, jonka
+        // language.js kääntää valitulle kielelle.
         const average = selectedTopic === "all"
-            ? (total > 0 ? (sum / total).toFixed(2) : "Ei palautteita")
-            : (selectedStats && selectedStats.average ? selectedStats.average : "Ei palautteita");
+            ? (total > 0 ? (sum / total).toFixed(2) : "No feedback")
+            : (selectedStats && selectedStats.average ? selectedStats.average : "No feedback");
 
         const topicCount = selectedTopic === "all"
             ? resultsData.topics.filter(topic => topic.total > 0).length

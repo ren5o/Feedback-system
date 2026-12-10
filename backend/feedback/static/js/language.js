@@ -371,9 +371,8 @@
         ["Submit Feedback →", "Lähetä palaute →", "Skicka respons →", "Отправить отзыв →", "Feedback senden →", "Odeslat zpětnou vazbu →"],
         ["Cancel / Back", "Peruuta / Takaisin", "Avbryt / Tillbaka", "Отмена / Назад", "Abbrechen / Zurück", "Zrušit / Zpět"],
         ["Thank you for your feedback!", "Kiitos palautteestasi!", "Tack för din respons!", "Спасибо за ваш отзыв!", "Vielen Dank für Ihr Feedback!", "Děkujeme za vaši zpětnou vazbu!"],
-        ["Feedback updated!", "Palaute päivitettiin!", "Responsen har uppdaterats!", "Отзыв обновлён!", "Feedback aktualisiert!", "Zpětná vazba aktualizována!"],
         ["Feedback saved successfully.", "Palaute tallennettiin onnistuneesti.", "Responsen sparades.", "Отзыв успешно сохранён.", "Feedback erfolgreich gespeichert.", "Zpětná vazba byla uložena."],
-        ["Your earlier feedback for this topic was updated.", "Aiempi palautteesi tästä aiheesta päivitettiin.", "Din tidigare respons om det här ämnet uppdaterades.", "Ваш предыдущий отзыв по этой теме обновлён.", "Ihr früheres Feedback zu diesem Thema wurde aktualisiert.", "Vaše dřívější zpětná vazba k tomuto tématu byla aktualizována."],
+        ["Thanks! Your earlier feedback for this topic was updated.", "Kiitos! Aiempi palautteesi tästä aiheesta päivitettiin.", "Tack! Din tidigare respons om det här ämnet uppdaterades.", "Спасибо! Ваш предыдущий отзыв по этой теме обновлён.", "Danke! Ihr früheres Feedback zu diesem Thema wurde aktualisiert.", "Děkujeme! Vaše dřívější zpětná vazba k tomuto tématu byla aktualizována."],
         ["Give Another Feedback", "Anna uusi palaute", "Ge ny respons", "Оставить ещё отзыв", "Weiteres Feedback geben", "Napsat další zpětnou vazbu"],
         ["Close", "Sulje", "Stäng", "Закрыть", "Schließen", "Zavřít"],
 
@@ -438,13 +437,24 @@
         // Tulossivu on julkinen, joten sen merkintä ei viittaa ylläpitoon.
         ["PUBLIC RESULTS", "JULKISET TULOKSET", "OFFENTLIGA RESULTAT", "ПУБЛИЧНЫЕ РЕЗУЛЬТАТЫ", "ÖFFENTLICHE ERGEBNISSE", "VEŘEJNÉ VÝSLEDKY"],
         ["Restaurants you add here appear in the feedback form immediately.", "Täällä lisätyt ravintolat näkyvät heti palautelomakkeessa.", "Restauranger du lägger till här visas direkt i responsformuläret.", "Добавленные здесь рестораны сразу появятся в форме отзыва.", "Hier hinzugefügte Restaurants erscheinen sofort im Feedback-Formular.", "Zde přidané restaurace se okamžitě zobrazí ve formuláři zpětné vazby."],
-        ["Remove", "Poista", "Ta bort", "Удалить", "Entfernen", "Odebrat"],
-        ["Restore", "Palauta", "Återställ", "Восстановить", "Wiederherstellen", "Obnovit"],
+        // Käytöstä poistaminen ja käyttöönotto eivät ole pysyviä poistoja,
+        // joten painikkeissa vältetään sanoja Remove ja Restore.
+        ["Deactivate", "Poista käytöstä", "Inaktivera", "Отключить", "Deaktivieren", "Deaktivovat"],
+        ["Activate", "Ota käyttöön", "Aktivera", "Включить", "Aktivieren", "Aktivovat"],
+        ["Delete", "Poista pysyvästi", "Ta bort permanent", "Удалить навсегда", "Endgültig löschen", "Trvale odstranit"],
+        ["Delete this restaurant and all of its feedback permanently?", "Poistetaanko ravintola ja kaikki sen palautteet pysyvästi?", "Ta bort restaurangen och all dess respons permanent?", "Удалить ресторан и все его отзывы навсегда?", "Restaurant und das gesamte zugehörige Feedback endgültig löschen?", "Trvale odstranit restauraci a veškerou její zpětnou vazbu?"],
+        ["Delete this feedback permanently?", "Poistetaanko palaute pysyvästi?", "Ta bort responsen permanent?", "Удалить отзыв навсегда?", "Dieses Feedback endgültig löschen?", "Trvale odstranit tuto zpětnou vazbu?"],
+        ["Delete removes the restaurant from the database together with all of its feedback.", "Delete poistaa ravintolan tietokannasta ja kaikki sen palautteet.", "Delete tar bort restaurangen från databasen tillsammans med all dess respons.", "Delete удаляет ресторан из базы данных вместе со всеми его отзывами.", "Delete entfernt das Restaurant samt dem gesamten zugehörigen Feedback aus der Datenbank.", "Delete trvale odstraní restauraci z databáze i s veškerou její zpětnou vazbou."],
+        ["Topic deleted permanently.", "Aihe poistettiin pysyvästi.", "Ämnet togs bort permanent.", "Тема удалена навсегда.", "Thema wurde endgültig gelöscht.", "Téma bylo trvale odstraněno."],
+        ["Feedback deleted successfully.", "Palaute poistettiin.", "Responsen togs bort.", "Отзыв удалён.", "Feedback wurde gelöscht.", "Zpětná vazba byla odstraněna."],
+        ["The feedback was not found.", "Palautetta ei löytynyt.", "Responsen hittades inte.", "Отзыв не найден.", "Das Feedback wurde nicht gefunden.", "Zpětná vazba nebyla nalezena."],
         ["Restaurant", "Ravintola", "Restaurang", "Ресторан", "Restaurant", "Restaurace"],
         ["A topic with this name already exists.", "Tämän niminen aihe on jo olemassa.", "Det finns redan ett ämne med det här namnet.", "Тема с таким названием уже существует.", "Ein Thema mit diesem Namen existiert bereits.", "Téma s tímto názvem již existuje."],
         ["The name can be at most 100 characters.", "Nimi voi olla enintään 100 merkkiä.", "Namnet får vara högst 100 tecken.", "Название может содержать не более 100 символов.", "Der Name darf höchstens 100 Zeichen lang sein.", "Název může mít nejvýše 100 znaků."],
         ["The topic was not found.", "Aihetta ei löytynyt.", "Ämnet hittades inte.", "Тема не найдена.", "Das Thema wurde nicht gefunden.", "Téma nebylo nalezeno."],
-        ["Remove a restaurant to stop offering it in the feedback form. Its feedback is kept and the restaurant can be restored at any time.", "Poista ravintola, niin sitä ei enää tarjota palautelomakkeessa. Palautteet säilyvät ja ravintolan voi palauttaa milloin tahansa.", "Ta bort en restaurang för att sluta erbjuda den i responsformuläret. Responsen sparas och restaurangen kan återställas när som helst.", "Удалите ресторан, чтобы он больше не предлагался в форме отзыва. Отзывы сохраняются, и ресторан можно восстановить в любой момент.", "Entfernen Sie ein Restaurant, damit es nicht mehr im Feedback-Formular angeboten wird. Das Feedback bleibt erhalten und das Restaurant kann jederzeit wiederhergestellt werden.", "Odeberte restauraci, aby se již nenabízela ve formuláři zpětné vazby. Zpětná vazba zůstane zachována a restauraci lze kdykoli obnovit."],
+        ["Deactivate a restaurant to hide it from the feedback form. Its feedback is kept and the restaurant can be activated again at any time.", "Poista ravintola käytöstä, niin se piilotetaan palautelomakkeesta. Palautteet säilyvät ja ravintolan voi ottaa uudelleen käyttöön milloin tahansa.", "Inaktivera en restaurang för att dölja den i responsformuläret. Responsen sparas och restaurangen kan aktiveras igen när som helst.", "Отключите ресторан, чтобы скрыть его в форме отзыва. Отзывы сохраняются, и ресторан можно снова включить в любой момент.", "Deaktivieren Sie ein Restaurant, um es im Feedbackformular auszublenden. Das Feedback bleibt erhalten und das Restaurant kann jederzeit wieder aktiviert werden.", "Deaktivujte restauraci, aby se skryla ve formuláři zpětné vazby. Zpětná vazba zůstane zachována a restauraci lze kdykoli znovu aktivovat."],
+        ["Hides the restaurant from the feedback form. Its feedback is kept.", "Piilottaa ravintolan palautelomakkeesta. Palautteet säilyvät.", "Döljer restaurangen i responsformuläret. Responsen sparas.", "Скрывает ресторан в форме отзыва. Отзывы сохраняются.", "Blendet das Restaurant im Feedbackformular aus. Das Feedback bleibt erhalten.", "Skryje restauraci ve formuláři zpětné vazby. Zpětná vazba zůstane zachována."],
+        ["Shows the restaurant in the feedback form again.", "Näyttää ravintolan taas palautelomakkeessa.", "Visar restaurangen i responsformuläret igen.", "Снова показывает ресторан в форме отзыва.", "Zeigt das Restaurant wieder im Feedbackformular an.", "Znovu zobrazí restauraci ve formuláři zpětné vazby."],
 
         ["Feedback Results", "Palautetulokset", "Responsresultat", "Результаты отзывов", "Feedback-Ergebnisse", "Výsledky zpětné vazby"],
         ["Explore feedback ratings and comments by topic.", "Tutustu aihekohtaisiin arvioihin ja kommentteihin.", "Utforska betyg och kommentarer per ämne.", "Изучайте оценки и комментарии по темам.", "Entdecken Sie Bewertungen und Kommentare nach Thema.", "Prohlížejte hodnocení a komentáře podle témat."],
@@ -707,7 +717,7 @@
             if (element.matches("[data-i18n], [data-i18n-aria]") || element.closest(".language-switcher")) {
                 return;
             }
-            ["placeholder", "aria-label", "title", "alt"].forEach(attribute => {
+            ["placeholder", "aria-label", "title", "alt", "data-confirm"].forEach(attribute => {
                 if (!element.hasAttribute(attribute)) {
                     return;
                 }

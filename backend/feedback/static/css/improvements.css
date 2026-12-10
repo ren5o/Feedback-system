@@ -142,7 +142,8 @@
 .landing .login-submit,
 .landing .topic-button,
 .landing .topic-edit-btn,
-.landing .topic-toggle-btn {
+.landing .topic-toggle-btn,
+.landing .topic-delete-btn {
     hyphens: auto;
 }
 
@@ -369,7 +370,8 @@
 .login-submit,
 .topic-button,
 .topic-edit-btn,
-.topic-toggle-btn {
+.topic-toggle-btn,
+.topic-delete-btn {
     max-width: 100%;
     flex-wrap: wrap;
     text-wrap: balance;
@@ -556,23 +558,6 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 0 22px;
-}
-
-/* Myös valikko näyttää samalta kuin muut lomakekentät. */
-
-.manage-card select {
-    display: block;
-
-    width: 100%;
-    padding: 16px 18px;
-
-    border: 2px solid rgba(255, 255, 255, 0.35);
-    border-radius: 14px;
-
-    background: #f7f5ff;
-    color: #21135a;
-
-    font-size: 16px;
 }
 
 /* Rivin toimintopainike pysyy pienenä ja asettuu flex-riviin. */
