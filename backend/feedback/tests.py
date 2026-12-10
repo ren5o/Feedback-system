@@ -1152,6 +1152,31 @@ class HeaderAuthControlsTests(TestCase):
                     f'<a href="{reverse("register")}" class="btn btn-light">Register</a>',
                 )
 
+    def test_every_page_uses_the_shared_header_markup(self):
+        """Ylätunniste on kaikilla sivuilla sama, joten myös mitoitus on sama.
+
+        About-sivulla oli aiemmin oma ylätunnisteen rakenne, jonka vuoksi
+        painikkeet ja kielivalitsin skaalautuivat eri tavalla kuin muilla
+        sivuilla. Siksi sivu ei saa enää käyttää omia ylätunnisteluokkia.
+        """
+        pages = (
+            "home",
+            "about",
+            "dashboard",
+            "results",
+            "login",
+            "register",
+        )
+
+        for url_name in pages:
+            with self.subTest(page=url_name):
+                response = self.client.get(reverse(url_name))
+
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, '<header class="site-header wrap">')
+                self.assertNotContains(response, "about-site-header")
+                self.assertNotContains(response, "about-header-top")
+
     def test_logged_in_pages_offer_a_logout_button(self):
         pages = (
             "home",

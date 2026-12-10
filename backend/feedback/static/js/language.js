@@ -579,11 +579,7 @@
         if (!actions) {
             actions = document.createElement("div");
             actions.className = "auth-actions";
-            if (header.classList.contains("about-site-header")) {
-                header.querySelector(".about-header-top").appendChild(actions);
-            } else {
-                header.appendChild(actions);
-            }
+            header.appendChild(actions);
         }
 
         actions.classList.add("has-theme-toggle");

@@ -31,55 +31,53 @@
         <div class="wave second"></div>
 
         <!-- NAVIGAATIOVALIKKO -->
-        <header class="site-header about-site-header wrap">
+        <!-- Sama rakenne kuin muillakin sivuilla: kielivalitsin, nimi,
+             mobiilivalikon painike, navigaatio ja kirjautumispainikkeet. -->
+        <header class="site-header wrap">
 
-            <div class="about-header-top">
+            <div class="language-switcher" role="group" aria-label="Choose language" data-i18n-aria="chooseLanguage">
+                <button type="button" class="language-option" data-language="en" lang="en" aria-label="English" aria-pressed="true" title="English"><span class="language-flag" aria-hidden="true"></span></button>
+                <button type="button" class="language-option" data-language="fi" lang="fi" aria-label="Suomi" aria-pressed="false" title="Suomi"><span class="language-flag" aria-hidden="true"></span></button>
+                <button type="button" class="language-option" data-language="sv" lang="sv" aria-label="Svenska" aria-pressed="false" title="Svenska"><span class="language-flag" aria-hidden="true"></span></button>
+                <button type="button" class="language-option" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="false" title="Русский"><span class="language-flag" aria-hidden="true"></span></button>
+                <button type="button" class="language-option" data-language="de" lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch"><span class="language-flag" aria-hidden="true"></span></button>
+                <button type="button" class="language-option" data-language="cs" lang="cs" aria-label="Čeština" aria-pressed="false" title="Čeština"><span class="language-flag" aria-hidden="true"></span></button>
+            </div>
 
-                <div class="language-switcher" role="group" aria-label="Choose language" data-i18n-aria="chooseLanguage">
-                    <button type="button" class="language-option" data-language="en" lang="en" aria-label="English" aria-pressed="true" title="English"><span class="language-flag" aria-hidden="true"></span></button>
-                    <button type="button" class="language-option" data-language="fi" lang="fi" aria-label="Suomi" aria-pressed="false" title="Suomi"><span class="language-flag" aria-hidden="true"></span></button>
-                    <button type="button" class="language-option" data-language="sv" lang="sv" aria-label="Svenska" aria-pressed="false" title="Svenska"><span class="language-flag" aria-hidden="true"></span></button>
-                    <button type="button" class="language-option" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="false" title="Русский"><span class="language-flag" aria-hidden="true"></span></button>
-                    <button type="button" class="language-option" data-language="de" lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch"><span class="language-flag" aria-hidden="true"></span></button>
-                    <button type="button" class="language-option" data-language="cs" lang="cs" aria-label="Čeština" aria-pressed="false" title="Čeština"><span class="language-flag" aria-hidden="true"></span></button>
-                </div>
+            <a class="brand" href="{% url 'home' %}">Feedback System</a>
 
-                <a class="brand" href="{% url 'home' %}">Feedback System</a>
+            <button
+                type="button"
+                class="mobile-toggle"
+                aria-label="Open menu"
+                data-i18n-aria="openMenu"
+                aria-expanded="false"
+                aria-controls="about-navigation">
+                ☰
+            </button>
+
+            <!-- Kirjautumis-, rekisteröitymis- ja teemapainikkeet. -->
+            <div class="auth-actions">
 
                 <button
                     type="button"
-                    class="mobile-toggle"
-                    aria-label="Open menu"
-                    data-i18n-aria="openMenu"
-                    aria-expanded="false"
-                    aria-controls="about-navigation">
-                    ☰
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Switch to light mode"
+                    title="Change theme"
+                >
+                    ☀️
                 </button>
 
-                <!-- Kirjautumis-, rekisteröitymis- ja teemapainikkeet. -->
-                <div class="auth-actions">
-
-                    <button
-                        type="button"
-                        id="theme-toggle"
-                        class="theme-toggle"
-                        aria-label="Switch to light mode"
-                        title="Change theme"
-                    >
-                        ☀️
-                    </button>
-
-                    {% if user.is_authenticated %}
-                        <form method="post" action="{% url 'logout' %}">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-outline">Log Out</button>
-                        </form>
-                    {% else %}
-                        <a href="{% url 'login' %}" class="btn btn-outline">Log In</a>
-                        <a href="{% url 'register' %}" class="btn btn-light">Register</a>
-                    {% endif %}
-
-                </div>
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline">Log Out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline">Log In</a>
+                    <a href="{% url 'register' %}" class="btn btn-light">Register</a>
+                {% endif %}
 
             </div>
 

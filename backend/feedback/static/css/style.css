@@ -399,21 +399,6 @@ textarea:focus-visible {
     gap: 12px;
 }
 
-.about-site-header {
-    display: block;
-}
-
-.about-header-top {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    width: 100%;
-}
-
-.about-site-header .brand {
-    margin-left: auto;
-}
-
 .language-switcher {
     display: flex;
     align-items: center;
@@ -452,36 +437,33 @@ textarea:focus-visible {
     pointer-events: none;
 }
 
-.about-site-header .nav-links {
-    justify-content: flex-end;
-    width: 100%;
-    margin-top: 8px;
-}
-
-.site-header:not(.about-site-header) {
+/* Ylätunnisteen ylärivi: kielivalitsin, nimi ja kirjautumispainikkeet
+   samalla rivillä, navigaatio omalla rivillään. Kaikki sivut käyttävät
+   samaa rakennetta ja samaa mitoitusta. */
+.site-header {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr) max-content;
     gap: 8px 20px;
 }
 
-.site-header:not(.about-site-header) > .language-switcher {
+.site-header > .language-switcher {
     grid-column: 1;
     grid-row: 1;
 }
 
-.site-header:not(.about-site-header) > .brand {
+.site-header > .brand {
     grid-column: 2;
     grid-row: 1;
     justify-self: end;
 }
 
-.site-header:not(.about-site-header) > .auth-actions {
+.site-header > .auth-actions {
     grid-column: 3;
     grid-row: 1;
     margin-left: 0;
 }
 
-.site-header:not(.about-site-header) > .nav-links {
+.site-header > .nav-links {
     grid-column: 1 / -1;
     grid-row: 2;
     justify-content: flex-end;
@@ -1840,23 +1822,16 @@ textarea:focus-visible {
         flex-wrap: wrap;
     }
 
-    /* About-sivun ylärivi rivittyy, jotta kielivalitsin, nimi ja
-       kirjautumispainikkeet mahtuvat samalle riville. */
-    .about-header-top {
-        flex-wrap: wrap;
-        row-gap: 10px;
-    }
-
-    .site-header:not(.about-site-header) {
+    .site-header {
         grid-template-columns: max-content minmax(0, 1fr);
     }
 
-    .site-header:not(.about-site-header) > .brand {
+    .site-header > .brand {
         grid-column: 2;
         grid-row: 1;
     }
 
-    .site-header:not(.about-site-header) > .auth-actions {
+    .site-header > .auth-actions {
         grid-column: 2;
         grid-row: 2;
         justify-self: end;
@@ -1868,7 +1843,7 @@ textarea:focus-visible {
         justify-content: center;
     }
 
-    .site-header:not(.about-site-header) > .nav-links {
+    .site-header > .nav-links {
         grid-column: 1 / -1;
         grid-row: 3;
     }
@@ -1904,23 +1879,6 @@ textarea:focus-visible {
         padding: 18px 0;
     }
 
-    .about-header-top {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 8px 12px;
-    }
-
-    .about-site-header .brand {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        margin: 0;
-    }
-
-    .about-site-header .mobile-toggle {
-        grid-column: 2;
-        grid-row: 1;
-    }
-
     .language-switcher {
         grid-column: 1;
         grid-row: 1;
@@ -1938,36 +1896,32 @@ textarea:focus-visible {
         min-height: 44px;
     }
 
-    .about-site-header .nav-links {
-        margin-top: 0;
-    }
-
-    .site-header:not(.about-site-header) {
+    .site-header {
         grid-template-columns: minmax(0, 1fr) auto;
         gap: 8px 12px;
     }
 
-    .site-header:not(.about-site-header) > .language-switcher {
+    .site-header > .language-switcher {
         grid-column: 1;
         grid-row: 1;
     }
 
-    .site-header:not(.about-site-header) > .brand {
+    .site-header > .brand {
         grid-column: 1 / -1;
         grid-row: 2;
     }
 
-    .site-header:not(.about-site-header) > .mobile-toggle {
+    .site-header > .mobile-toggle {
         grid-column: 2;
         grid-row: 1;
     }
 
-    .site-header:not(.about-site-header) > .nav-links {
+    .site-header > .nav-links {
         grid-column: 1 / -1;
         grid-row: 3;
     }
 
-    .site-header:not(.about-site-header) > .auth-actions {
+    .site-header > .auth-actions {
         grid-column: 1 / -1;
         grid-row: 4;
     }
@@ -2538,10 +2492,6 @@ textarea:focus-visible {
     background: var(--toggle-hover);
 }
 
-.about-site-header .auth-actions {
-    margin-left: auto;
-}
-
 @media (max-width: 680px) {
     .site-header .auth-actions.has-theme-toggle {
         display: flex;
@@ -2552,7 +2502,7 @@ textarea:focus-visible {
         margin-left: auto;
     }
 
-    .site-header:not(.about-site-header) > .auth-actions.has-theme-toggle {
+    .site-header > .auth-actions.has-theme-toggle {
         grid-column: 1 / -1;
         grid-row: 4;
         justify-self: end;
@@ -2560,11 +2510,6 @@ textarea:focus-visible {
 
     .site-header .auth-actions.has-theme-toggle > .btn {
         display: none;
-    }
-
-    .about-site-header .auth-actions.has-theme-toggle {
-        grid-column: 1 / -1;
-        grid-row: 3;
     }
 
     /* Kun mobiilivalikko on avattu, myös kirjautumis- ja
