@@ -263,13 +263,13 @@
             </svg>`
     };
 
-    function renderLanguageFlag(button, code) {
+    function renderLanguageFlag(option, code) {
         const flag = languageFlags[code];
-        if (!flag || button.dataset.flagRendered === code) {
+        if (!flag || option.dataset.flagRendered === code) {
             return;
         }
-        button.innerHTML = flag;
-        button.dataset.flagRendered = code;
+        option.innerHTML = flag;
+        option.dataset.flagRendered = code;
     }
 
     const languageIndexes = { fi: 1, sv: 2, ru: 3, de: 4, cs: 5 };
@@ -545,31 +545,38 @@
             switcher = document.createElement("div");
             switcher.className = "language-switcher";
             switcher.setAttribute("role", "group");
-            header.insertBefore(switcher, header.firstChild);
+            header.insertBefore(switcher, header.lastChild);
         }
 
         if (!switcher.hasAttribute("data-i18n-aria")) {
             switcher.dataset.i18nAria = "chooseLanguage";
         }
 
+        let langSelect = header.querySelector(".language-switcher-select");
+        if (!langSelect) {
+            langSelect = document.createElement("select");
+            langSelect.className = "language-switcher-select";
+            langSelect.setAttribute("role", "group");
+            switcher.insertBefore(langSelect, switcher.firstChild);
+        }
+
         languageNames.forEach(([code, name]) => {
-            if (switcher.querySelector(`[data-language="${code}"]`)) {
+            if (langSelect.querySelector(`[data-language="${code}"]`)) {
                 return;
             }
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "language-option";
-            button.dataset.language = code;
-            button.lang = code;
-            button.setAttribute("aria-label", name);
-            button.title = name;
-            button.setAttribute("aria-pressed", "false");
-            renderLanguageFlag(button, code);
-            switcher.appendChild(button);
+            const option = document.createElement("option");
+            option.className = "language-option";
+            option.dataset.language = code;
+            option.lang = code;
+            option.setAttribute("aria-label", name);
+            option.title = name;
+            option.setAttribute("aria-pressed", "false");
+            renderLanguageFlag(option, code);
+            langSelect.appendChild(option)
         });
 
-        switcher.querySelectorAll(".language-option").forEach(button => {
-            renderLanguageFlag(button, button.dataset.language);
+        langSelect.querySelectorAll(".language-option").forEach(option => {
+            renderLanguageFlag(option, option.dataset.language);
         });
 
         const nav = header.querySelector(".nav-links");

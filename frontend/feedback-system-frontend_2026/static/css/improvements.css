@@ -336,14 +336,8 @@
 /* 5.4 Navigaatio rivittyy, jos käännetty linkki on pitkä. */
 
 .nav-links {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     row-gap: 4px;
-}
-
-@media (min-width: 681px) and (max-width: 1000px) {
-    .nav-links {
-        gap: 6px 22px;
-    }
 }
 
 /* 5.5 Kielivalitsin mahtuu myös kaikkein kapeimmalle näytölle. */
