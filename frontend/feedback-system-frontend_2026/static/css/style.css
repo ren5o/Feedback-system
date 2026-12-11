@@ -374,7 +374,7 @@ textarea:focus-visible {
     border-radius: 9px;
     background: transparent;
     color: inherit;
-    font-size: 23px;
+    font-size: 1rem;
     line-height: 1;
     transition: background-color 160ms ease, border-color 160ms ease;
 }
@@ -396,7 +396,7 @@ textarea:focus-visible {
     border-radius: 9px;
     background: transparent;
     color: inherit;
-    font-size: 23px;
+    font-size: 1rem;
     line-height: 1;
     transition: background-color 160ms ease, border-color 160ms ease;
 }

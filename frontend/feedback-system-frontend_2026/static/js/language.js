@@ -263,15 +263,6 @@
             </svg>`
     };
 
-    function renderLanguageFlag(option, code) {
-        const flag = languageFlags[code];
-        if (!flag || option.dataset.flagRendered === code) {
-            return;
-        }
-        option.innerHTML = flag;
-        option.dataset.flagRendered = code;
-    }
-
     const languageIndexes = { fi: 1, sv: 2, ru: 3, de: 4, cs: 5 };
     const textTranslations = {};
 
@@ -571,12 +562,8 @@
             option.setAttribute("aria-label", name);
             option.title = name;
             option.setAttribute("aria-pressed", "false");
-            renderLanguageFlag(option, code);
-            langSelect.appendChild(option)
-        });
-
-        langSelect.querySelectorAll(".language-option").forEach(option => {
-            renderLanguageFlag(option, option.dataset.language);
+            option.innerHTML = name;
+            langSelect.appendChild(option);
         });
 
         const nav = header.querySelector(".nav-links");
