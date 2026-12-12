@@ -36,6 +36,7 @@
                 <a href="{% url 'about' %}">About</a>
                 <a href="{% url 'dashboard' %}" class="active" aria-current="page">Feedback</a>
                 {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}">Admin</a>{% endif %}
+                <a href="{% url 'results' %}">Results</a>
             </nav>
 
             <!-- Kirjautumis- ja rekisteröitymispainikkeet. -->
@@ -63,8 +64,8 @@
                 <p>Tell us about your experience. Your feedback helps us improve.</p>
             </div>
 
-            <!-- Palautekortit: yksi kortti jokaiselle kategorialle, josta
-                 palautetta voi antaa (VISIBLE_FEEDBACK_CATEGORIES). -->
+            <!-- Palautekortit: yksi kortti jokaiselle kategorialle, jossa on
+                 vähintään yksi aktiivinen aihe (feedback/topics.py). -->
             <section class="topics-grid{% if topic_groups|length == 1 %} topics-grid-single{% endif %}"
                      aria-label="Feedback topics">
 
@@ -81,12 +82,12 @@
 
                             <ul class="topic-card-list" aria-label="{{ group.name }} topics">
                                 {% for topic in group.topics %}
-                                    <li><a href="{% url 'feedback' %}?topic={{ topic.pk }}">{{ topic.name }}</a></li>
+                                    <li><a href="{% url 'feedback' %}?topic={{ topic.slug }}">{{ topic.name }}</a></li>
                                 {% endfor %}
                             </ul>
                         </div>
 
-                        <a class="topic-button" href="{% url 'feedback' %}?topic={{ group.topics.0.pk }}">
+                        <a class="topic-button" href="{% url 'feedback' %}?topic={{ group.topics.0.slug }}">
                             Give Feedback →
                         </a>
                     </article>

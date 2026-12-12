@@ -1,44 +1,328 @@
 {% load static_version %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+    <!-- Määrittää merkistön ja responsiivisuuden. -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Manage Topics | Feedback System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Selaimen välilehdellä näkyvä otsikko. -->
+    <title>Manage Topics – Feedback System</title>
+
+    <!-- Sovelluksen yhteinen CSS-tiedosto. -->
     <link rel="stylesheet" href="{% static_v 'css/style.css' %}">
+
+    <!-- Fonttikokojen ja ulkoasun parannukset. -->
     <link rel="stylesheet" href="{% static_v 'css/improvements.css' %}">
+
+    <!-- Sovelluksen JavaScript-tiedosto. -->
+    <script src="{% static_v 'js/main.js' %}" defer></script>
     <script src="{% static_v 'js/language.js' %}" defer></script>
 </head>
+
 <body>
+
+    <!-- SIVUSTON PÄÄSÄILIÖ -->
     <div class="landing">
+
+        <!-- Koristeelliset tausta-aallot. -->
+        <div class="wave"></div>
+        <div class="wave second"></div>
+
+        <!-- NAVIGAATIOVALIKKO -->
         <header class="site-header wrap">
-            <a class="brand" href="{% url 'home' %}">Feedback System</a>
-            <nav class="nav-links" aria-label="Admin navigation">
+
+            <!-- Sivuston nimi ja linkki etusivulle. -->
+            <a class="brand" href="{% url 'home' %}">
+                Feedback System
+            </a>
+
+            <!-- Mobiilivalikon painike. -->
+            <button
+                type="button"
+                class="mobile-toggle"
+                aria-label="Open menu"
+                aria-expanded="false"
+                aria-controls="topics-navigation">
+                ☰
+            </button>
+
+            <!-- Ylläpitäjän navigaatiolinkit. -->
+            <nav
+                class="nav-links"
+                id="topics-navigation"
+                aria-label="Admin navigation">
+
+                <a href="{% url 'home' %}">Home</a>
+
+                <a href="{% url 'about' %}">About</a>
+
+                <a href="{% url 'dashboard' %}">Feedback</a>
+
                 <a href="{% url 'admin_dashboard' %}">Admin</a>
-                <a href="{% url 'results' %}">Results</a>
-                <a href="{% url 'admin:feedback_topic_changelist' %}">Django topic management</a>
+
+                <a
+                    href="{% url 'manage_topics' %}"
+                    class="active"
+                    aria-current="page">
+                    Manage Topics
+                </a>
+
+                <a href="{% url 'results' %}">
+                    Results
+                </a>
+
             </nav>
+
+            <!-- Kirjautuminen ja uloskirjautuminen ylätunnisteessa. -->
             <div class="auth-actions">
-                <form method="post" action="{% url 'logout' %}">
-                    {% csrf_token %}
-                    <button class="btn btn-outline" type="submit">Log Out</button>
-                </form>
+
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline">Log Out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline">Log In</a>
+                    <a href="{% url 'register' %}" class="btn btn-light">Register</a>
+                {% endif %}
+
             </div>
+
         </header>
+
+        <!-- YLLÄPITÄJÄN PÄÄSISÄLTÖ -->
         <main class="manage-container wrap">
-            <h1>Manage Topics</h1>
-            <p>Add restaurants, rename them or deactivate them in Django administration. Only active topics appear on the feedback form.</p>
-            <p><a class="topic-button" href="{% url 'admin:feedback_topic_changelist' %}">Open topic management</a></p>
-            <h2>Topics</h2>
-            <ul>
-                {% for topic in topics %}
-                    <li>{{ topic.name }} ({{ topic.category.name }}) — {% if topic.is_active %}Active{% else %}Inactive{% endif %}</li>
-                {% empty %}
-                    <li>No topics available.</li>
-                {% endfor %}
-            </ul>
-            <p><a class="btn btn-outline" href="{% url 'admin_dashboard' %}">Back to Admin</a></p>
+
+            <!-- SIVUN OTSIKKO -->
+            <section class="manage-header">
+
+                <span class="dashboard-label">
+                    ADMINISTRATION
+                </span>
+
+                <h1>Manage Topics</h1>
+
+                <p>
+                    These are the restaurants the feedback form currently offers.
+                </p>
+
+            </section>
+
+            <!-- TOIMINTOJEN PALAUTE: lisäys, käytöstä poisto ja pysyvä poisto
+                 näytetään samassa kohdassa sivun yläosassa, jotta taulukon
+                 riviltä tehty poisto ei näytä viestiä lomakekortin sisällä. -->
+            {% if error_message %}
+                <p class="form-error" role="alert">{{ error_message }}</p>
+            {% endif %}
+
+            {% if success_message %}
+                <p
+                    id="topic-status"
+                    class="manage-message"
+                    role="status"
+                    aria-live="polite"
+                >{{ success_message }}</p>
+            {% endif %}
+
+            <!-- UUDEN AIHEEN LISÄÄMINEN -->
+            <section class="manage-card" aria-labelledby="topic-form-title">
+
+                <h2 id="topic-form-title">
+                    Add New Restaurant
+                </h2>
+
+                <p class="manage-description">
+                    Restaurants you add here appear in the feedback form immediately.
+                </p>
+
+                <form id="topic-form" method="post" action="{% url 'manage_topics' %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden" name="action" value="add">
+
+                    <div class="topic-form-grid">
+
+                        <div class="form-group">
+
+                            <label for="topic-name">Restaurant Name</label>
+
+                            <input
+                                type="text"
+                                id="topic-name"
+                                name="name"
+                                maxlength="100"
+                                placeholder="Enter restaurant name"
+                                value="{{ form_name }}"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="manage-form-actions">
+
+                        <button type="submit" class="login-submit">
+                            Add Restaurant
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- AIHEIDEN LUETTELO -->
+            <section class="manage-card" aria-labelledby="topics-list-title">
+
+                <div class="manage-list-header">
+
+                    <div>
+
+                        <h2 id="topics-list-title">
+                            Existing Restaurants
+                        </h2>
+
+                        {% comment %}
+                        Käytöstä poistaminen ei poista mitään pysyvästi, joten
+                        sitä ei kutsuta sanalla Remove.
+                        {% endcomment %}
+                        <p class="manage-description">
+                            Deactivate a restaurant to hide it from the
+                            feedback form. Its feedback is kept and the
+                            restaurant can be activated again at any time.
+                        </p>
+
+                        <p class="manage-description">
+                            Delete removes the restaurant from the database
+                            together with all of its feedback.
+                        </p>
+
+                    </div>
+
+                    <!-- Aiheiden määrä tulee näkymästä. -->
+                    <span id="topics-count" class="topics-count">
+                        {{ total_topics }} Restaurants
+                    </span>
+
+                </div>
+
+                <!-- Aiheiden taulukko. -->
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-table">
+
+                        <caption class="visually-hidden">
+                            List of feedback topics
+                        </caption>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Restaurant Name</th>
+                                <th scope="col">Feedback</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="topics-table-body">
+
+                            {% for topic in topics %}
+                                <tr>
+                                    <td class="topic-name-cell">{{ topic.name }}</td>
+                                    <td>{{ topic.feedback_count }}</td>
+                                    <td>
+                                        <span class="topic-status {% if topic.is_active %}active{% else %}inactive{% endif %}">
+                                            {% if topic.is_active %}Active{% else %}Inactive{% endif %}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="topic-table-actions">
+
+                                            <form method="post" action="{% url 'manage_topics' %}">
+                                                {% csrf_token %}
+
+                                                <input type="hidden" name="topic_id" value="{{ topic.pk }}">
+
+                                                {% comment %}
+                                                Käytöstä poistaminen ja käyttöönotto eivät poista
+                                                mitään, joten painikkeet eivät käytä sanoja
+                                                Remove/Restore Delete-painikkeen vieressä.
+                                                {% endcomment %}
+                                                {% if topic.is_active %}
+                                                    <button
+                                                        type="submit"
+                                                        name="action"
+                                                        value="remove"
+                                                        class="topic-toggle-btn"
+                                                        title="Hides the restaurant from the feedback form. Its feedback is kept.">
+                                                        Deactivate
+                                                    </button>
+                                                {% else %}
+                                                    <button
+                                                        type="submit"
+                                                        name="action"
+                                                        value="restore"
+                                                        class="topic-toggle-btn"
+                                                        title="Shows the restaurant in the feedback form again.">
+                                                        Activate
+                                                    </button>
+                                                {% endif %}
+
+                                            </form>
+
+                                            <!-- Pysyvä poisto: poistaa myös ravintolan palautteet.
+                                                 Vahvistus kysytään ennen lähetystä (main.js). -->
+                                            <form
+                                                method="post"
+                                                action="{% url 'manage_topics' %}"
+                                                data-confirm="Delete this restaurant and all of its feedback permanently?">
+
+                                                {% csrf_token %}
+
+                                                <input type="hidden" name="topic_id" value="{{ topic.pk }}">
+                                                <input type="hidden" name="action" value="delete">
+
+                                                <button
+                                                    type="submit"
+                                                    class="topic-delete-btn"
+                                                    title="Delete this restaurant and all of its feedback permanently?">
+                                                    Delete
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4">No topics available.</td>
+                                </tr>
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- PALUULINKKI YLLÄPITÄJÄN ETUSIVULLE -->
+            <div class="manage-back">
+
+                <a href="{% url 'admin_dashboard' %}" class="btn btn-outline">
+                    ← Back to Admin
+                </a>
+
+            </div>
+
         </main>
+
     </div>
+
 </body>
 </html>

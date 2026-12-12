@@ -31,30 +31,53 @@
         <div class="wave second"></div>
 
         <!-- NAVIGAATIOVALIKKO -->
-        <header class="site-header about-site-header wrap">
+        <!-- Sama rakenne kuin muillakin sivuilla: kielivalitsin, nimi,
+             mobiilivalikon painike, navigaatio ja kirjautumispainikkeet. -->
+        <header class="site-header wrap">
 
-            <div class="about-header-top">
+            <div class="language-switcher" role="group" aria-label="Choose language" data-i18n-aria="chooseLanguage">
+                <button type="button" class="language-option" data-language="en" lang="en" aria-label="English" aria-pressed="true" title="English"><span class="language-flag" aria-hidden="true"></span></button>
+                <button type="button" class="language-option" data-language="fi" lang="fi" aria-label="Suomi" aria-pressed="false" title="Suomi"><span class="language-flag" aria-hidden="true"></span></button>
+                <button type="button" class="language-option" data-language="sv" lang="sv" aria-label="Svenska" aria-pressed="false" title="Svenska"><span class="language-flag" aria-hidden="true"></span></button>
+                <button type="button" class="language-option" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="false" title="Русский"><span class="language-flag" aria-hidden="true"></span></button>
+                <button type="button" class="language-option" data-language="de" lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch"><span class="language-flag" aria-hidden="true"></span></button>
+                <button type="button" class="language-option" data-language="cs" lang="cs" aria-label="Čeština" aria-pressed="false" title="Čeština"><span class="language-flag" aria-hidden="true"></span></button>
+            </div>
 
-                <div class="language-switcher" role="group" aria-label="Choose language" data-i18n-aria="chooseLanguage">
-                    <button type="button" class="language-option" data-language="en" lang="en" aria-label="English" aria-pressed="true" title="English"><span class="language-flag" aria-hidden="true"></span></button>
-                    <button type="button" class="language-option" data-language="fi" lang="fi" aria-label="Suomi" aria-pressed="false" title="Suomi"><span class="language-flag" aria-hidden="true"></span></button>
-                    <button type="button" class="language-option" data-language="sv" lang="sv" aria-label="Svenska" aria-pressed="false" title="Svenska"><span class="language-flag" aria-hidden="true"></span></button>
-                    <button type="button" class="language-option" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="false" title="Русский"><span class="language-flag" aria-hidden="true"></span></button>
-                    <button type="button" class="language-option" data-language="de" lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch"><span class="language-flag" aria-hidden="true"></span></button>
-                    <button type="button" class="language-option" data-language="cs" lang="cs" aria-label="Čeština" aria-pressed="false" title="Čeština"><span class="language-flag" aria-hidden="true"></span></button>
-                </div>
+            <a class="brand" href="{% url 'home' %}">Feedback System</a>
 
-                <a class="brand" href="{% url 'home' %}">Feedback System</a>
+            <button
+                type="button"
+                class="mobile-toggle"
+                aria-label="Open menu"
+                data-i18n-aria="openMenu"
+                aria-expanded="false"
+                aria-controls="about-navigation">
+                ☰
+            </button>
+
+            <!-- Kirjautumis-, rekisteröitymis- ja teemapainikkeet. -->
+            <div class="auth-actions">
 
                 <button
                     type="button"
-                    class="mobile-toggle"
-                    aria-label="Open menu"
-                    data-i18n-aria="openMenu"
-                    aria-expanded="false"
-                    aria-controls="about-navigation">
-                    ☰
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Switch to light mode"
+                    title="Change theme"
+                >
+                    ☀️
                 </button>
+
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline">Log Out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline">Log In</a>
+                    <a href="{% url 'register' %}" class="btn btn-light">Register</a>
+                {% endif %}
 
             </div>
 
@@ -67,19 +90,20 @@
                 <a href="{% url 'about' %}" class="active" aria-current="page" data-i18n="about">About</a>
                 <a href="{% url 'dashboard' %}" data-i18n="feedback">Feedback</a>
                 {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}" data-i18n="admin">Admin</a>{% endif %}
+                <a href="{% url 'results' %}" data-i18n="results">Results</a>
             </nav>
 
         </header>
 
         <!-- ABOUT-SIVUN PÄÄSISÄLTÖ -->
-        <main class="about-container wrap">
+        <!-- Sama säiliö ja otsikkoalue kuin muillakin sivuilla, jotta
+             leveys, fonttikoot ja välistys skaalautuvat identtisesti. -->
+        <main class="dashboard-container wrap">
 
             <!-- SIVUN OTSIKKO -->
-            <section class="about-header">
+            <section class="dashboard-header">
 
-                <span class="dashboard-label">
-                    <span data-i18n="projectLabel">ABOUT OUR PROJECT</span>
-                </span>
+                <span class="dashboard-label" data-i18n="projectLabel">ABOUT OUR PROJECT</span>
 
                 <h1 data-i18n="aboutTitle">About Feedback System</h1>
 
@@ -139,8 +163,8 @@
                         <h3 data-i18n="stepTwoTitle">Choose a Topic</h3>
 
                         <p data-i18n="stepTwoText">
-                            Select the course, service or
-                            other topic you want to review.
+                            Select the restaurant you want
+                            to review.
                         </p>
 
                     </article>
@@ -210,7 +234,7 @@
             </section>
 
             <!-- PROJEKTIN TIEDOT -->
-            <section class="about-card about-project-info">
+            <section class="about-card">
 
                 <h2 data-i18n="projectInfoTitle">About the Project</h2>
 

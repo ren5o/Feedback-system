@@ -1,4 +1,4 @@
-﻿const toggle = document.querySelector('.mobile-toggle');
+const toggle = document.querySelector('.mobile-toggle');
 const header = document.querySelector('.site-header');
 if (toggle && header) {
   toggle.addEventListener('click', () => {
@@ -6,42 +6,59 @@ if (toggle && header) {
     toggle.setAttribute('aria-expanded', String(expanded));
   });
 }
-// REKISTERÃ–ITYMISLOMAKKEEN TARKISTUS
-// Varmistaa, ettÃ¤ salasana ja salasanan vahvistus vastaavat toisiaan.
+
+// ==================================================
+// POISTON VAHVISTUS
+// ==================================================
+
+// Poistolomakkeet (esim. palautteen tai ravintolan poisto) kertovat
+// vahvistuskysymyksen data-confirm-attribuutissa. Kysymys näytetään ennen
+// lomakkeen lähettämistä, jotta vahingossa tehty poisto on mahdollista perua.
+// Attribuutin teksti käännetään language.js-tiedostossa.
+document.addEventListener("submit", function (event) {
+    const message = event.target.dataset.confirm;
+
+    if (message && !window.confirm(message)) {
+        event.preventDefault();
+    }
+});
+
+// REKISTERÖITYMISLOMAKKEEN TARKISTUS
+// Varmistaa, että salasana ja salasanan vahvistus vastaavat toisiaan.
 
 const registerForm = document.getElementById("register-form");
 
-// Tarkistus suoritetaan vain rekisterÃ¶itymissivulla.
+// Tarkistus suoritetaan vain rekisteröitymissivulla.
 if (registerForm) {
 
     registerForm.addEventListener("submit", function (event) {
 
-        // Haetaan kÃ¤yttÃ¤jÃ¤n syÃ¶ttÃ¤mÃ¤t salasanat.
+        // Haetaan käyttäjän syöttämät salasanat.
         const password = document.getElementById("password").value;
 
         const confirmPassword = document.getElementById("confirm-password").value;
 
-        // Haetaan elementti, jossa mahdolliset virheet nÃ¤ytetÃ¤Ã¤n.
+        // Haetaan elementti, jossa mahdolliset virheet näytetään.
         const errorMessage = document.getElementById("register-error");
 
-        // TyhjennetÃ¤Ã¤n aikaisempi virheilmoitus.
+        // Tyhjennetään aikaisempi virheilmoitus.
         errorMessage.textContent = "";
 
         // Tarkistetaan, vastaavatko salasanat toisiaan.
         if (password !== confirmPassword) {
 
-            // EstetÃ¤Ã¤n lomakkeen lÃ¤hettÃ¤minen.
+            // Estetään lomakkeen lähettäminen.
             event.preventDefault();
 
-            // NÃ¤ytetÃ¤Ã¤n kÃ¤yttÃ¤jÃ¤lle virheilmoitus.
+            // Näytetään käyttäjälle virheilmoitus.
             errorMessage.textContent = "Passwords do not match!";
 
         } else if (false) {
 
-            // Backend ei ole vielÃ¤ kÃ¤ytÃ¶ssÃ¤, joten estetÃ¤Ã¤n lÃ¤hetys.
+            // Backend ei ole vielä käytössä, joten estetään lähetys.
             event.preventDefault();
 
-            // Ilmoitetaan kÃ¤yttÃ¤jÃ¤lle, ettÃ¤ kyseessÃ¤ on esikatselu.
+            // Ilmoitetaan käyttäjälle, että kyseessä on esikatselu.
             errorMessage.textContent =
                 "Registration will be available when the backend is connected.";
 
@@ -50,8 +67,9 @@ if (registerForm) {
     });
 
 }
+
 // ==================================================
-// FEEDBACK RESULTS â€“ PALAUTTEIDEN TULOKSET
+// FEEDBACK RESULTS – PALAUTTEIDEN TULOKSET
 // ==================================================
 
 // Toiminnallisuus suoritetaan vain Feedback Results -sivulla.
@@ -79,7 +97,7 @@ if (registerForm) {
         row.className = "distribution-row";
 
         const label = document.createElement("span");
-        label.textContent = rating + " \u2605";
+        label.textContent = rating + " ★";
 
         const track = document.createElement("div");
         track.className = "distribution-track";
@@ -103,7 +121,7 @@ if (registerForm) {
         card.className = "result-comment-card";
 
         const heading = document.createElement("h3");
-        heading.textContent = item.topic_name + " – " + item.grade + "/5 \u2605";
+        heading.textContent = item.topic_name + " – " + item.grade + "/5 ★";
 
         card.appendChild(heading);
 
@@ -124,13 +142,13 @@ if (registerForm) {
         return card;
     }
 
-    // PÃ¤ivittÃ¤Ã¤ tilastot valitun aiheen mukaan.
+    // Päivittää tilastot valitun aiheen mukaan.
     function updateResults() {
         const selectedTopic = topicFilter.value;
 
         const filtered = selectedTopic === "all"
             ? feedbackItems
-            : feedbackItems.filter(item => String(item.topic) === selectedTopic);
+            : feedbackItems.filter(item => item.topic === selectedTopic);
 
         const total = filtered.length;
 
@@ -139,22 +157,24 @@ if (registerForm) {
             0
         );
 
-        const selectedStats = resultsData.topics.find(topic => String(topic.id) === selectedTopic);
+        const selectedStats = resultsData.topics.find(topic => topic.slug === selectedTopic);
+        // Tyhjä keskiarvo näytetään englanninkielisenä käännösavaimena, jonka
+        // language.js kääntää valitulle kielelle.
         const average = selectedTopic === "all"
-            ? (total > 0 ? (sum / total).toFixed(2) : "Ei palautteita")
-            : (selectedStats && selectedStats.average ? selectedStats.average : "Ei palautteita");
+            ? (total > 0 ? (sum / total).toFixed(2) : "No feedback")
+            : (selectedStats && selectedStats.average ? selectedStats.average : "No feedback");
 
         const topicCount = selectedTopic === "all"
             ? resultsData.topics.filter(topic => topic.total > 0).length
             : (selectedStats && selectedStats.total > 0 ? 1 : 0);
 
-        // NÃ¤ytetÃ¤Ã¤n tilastot, jos vastaavat elementit lÃ¶ytyvÃ¤t.
+        // Näytetään tilastot, jos vastaavat elementit löytyvät.
         if (totalElement) totalElement.textContent = total;
         if (averageElement) averageElement.textContent = average;
         if (topicsElement) topicsElement.textContent = topicCount;
         if (countElement) countElement.textContent = total + " reviews";
 
-        // PÃ¤ivitetÃ¤Ã¤n arvosanajakauma.
+        // Päivitetään arvosanajakauma.
         if (distributionElement) {
             distributionElement.replaceChildren();
 
@@ -169,7 +189,7 @@ if (registerForm) {
             }
         }
 
-        // PÃ¤ivitetÃ¤Ã¤n palautekommentit.
+        // Päivitetään palautekommentit.
         if (commentsElement) {
             commentsElement.replaceChildren();
 
@@ -185,9 +205,103 @@ if (registerForm) {
         }
     }
 
-    // PÃ¤ivitetÃ¤Ã¤n tulokset aina, kun kÃ¤yttÃ¤jÃ¤ vaihtaa aihetta.
+    // Päivitetään tulokset aina, kun käyttäjä vaihtaa aihetta.
     topicFilter.addEventListener("change", updateResults);
 
-    // NÃ¤ytetÃ¤Ã¤n tietokannasta ladatut tilastot.
+    // Näytetään tietokannasta ladatut tilastot.
     updateResults();
 })();
+
+// ==================================================
+// PALAUTTEEN TALLENNUS – VAHVISTUSILMOITUS
+// ==================================================
+
+// Ilmoitus renderöidään palvelimella, kun palaute on tallennettu. Tämä
+// skripti hoitaa sulkemisen ja fokuksen, jotta ilmoitus on helppo ja
+// esteetön käyttää myös näppäimistöllä.
+(function () {
+    const overlay = document.querySelector("[data-success-dialog]");
+
+    if (!overlay) {
+        return;
+    }
+
+    const card = overlay.querySelector(".feedback-success-card");
+    const closeTargets = overlay.querySelectorAll("[data-success-close]");
+    const topicField = document.getElementById("feedback-topic");
+
+    let isOpen = true;
+
+    // Taustasivu ei vierity ilmoituksen ollessa auki.
+    document.body.classList.add("has-success-dialog");
+
+    // Sulkee ilmoituksen ja palauttaa fokuksen lomakkeeseen.
+    function closeOverlay(event) {
+        if (!isOpen) {
+            return;
+        }
+
+        if (event) {
+            event.preventDefault();
+        }
+
+        isOpen = false;
+
+        overlay.remove();
+        document.body.classList.remove("has-success-dialog");
+
+        if (topicField) {
+            topicField.focus();
+        }
+    }
+
+    closeTargets.forEach((target) => {
+        target.addEventListener("click", closeOverlay);
+    });
+
+    // Taustaa klikkaamalla ilmoitus sulkeutuu.
+    overlay.addEventListener("click", (event) => {
+        if (!card.contains(event.target)) {
+            closeOverlay(event);
+        }
+    });
+
+    // Escape sulkee ilmoituksen ja Tab kiertää vain ilmoituksen sisällä.
+    document.addEventListener("keydown", (event) => {
+        if (!isOpen) {
+            return;
+        }
+
+        if (event.key === "Escape") {
+            closeOverlay(event);
+            return;
+        }
+
+        if (event.key !== "Tab") {
+            return;
+        }
+
+        const focusables = Array.from(
+            overlay.querySelectorAll("a[href], button:not([disabled])")
+        );
+
+        if (focusables.length === 0) {
+            return;
+        }
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === card)) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    });
+
+    // Fokus siirtyy ilmoitukseen, jotta ruudunlukija lukee sen heti.
+    card.focus();
+})();
+

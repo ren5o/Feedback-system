@@ -16,6 +16,10 @@
 /* ---------- BLACK THEME – oletusteema ---------- */
 
 :root {
+    /* Selaimen omat lomakekontrollit (valikon pudotuslista, vierityspalkit)
+       tummalle teemalle. */
+    color-scheme: dark;
+
     /* Perusvärit */
     --white: #f5f5f5;
     --cream: #ffffff;
@@ -27,6 +31,15 @@
     --muted: rgba(255, 255, 255, 0.85);
     --glass: rgba(255, 255, 255, 0.08);
     --glass-border: rgba(255, 255, 255, 0.2);
+
+    /* Lomakekentät (input, select, textarea) – tummalla pohjalla kentät
+       ovat tummia, jotta lomake sulautuu muuhun teemaan. */
+    --field-bg: rgba(255, 255, 255, 0.1);
+    --field-text: #ffffff;
+    --field-border: rgba(255, 255, 255, 0.35);
+    --field-border-hover: rgba(255, 255, 255, 0.75);
+    --field-placeholder: rgba(255, 255, 255, 0.55);
+    --field-option-bg: #141414;
 
     /* Korostusvärit */
     --accent-strong: #ffb347;
@@ -73,6 +86,8 @@
 /* ---------- LIGHT MODE ---------- */
 
 :root[data-theme="light"] {
+    color-scheme: light;
+
     /* Perusvärit */
     --white: #211b3c;
     --cream: #fff3e8;
@@ -84,6 +99,14 @@
     --muted: rgba(33, 27, 60, 0.78);
     --glass: rgba(255, 255, 255, 0.76);
     --glass-border: rgba(55, 42, 105, 0.2);
+
+    /* Lomakekentät – vaalealla pohjalla kentät ovat vaaleita. */
+    --field-bg: #f7f5ff;
+    --field-text: #21135a;
+    --field-border: rgba(55, 42, 105, 0.25);
+    --field-border-hover: rgba(55, 42, 105, 0.45);
+    --field-placeholder: #817b9b;
+    --field-option-bg: #ffffff;
 
     /* Korostusvärit – vaalealla pohjalla tummempi oranssi
        (tekstikäytössä tummempi sävy pitää kontrastin riittävänä). */
@@ -155,6 +178,20 @@ input,
 select,
 textarea {
     font: inherit;
+}
+
+/* Tekstikenttien vihjeteksti ja pudotusvalikon vaihtoehdot noudattavat
+   teeman kenttävärejä, jotta tumma teema pysyy tummana. */
+input::placeholder,
+textarea::placeholder {
+    color: var(--field-placeholder);
+    opacity: 1;
+}
+
+select option,
+select optgroup {
+    background: var(--field-option-bg);
+    color: var(--field-text);
 }
 
 button {
@@ -729,30 +766,33 @@ textarea:focus-visible {
     font-weight: 700;
 }
 
+/* Kaikki tekstikentät, valikot ja tekstialueet jakavat saman taustan, tekstin
+   ja reunuksen. Värit vaihdetaan siis yhdestä kohdasta, ja komponenttien omat
+   säännöt tarkentavat vain kokoa ja muotoa. */
+
 .form-group input,
 .form-group select,
-.form-group textarea {
+.form-group textarea,
+.feedback-card #feedback-topic,
+.feedback-card textarea,
+.manage-card input[type="text"],
+.manage-card textarea {
     display: block;
     width: 100%;
 
     padding: 14px 16px;
 
-    border: 2px solid rgba(255, 255, 255, 0.35);
+    border: 2px solid var(--field-border);
     border-radius: 12px;
 
-    background: #f7f5ff;
-    color: #21135a;
+    background: var(--field-bg);
+    color: var(--field-text);
 
     font-size: 16px;
 }
 
 .form-group textarea {
     resize: vertical;
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: #817b9b;
 }
 
 .register-link {
@@ -925,11 +965,7 @@ textarea:focus-visible {
 
     padding: 16px 48px 16px 20px;
 
-    border: 2px solid rgba(255, 255, 255, 0.35);
     border-radius: 16px;
-
-    background-color: #f7f5ff;
-    color: #21135a;
 
     font-size: 17px;
     font-weight: 600;
@@ -955,7 +991,7 @@ textarea:focus-visible {
 }
 
 .feedback-card #feedback-topic:hover {
-    border-color: rgba(255, 255, 255, 0.75);
+    border-color: var(--field-border-hover);
 }
 
 .feedback-card #feedback-topic:focus-visible {
@@ -1088,11 +1124,7 @@ textarea:focus-visible {
     min-height: 130px;
     padding: 18px 20px;
 
-    border: 2px solid rgba(255, 255, 255, 0.35);
     border-radius: 16px;
-
-    background: #f7f5ff;
-    color: #21135a;
 
     font-size: 16px;
     line-height: 1.6;
@@ -1331,11 +1363,7 @@ textarea:focus-visible {
     width: 100%;
     padding: 16px 18px;
 
-    border: 2px solid rgba(255, 255, 255, 0.35);
     border-radius: 14px;
-
-    background: #f7f5ff;
-    color: #21135a;
 
     font-size: 16px;
 }
@@ -1549,8 +1577,8 @@ textarea:focus-visible {
     border: none;
     border-radius: 13px;
 
-    background: #f7f5ff;
-    color: #21135a;
+    background: var(--field-bg);
+    color: var(--field-text);
 
     font-size: 16px;
     font-weight: 600;

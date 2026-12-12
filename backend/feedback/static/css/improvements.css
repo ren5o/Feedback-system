@@ -142,7 +142,8 @@
 .landing .login-submit,
 .landing .topic-button,
 .landing .topic-edit-btn,
-.landing .topic-toggle-btn {
+.landing .topic-toggle-btn,
+.landing .topic-delete-btn {
     hyphens: auto;
 }
 
@@ -160,7 +161,6 @@
 .dashboard-header,
 .feedback-heading,
 .results-heading,
-.about-header,
 .admin-header,
 .manage-header {
     min-width: 0;
@@ -307,7 +307,6 @@
     }
 
     .results-heading h1,
-    .about-header h1,
     .login-card h1 {
         font-size: clamp(1.6rem, 8.5vw, 2rem);
     }
@@ -369,7 +368,8 @@
 .login-submit,
 .topic-button,
 .topic-edit-btn,
-.topic-toggle-btn {
+.topic-toggle-btn,
+.topic-delete-btn {
     max-width: 100%;
     flex-wrap: wrap;
     text-wrap: balance;
@@ -549,3 +549,260 @@
         font-size: 1.05rem;
     }
 }
+
+/* Manage Topics -lomake: kentät vierekkäin, kun tilaa riittää. */
+
+.topic-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0 22px;
+}
+
+/* Rivin toimintopainike pysyy pienenä ja asettuu flex-riviin. */
+
+.topic-table-actions form {
+    display: contents;
+}
+
+/* Palautteen tallennuksen vahvistus.
+   Ilmoitus peittää koko näkymän, jotta käyttäjä näkee heti, että palaute
+   on vastaanotettu. Värit tulevat teeman muuttujista, joten ilmoitus
+   toimii sekä tummassa että vaaleassa teemassa. */
+
+body.has-success-dialog {
+    overflow: hidden;
+}
+
+.feedback-success {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    padding: 24px;
+
+    background: rgba(16, 12, 64, 0.75);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    overflow-y: auto;
+}
+
+.feedback-success-card {
+    position: relative;
+
+    width: min(100%, 540px);
+    margin: auto;
+    padding: 46px 34px 34px;
+
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+
+    background: var(--dark);
+    box-shadow: var(--card-shadow);
+
+    color: var(--white);
+    text-align: center;
+
+    animation: success-pop 0.32s ease-out;
+}
+
+/* Kortti saa ohjelmallisen fokuksen, joten reunus piirretään vain
+   näppäimistökäytössä. */
+.feedback-success-card:focus {
+    outline: none;
+}
+
+.feedback-success-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid var(--outline-border);
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--outline-color);
+    box-shadow: var(--outline-shadow);
+
+    font-size: 24px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.feedback-success-close:hover {
+    border-color: var(--outline-hover-border);
+    background: var(--outline-hover-bg);
+}
+
+.feedback-success-close:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+
+/* Vihreä valintamerkki kertoo onnistumisesta jo ilman tekstiä. */
+.feedback-success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 22px;
+
+    border-radius: 50%;
+
+    background: #1f9d55;
+    color: #ffffff;
+
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1;
+
+    box-shadow: 0 12px 32px rgba(31, 157, 85, 0.45);
+
+    animation: success-check 0.45s ease-out 0.05s both;
+}
+
+.feedback-success-title {
+    margin: 0 0 10px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.55rem, 3vw, 2rem);
+    line-height: 1.2;
+}
+
+.feedback-success-text {
+    margin: 0 0 22px;
+
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Tallennettu ravintola ja annettu arvosana. */
+.feedback-success-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 14px;
+
+    margin: 0 0 28px;
+    padding: 14px 18px;
+
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+
+    background: var(--glass);
+
+    font-size: 17px;
+}
+
+.feedback-success-restaurant {
+    font-weight: 700;
+}
+
+.feedback-success-stars {
+    display: inline-flex;
+    gap: 3px;
+
+    font-size: 22px;
+    line-height: 1;
+}
+
+.feedback-success-star {
+    color: var(--table-border);
+}
+
+.feedback-success-star.filled {
+    color: var(--accent-number);
+}
+
+.feedback-success-grade {
+    font-weight: 700;
+    color: var(--accent-count);
+}
+
+.feedback-success-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+}
+
+.feedback-success-actions .btn {
+    flex: 1 1 200px;
+    min-height: 50px;
+}
+
+@keyframes success-pop {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes success-check {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Animaatiot pois, jos käyttäjä on pyytänyt vähemmän liikettä. */
+@media (prefers-reduced-motion: reduce) {
+    .feedback-success-card,
+    .feedback-success-icon {
+        animation: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .feedback-success-card {
+        padding: 40px 20px 26px;
+        border-radius: 22px;
+    }
+
+    .feedback-success-icon {
+        width: 68px;
+        height: 68px;
+        margin-bottom: 18px;
+
+        font-size: 36px;
+    }
+
+    .feedback-success-summary {
+        font-size: 16px;
+    }
+
+    .feedback-success-actions .btn {
+        flex: 1 1 100%;
+    }
+}
+

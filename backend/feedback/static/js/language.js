@@ -9,6 +9,7 @@
             about: "About",
             feedback: "Feedback",
             admin: "Admin",
+            results: "Results",
             projectLabel: "ABOUT OUR PROJECT",
             aboutTitle: "About Feedback System",
             aboutIntro: "A simple and modern platform for collecting feedback and turning ideas into improvements.",
@@ -19,7 +20,7 @@
             stepOneTitle: "Create an Account",
             stepOneText: "Register and log in to access the feedback system.",
             stepTwoTitle: "Choose a Topic",
-            stepTwoText: "Select the course, service or other topic you want to review.",
+            stepTwoText: "Select the restaurant you want to review.",
             stepThreeTitle: "Give Feedback",
             stepThreeText: "Choose a rating from 1 to 5 and share what was good, bad and what could be improved.",
             keyFeatures: "Key Features",
@@ -45,6 +46,7 @@
             about: "Tietoa",
             feedback: "Palaute",
             admin: "Ylläpito",
+            results: "Tulokset",
             projectLabel: "TIETOA PROJEKTISTAMME",
             aboutTitle: "Tietoa Feedback Systemistä",
             aboutIntro: "Helppokäyttöinen ja moderni alusta palautteen keräämiseen ja ideoiden muuttamiseen parannuksiksi.",
@@ -55,7 +57,7 @@
             stepOneTitle: "Luo käyttäjätili",
             stepOneText: "Rekisteröidy ja kirjaudu sisään käyttääksesi palautejärjestelmää.",
             stepTwoTitle: "Valitse aihe",
-            stepTwoText: "Valitse kurssi, palvelu tai muu aihe, jota haluat arvioida.",
+            stepTwoText: "Valitse ravintola, jota haluat arvioida.",
             stepThreeTitle: "Anna palautetta",
             stepThreeText: "Anna arvosana asteikolla 1–5 ja kerro, mikä oli hyvää, mikä huonoa ja mitä voisi parantaa.",
             keyFeatures: "Tärkeimmät ominaisuudet",
@@ -81,6 +83,7 @@
             about: "Om",
             feedback: "Respons",
             admin: "Administration",
+            results: "Resultat",
             projectLabel: "OM VÅRT PROJEKT",
             aboutTitle: "Om Feedback System",
             aboutIntro: "En enkel och modern plattform för att samla in respons och omvandla idéer till förbättringar.",
@@ -91,7 +94,7 @@
             stepOneTitle: "Skapa ett konto",
             stepOneText: "Registrera dig och logga in för att använda systemet.",
             stepTwoTitle: "Välj ett ämne",
-            stepTwoText: "Välj den kurs, tjänst eller det ämne du vill bedöma.",
+            stepTwoText: "Välj den restaurang du vill recensera.",
             stepThreeTitle: "Ge respons",
             stepThreeText: "Välj ett betyg från 1 till 5 och berätta vad som var bra, dåligt och kunde förbättras.",
             keyFeatures: "Viktiga funktioner",
@@ -117,6 +120,7 @@
             about: "О проекте",
             feedback: "Отзывы",
             admin: "Администрирование",
+            results: "Результаты",
             projectLabel: "О НАШЕМ ПРОЕКТЕ",
             aboutTitle: "О Feedback System",
             aboutIntro: "Простая и современная платформа для сбора отзывов и превращения идей в улучшения.",
@@ -127,7 +131,7 @@
             stepOneTitle: "Создайте аккаунт",
             stepOneText: "Зарегистрируйтесь и войдите в систему, чтобы пользоваться платформой.",
             stepTwoTitle: "Выберите тему",
-            stepTwoText: "Выберите курс, услугу или другую тему, которую хотите оценить.",
+            stepTwoText: "Выберите ресторан, который хотите оценить.",
             stepThreeTitle: "Оставьте отзыв",
             stepThreeText: "Поставьте оценку от 1 до 5 и расскажите, что было хорошо, что плохо и что можно улучшить.",
             keyFeatures: "Основные функции",
@@ -153,6 +157,7 @@
             about: "Über uns",
             feedback: "Feedback",
             admin: "Verwaltung",
+            results: "Ergebnisse",
             projectLabel: "ÜBER UNSER PROJEKT",
             aboutTitle: "Über Feedback System",
             aboutIntro: "Eine einfache und moderne Plattform, um Feedback zu sammeln und Ideen in Verbesserungen umzusetzen.",
@@ -163,7 +168,7 @@
             stepOneTitle: "Konto erstellen",
             stepOneText: "Registrieren und anmelden, um das Feedback-System zu nutzen.",
             stepTwoTitle: "Thema auswählen",
-            stepTwoText: "Wählen Sie den Kurs, den Dienst oder ein anderes Thema aus, das Sie bewerten möchten.",
+            stepTwoText: "Wählen Sie das Restaurant aus, das Sie bewerten möchten.",
             stepThreeTitle: "Feedback geben",
             stepThreeText: "Vergeben Sie eine Bewertung von 1 bis 5 und teilen Sie mit, was gut oder schlecht war und was verbessert werden könnte.",
             keyFeatures: "Wichtige Funktionen",
@@ -189,6 +194,7 @@
             about: "O projektu",
             feedback: "Zpětná vazba",
             admin: "Správa",
+            results: "Výsledky",
             projectLabel: "O NAŠEM PROJEKTU",
             aboutTitle: "O Feedback System",
             aboutIntro: "Jednoduchá a moderní platforma pro sběr zpětné vazby a přeměnu nápadů ve zlepšení.",
@@ -199,7 +205,7 @@
             stepOneTitle: "Vytvořte si účet",
             stepOneText: "Zaregistrujte se a přihlaste se, abyste mohli systém používat.",
             stepTwoTitle: "Vyberte téma",
-            stepTwoText: "Vyberte kurz, službu nebo jiné téma, které chcete ohodnotit.",
+            stepTwoText: "Vyberte restauraci, kterou chcete ohodnotit.",
             stepThreeTitle: "Napište zpětnou vazbu",
             stepThreeText: "Zvolte hodnocení od 1 do 5 a napište, co bylo dobré, co špatné a co lze zlepšit.",
             keyFeatures: "Hlavní funkce",
@@ -302,6 +308,7 @@
         ["Change theme", "Vaihda teemaa", "Byt tema", "Изменить тему", "Design ändern", "Změnit motiv"],
         ["Admin", "Ylläpito", "Administration", "Администрирование", "Verwaltung", "Správa"],
         ["Topics", "aihetta", "ämnen", "тем", "Themen", "témata"],
+        ["Restaurants", "ravintolaa", "restauranger", "ресторанов", "Restaurants", "restaurací"],
         ["Active", "Aktiivinen", "Aktiv", "Активна", "Aktiv", "Aktivní"],
         ["Inactive", "Ei aktiivinen", "Inaktiv", "Неактивна", "Inaktiv", "Neaktivní"],
         ["Edit", "Muokkaa", "Redigera", "Редактировать", "Bearbeiten", "Upravit"],
@@ -354,24 +361,6 @@
         ["Your opinion matters. Tell us what you think!", "Mielipiteelläsi on merkitystä. Kerro, mitä ajattelet!", "Din åsikt är viktig. Berätta vad du tycker!", "Ваше мнение важно. Расскажите, что вы думаете!", "Ihre Meinung zählt. Sagen Sie uns, was Sie denken!", "Na vašem názoru záleží. Řekněte nám, co si myslíte!"],
         ["Feedback Topic", "Palautteen aihe", "Ämne för respons", "Тема отзыва", "Feedback-Thema", "Téma zpětné vazby"],
         ["Select a topic", "Valitse aihe", "Välj ett ämne", "Выберите тему", "Thema auswählen", "Vyberte téma"],
-        ["Course Feedback", "Kurssipalaute", "Kursrespons", "Отзыв о курсе", "Kurs-Feedback", "Zpětná vazba ke kurzu"],
-        ["Website Feedback", "Verkkosivupalautteet", "Respons om webbplatsen", "Отзыв о сайте", "Website-Feedback", "Zpětná vazba k webu"],
-        ["Event Feedback", "Tapahtumapalaute", "Evenemangsrespons", "Отзыв о мероприятии", "Veranstaltungs-Feedback", "Zpětná vazba k akci"],
-        ["Course Content", "Kurssin sisältö", "Kursinnehåll", "Содержание курса", "Kursinhalt", "Obsah kurzu"],
-        ["Teaching Quality", "Opetuksen laatu", "Undervisningens kvalitet", "Качество преподавания", "Unterrichtsqualität", "Kvalita výuky"],
-        ["Learning Materials", "Oppimateriaalit", "Studiematerial", "Учебные материалы", "Lernmaterialien", "Studijní materiály"],
-        ["Assignments and Exams", "Tehtävät ja kokeet", "Uppgifter och prov", "Задания и экзамены", "Aufgaben und Prüfungen", "Úkoly a zkoušky"],
-        ["Course Organization", "Kurssin järjestelyt", "Kursorganisation", "Организация курса", "Kursorganisation", "Organizace kurzu"],
-        ["Website Design", "Verkkosivuston ulkoasu", "Webbplatsens design", "Дизайн сайта", "Webseitendesign", "Design webu"],
-        ["Navigation", "Navigointi", "Navigering", "Навигация", "Navigation", "Navigace"],
-        ["Website Performance", "Verkkosivuston suorituskyky", "Webbplatsens prestanda", "Производительность сайта", "Leistung der Website", "Výkon webu"],
-        ["Accessibility", "Esteettömyys", "Tillgänglighet", "Доступность", "Barrierefreiheit", "Přístupnost"],
-        ["Technical Issues", "Tekniset ongelmat", "Tekniska problem", "Технические проблемы", "Technische Probleme", "Technické problémy"],
-        ["Event Organization", "Tapahtuman järjestelyt", "Evenemangsorganisation", "Организация мероприятия", "Veranstaltungsorganisation", "Organizace akce"],
-        ["Event Content", "Tapahtuman sisältö", "Evenemangets innehåll", "Содержание мероприятия", "Veranstaltungsinhalt", "Obsah akce"],
-        ["Speakers and Presentations", "Puhujat ja esitykset", "Talare och presentationer", "Докладчики и презентации", "Referenten und Präsentationen", "Řečníci a prezentace"],
-        ["Event Facilities", "Tapahtumatilat", "Evenemangslokaler", "Помещения для мероприятия", "Veranstaltungsräume", "Prostory akce"],
-        ["Overall Experience", "Kokonaiskokemus", "Helhetsupplevelse", "Общее впечатление", "Gesamterfahrung", "Celkový zážitek"],
         ["Choose the area you would like to give feedback about.", "Valitse aihealue, josta haluat antaa palautetta.", "Välj det område du vill ge respons om.", "Выберите область, о которой хотите оставить отзыв.", "Wählen Sie den Bereich aus, zu dem Sie Feedback geben möchten.", "Vyberte oblast, ke které chcete napsat zpětnou vazbu."],
         ["Overall Rating", "Kokonaisarvio", "Helhetsbetyg", "Общая оценка", "Gesamtbewertung", "Celkové hodnocení"],
         ["How would you rate your experience?", "Miten arvioisit kokemustasi?", "Hur skulle du betygsätta din upplevelse?", "Как бы вы оценили свой опыт?", "Wie würden Sie Ihre Erfahrung bewerten?", "Jak byste ohodnotili svou zkušenost?"],
@@ -381,25 +370,22 @@
         ["Share your ideas for improvement...", "Kerro parannusideoistasi...", "Dela dina idéer för förbättringar...", "Поделитесь идеями по улучшению...", "Teilen Sie Ihre Verbesserungsvorschläge...", "Podělte se o nápady na zlepšení..."],
         ["Submit Feedback →", "Lähetä palaute →", "Skicka respons →", "Отправить отзыв →", "Feedback senden →", "Odeslat zpětnou vazbu →"],
         ["Cancel / Back", "Peruuta / Takaisin", "Avbryt / Tillbaka", "Отмена / Назад", "Abbrechen / Zurück", "Zrušit / Zpět"],
+        ["Thank you for your feedback!", "Kiitos palautteestasi!", "Tack för din respons!", "Спасибо за ваш отзыв!", "Vielen Dank für Ihr Feedback!", "Děkujeme za vaši zpětnou vazbu!"],
+        ["Feedback saved successfully.", "Palaute tallennettiin onnistuneesti.", "Responsen sparades.", "Отзыв успешно сохранён.", "Feedback erfolgreich gespeichert.", "Zpětná vazba byla uložena."],
+        ["Thanks! Your earlier feedback for this topic was updated.", "Kiitos! Aiempi palautteesi tästä aiheesta päivitettiin.", "Tack! Din tidigare respons om det här ämnet uppdaterades.", "Спасибо! Ваш предыдущий отзыв по этой теме обновлён.", "Danke! Ihr früheres Feedback zu diesem Thema wurde aktualisiert.", "Děkujeme! Vaše dřívější zpětná vazba k tomuto tématu byla aktualizována."],
+        ["Give Another Feedback", "Anna uusi palaute", "Ge ny respons", "Оставить ещё отзыв", "Weiteres Feedback geben", "Napsat další zpětnou vazbu"],
+        ["Close", "Sulje", "Stäng", "Закрыть", "Schließen", "Zavřít"],
 
         ["USER DASHBOARD", "KÄYTTÄJÄN KOONTINÄKYMÄ", "ANVÄNDARÖVERSIKT", "ПАНЕЛЬ ПОЛЬЗОВАТЕЛЯ", "BENUTZERÜBERSICHT", "UŽIVATELSKÝ PANEL"],
         ["Tell us about your experience. Your feedback helps us improve.", "Kerro kokemuksestasi. Palautteesi auttaa meitä kehittymään.", "Berätta om din upplevelse. Din respons hjälper oss att bli bättre.", "Расскажите о своих впечатлениях. Ваш отзыв поможет нам стать лучше.", "Erzählen Sie uns von Ihren Erfahrungen. Ihr Feedback hilft uns, besser zu werden.", "Řekněte nám o své zkušenosti. Vaše zpětná vazba nám pomáhá se zlepšovat."],
-        ["Share your thoughts about courses, teaching and learning experiences.", "Kerro ajatuksistasi kursseista, opetuksesta ja oppimiskokemuksista.", "Dela dina tankar om kurser, undervisning och lärande.", "Поделитесь мнением о курсах, преподавании и учебном опыте.", "Teilen Sie Ihre Gedanken zu Kursen, Unterricht und Lernerfahrungen.", "Podělte se o své názory na kurzy, výuku a studijní zkušenosti."],
-        ["Tell us what you think about the website and its usability.", "Kerro, mitä mieltä olet verkkosivustosta ja sen käytettävyydestä.", "Berätta vad du tycker om webbplatsen och dess användbarhet.", "Расскажите, что вы думаете о сайте и удобстве его использования.", "Sagen Sie uns, was Sie von der Website und ihrer Benutzerfreundlichkeit halten.", "Řekněte nám, co si myslíte o webu a jeho použitelnosti."],
-        ["Rate your experience and suggest improvements for future events.", "Arvioi kokemustasi ja ehdota parannuksia tuleviin tapahtumiin.", "Betygsätt din upplevelse och föreslå förbättringar för framtida evenemang.", "Оцените свой опыт и предложите улучшения для будущих мероприятий.", "Bewerten Sie Ihre Erfahrung und schlagen Sie Verbesserungen für zukünftige Veranstaltungen vor.", "Ohodnoťte svou zkušenost a navrhněte zlepšení pro budoucí akce."],
         ["Your opinion matters. Thank you for helping us improve!", "Mielipiteelläsi on merkitystä. Kiitos, että autat meitä kehittymään!", "Din åsikt är viktig. Tack för att du hjälper oss att bli bättre!", "Ваше мнение важно. Спасибо, что помогаете нам стать лучше!", "Ihre Meinung zählt. Vielen Dank, dass Sie uns helfen, besser zu werden!", "Na vašem názoru záleží. Děkujeme, že nám pomáháte se zlepšovat!"],
         ["Restaurant Feedback", "Ravintolapalaute", "Restaurangrespons", "Отзыв о ресторане", "Restaurant-Feedback", "Zpětná vazba k restauraci"],
         ["Rate the restaurants you have visited and tell us what was good, what could be better and how we can improve.", "Arvioi käymäsi ravintolat ja kerro, mikä oli hyvää, mikä voisi olla paremmin ja miten me voimme parantaa.", "Betygsätt restaurangerna du har besökt och berätta vad som var bra, vad som kunde vara bättre och hur vi kan förbättra oss.", "Оцените рестораны, в которых вы побывали, и расскажите, что было хорошо, что можно было бы улучшить и как нам стать лучше.", "Bewerten Sie die Restaurants, die Sie besucht haben, und sagen Sie uns, was gut war, was besser sein könnte und wie wir uns verbessern können.", "Ohodnoťte restaurace, které jste navštívili, a napište nám, co bylo dobré, co by mohlo být lepší a jak se můžeme zlepšit."],
         ["RESTAURANTS YOU CAN RATE", "ARVIOITAVAT RAVINTOLAT", "RESTAURANGER ATT BETYGSÄTTA", "РЕСТОРАНЫ ДЛЯ ОЦЕНКИ", "RESTAURANTS ZUM BEWERTEN", "RESTAURACE K OHODNOCENÍ"],
-        ["COURSES YOU CAN RATE", "ARVIOITAVAT KURSSIT", "KURSER ATT BETYGSÄTTA", "КУРСЫ ДЛЯ ОЦЕНКИ", "KURSE ZUM BEWERTEN", "KURZY K OHODNOCENÍ"],
         ["TOPICS YOU CAN RATE", "ARVIOITAVAT AIHEET", "ÄMNEN ATT BETYGSÄTTA", "ТЕМЫ ДЛЯ ОЦЕНКИ", "THEMEN ZUM BEWERTEN", "TÉMATA K OHODNOCENÍ"],
-        ["EVENTS YOU CAN RATE", "ARVIOITAVAT TAPAHTUMAT", "EVENEMANG ATT BETYGSÄTTA", "МЕРОПРИЯТИЯ ДЛЯ ОЦЕНКИ", "VERANSTALTUNGEN ZUM BEWERTEN", "AKCE K OHODNOCENÍ"],
         ["Tell us what you think and how we can improve.", "Kerro, mitä mieltä olet ja miten me voimme parantaa.", "Berätta vad du tycker och hur vi kan förbättra oss.", "Расскажите, что вы думаете и как нам стать лучше.", "Sagen Sie uns, was Sie denken und wie wir uns verbessern können.", "Řekněte nám, co si myslíte a jak se můžeme zlepšit."],
         ["Feedback topics", "Palautekohteet", "Responsämnen", "Темы отзывов", "Feedback-Themen", "Témata zpětné vazby"],
         ["Restaurant Feedback topics", "Ravintolapalautteen aiheet", "Restaurangresponsens ämnen", "Темы отзывов о ресторанах", "Themen für Restaurant-Feedback", "Témata zpětné vazby k restauraci"],
-        ["Course Feedback topics", "Kurssipalautteen aiheet", "Kursresponsens ämnen", "Темы отзывов о курсах", "Themen für Kurs-Feedback", "Témata zpětné vazby ke kurzu"],
-        ["Website Feedback topics", "Verkkosivupalautteen aiheet", "Webbplatsresponsens ämnen", "Темы отзывов о сайте", "Themen für Website-Feedback", "Témata zpětné vazby k webu"],
-        ["Event Feedback topics", "Tapahtumapalautteen aiheet", "Evenemangsresponsens ämnen", "Темы отзывов о мероприятиях", "Themen für Veranstaltungs-Feedback", "Témata zpětné vazby k akci"],
 
         ["ADMINISTRATION", "YLLÄPITO", "ADMINISTRATION", "АДМИНИСТРИРОВАНИЕ", "VERWALTUNG", "SPRÁVA"],
         ["Admin Dashboard", "Ylläpidon koontinäyttö", "Administratörsöversikt", "Панель администратора", "Admin-Dashboard", "Panel správce"],
@@ -425,31 +411,50 @@
         ["Rating", "Arvio", "Betyg", "Оценка", "Bewertung", "Hodnocení"],
         ["Comment", "Kommentti", "Kommentar", "Комментарий", "Kommentar", "Komentář"],
         ["Date", "Päivämäärä", "Datum", "Дата", "Datum", "Datum"],
-        ["Great learning experience!", "Erinomainen oppimiskokemus!", "Fantastisk lärandeupplevelse!", "Отличный учебный опыт!", "Tolles Lernerlebnis!", "Skvělá studijní zkušenost!"],
-        ["Easy to navigate.", "Helppo käyttää.", "Lätt att navigera.", "Удобная навигация.", "Einfach zu navigieren.", "Snadná navigace."],
-        ["Good event, but more time was needed.", "Hyvä tapahtuma, mutta aikaa olisi tarvittu enemmän.", "Bra evenemang, men det behövdes mer tid.", "Хорошее мероприятие, но нужно было больше времени.", "Gute Veranstaltung, aber es hätte mehr Zeit gebraucht.", "Dobrá akce, ale bylo potřeba více času."],
-
+        ["No feedback has been submitted yet.", "Palautetta ei ole vielä annettu.", "Ingen respons har lämnats ännu.", "Отзывов пока нет.", "Es wurde noch kein Feedback abgegeben.", "Zatím nebyla odeslána žádná zpětná vazba."],
         ["Manage Topics", "Hallinnoi aiheita", "Hantera ämnen", "Управление темами", "Themen verwalten", "Spravovat témata"],
         ["Create, edit and manage feedback topics.", "Luo, muokkaa ja hallinnoi palautekohteita.", "Skapa, redigera och hantera responsämnen.", "Создавайте, редактируйте и управляйте темами отзывов.", "Erstellen und verwalten Sie Feedback-Themen.", "Vytvářejte a spravujte témata zpětné vazby."],
-        ["Demo mode – changes are saved in this browser only.", "Demotila – muutokset tallentuvat vain tähän selaimeen.", "Demoläge – ändringar sparas endast i den här webbläsaren.", "Демо-режим — изменения сохраняются только в этом браузере.", "Demo-Modus – Änderungen werden nur in diesem Browser gespeichert.", "Demo režim – změny se ukládají pouze v tomto prohlížeči."],
-        ["Add New Topic", "Lisää uusi aihe", "Lägg till ett ämne", "Добавить новую тему", "Neues Thema hinzufügen", "Přidat nové téma"],
+        ["Add New Restaurant", "Lisää uusi ravintola", "Lägg till en restaurang", "Добавить новый ресторан", "Neues Restaurant hinzufügen", "Přidat novou restauraci"],
         ["Create a new topic for users to give feedback on.", "Luo uusi aihe, josta käyttäjät voivat antaa palautetta.", "Skapa ett nytt ämne som användare kan ge respons om.", "Создайте новую тему, по которой пользователи смогут оставить отзыв.", "Erstellen Sie ein neues Thema, zu dem Nutzer Feedback geben können.", "Vytvořte nové téma, ke kterému mohou uživatelé napsat zpětnou vazbu."],
-        ["Feedback about courses and teaching.", "Palautetta kursseista ja opetuksesta.", "Respons om kurser och undervisning.", "Отзывы о курсах и преподавании.", "Feedback zu Kursen und Unterricht.", "Zpětná vazba ke kurzům a výuce."],
-        ["Feedback about website usability.", "Palautetta verkkosivuston käytettävyydestä.", "Respons om webbplatsens användbarhet.", "Отзывы об удобстве использования сайта.", "Feedback zur Benutzerfreundlichkeit der Website.", "Zpětná vazba k použitelnosti webu."],
-        ["Feedback about events.", "Palautetta tapahtumista.", "Respons om evenemang.", "Отзывы о мероприятиях.", "Feedback zu Veranstaltungen.", "Zpětná vazba k akcím."],
-        ["Topic Name", "Aiheen nimi", "Ämnets namn", "Название темы", "Themenname", "Název tématu"],
-        ["Enter topic name", "Anna aiheen nimi", "Ange ämnets namn", "Введите название темы", "Themenname eingeben", "Zadejte název tématu"],
+        ["Restaurant Name", "Ravintolan nimi", "Restaurangens namn", "Название ресторана", "Restaurantname", "Název restaurace"],
+        ["Enter restaurant name", "Anna ravintolan nimi", "Ange restaurangens namn", "Введите название ресторана", "Restaurantnamen eingeben", "Zadejte název restaurace"],
         ["Description", "Kuvaus", "Beskrivning", "Описание", "Beschreibung", "Popis"],
         ["Describe the feedback topic...", "Kuvaile palautekohdetta...", "Beskriv responsämnet...", "Опишите тему отзыва...", "Beschreiben Sie das Feedback-Thema...", "Popište téma zpětné vazby..."],
         ["Active topic", "Aktiivinen aihe", "Aktivt ämne", "Активная тема", "Aktives Thema", "Aktivní téma"],
-        ["Add Topic", "Lisää aihe", "Lägg till ämne", "Добавить тему", "Thema hinzufügen", "Přidat téma"],
+        ["Add Restaurant", "Lisää ravintola", "Lägg till restaurang", "Добавить ресторан", "Restaurant hinzufügen", "Přidat restauraci"],
         ["Cancel Edit", "Peruuta muokkaus", "Avbryt redigering", "Отменить редактирование", "Bearbeitung abbrechen", "Zrušit úpravy"],
-        ["Existing Topics", "Nykyiset aiheet", "Befintliga ämnen", "Существующие темы", "Vorhandene Themen", "Existující témata"],
+        ["Existing Restaurants", "Nykyiset ravintolat", "Befintliga restauranger", "Существующие рестораны", "Vorhandene Restaurants", "Existující restaurace"],
         ["Manage the topics available in the system.", "Hallinnoi järjestelmässä käytettävissä olevia aiheita.", "Hantera ämnena som finns i systemet.", "Управляйте темами, доступными в системе.", "Verwalten Sie die im System verfügbaren Themen.", "Spravujte témata dostupná v systému."],
         ["Status", "Tila", "Status", "Статус", "Status", "Stav"],
+        ["Category", "Kategoria", "Kategori", "Категория", "Kategorie", "Kategorie"],
+        ["These are the restaurants the feedback form currently offers.", "Nämä ovat ravintolat, joista palautetta voi tällä hetkellä antaa.", "Det här är restaurangerna som responsformuläret erbjuder just nu.", "Это рестораны, по которым сейчас можно оставить отзыв.", "Dies sind die Restaurants, zu denen derzeit Feedback gegeben werden kann.", "Toto jsou restaurace, ke kterým lze nyní napsat zpětnou vazbu."],
+        ["Topics are defined in the feedback form configuration (feedback/constants.py). Every topic listed there appears in the feedback form and in this list automatically.", "Aiheet määritellään palautelomakkeen asetuksissa (feedback/constants.py). Jokainen siellä listattu aihe näkyy automaattisesti sekä lomakkeessa että tässä luettelossa.", "Ämnena definieras i responsformulärets konfiguration (feedback/constants.py). Varje ämne som listas där visas automatiskt i formuläret och i den här listan.", "Темы задаются в настройках формы отзыва (feedback/constants.py). Каждая тема из этого файла автоматически появляется в форме и в этом списке.", "Die Themen werden in der Konfiguration des Feedback-Formulars (feedback/constants.py) festgelegt. Jedes dort aufgeführte Thema erscheint automatisch im Formular und in dieser Liste.", "Témata se definují v konfiguraci formuláře zpětné vazby (feedback/constants.py). Každé zde uvedené téma se automaticky zobrazí ve formuláři i v tomto seznamu."],
         ["Actions", "Toiminnot", "Åtgärder", "Действия", "Aktionen", "Akce"],
         ["List of feedback topics", "Palautekohteiden luettelo", "Lista över responsämnen", "Список тем отзывов", "Liste der Feedback-Themen", "Seznam témat zpětné vazby"],
         ["← Back to Admin", "← Takaisin ylläpitoon", "← Tillbaka till administrationen", "← Назад в панель администратора", "← Zurück zur Verwaltung", "← Zpět do správy"],
+        ["← Back to Feedback", "← Takaisin palautteeseen", "← Tillbaka till responsen", "← Назад к отзывам", "← Zurück zum Feedback", "← Zpět ke zpětné vazbě"],
+
+        // Tulossivu on julkinen, joten sen merkintä ei viittaa ylläpitoon.
+        ["PUBLIC RESULTS", "JULKISET TULOKSET", "OFFENTLIGA RESULTAT", "ПУБЛИЧНЫЕ РЕЗУЛЬТАТЫ", "ÖFFENTLICHE ERGEBNISSE", "VEŘEJNÉ VÝSLEDKY"],
+        ["Restaurants you add here appear in the feedback form immediately.", "Täällä lisätyt ravintolat näkyvät heti palautelomakkeessa.", "Restauranger du lägger till här visas direkt i responsformuläret.", "Добавленные здесь рестораны сразу появятся в форме отзыва.", "Hier hinzugefügte Restaurants erscheinen sofort im Feedback-Formular.", "Zde přidané restaurace se okamžitě zobrazí ve formuláři zpětné vazby."],
+        // Käytöstä poistaminen ja käyttöönotto eivät ole pysyviä poistoja,
+        // joten painikkeissa vältetään sanoja Remove ja Restore.
+        ["Deactivate", "Poista käytöstä", "Inaktivera", "Отключить", "Deaktivieren", "Deaktivovat"],
+        ["Activate", "Ota käyttöön", "Aktivera", "Включить", "Aktivieren", "Aktivovat"],
+        ["Delete", "Poista pysyvästi", "Ta bort permanent", "Удалить навсегда", "Endgültig löschen", "Trvale odstranit"],
+        ["Delete this restaurant and all of its feedback permanently?", "Poistetaanko ravintola ja kaikki sen palautteet pysyvästi?", "Ta bort restaurangen och all dess respons permanent?", "Удалить ресторан и все его отзывы навсегда?", "Restaurant und das gesamte zugehörige Feedback endgültig löschen?", "Trvale odstranit restauraci a veškerou její zpětnou vazbu?"],
+        ["Delete this feedback permanently?", "Poistetaanko palaute pysyvästi?", "Ta bort responsen permanent?", "Удалить отзыв навсегда?", "Dieses Feedback endgültig löschen?", "Trvale odstranit tuto zpětnou vazbu?"],
+        ["Delete removes the restaurant from the database together with all of its feedback.", "Delete poistaa ravintolan tietokannasta ja kaikki sen palautteet.", "Delete tar bort restaurangen från databasen tillsammans med all dess respons.", "Delete удаляет ресторан из базы данных вместе со всеми его отзывами.", "Delete entfernt das Restaurant samt dem gesamten zugehörigen Feedback aus der Datenbank.", "Delete trvale odstraní restauraci z databáze i s veškerou její zpětnou vazbou."],
+        ["Topic deleted permanently.", "Aihe poistettiin pysyvästi.", "Ämnet togs bort permanent.", "Тема удалена навсегда.", "Thema wurde endgültig gelöscht.", "Téma bylo trvale odstraněno."],
+        ["Feedback deleted successfully.", "Palaute poistettiin.", "Responsen togs bort.", "Отзыв удалён.", "Feedback wurde gelöscht.", "Zpětná vazba byla odstraněna."],
+        ["The feedback was not found.", "Palautetta ei löytynyt.", "Responsen hittades inte.", "Отзыв не найден.", "Das Feedback wurde nicht gefunden.", "Zpětná vazba nebyla nalezena."],
+        ["Restaurant", "Ravintola", "Restaurang", "Ресторан", "Restaurant", "Restaurace"],
+        ["A topic with this name already exists.", "Tämän niminen aihe on jo olemassa.", "Det finns redan ett ämne med det här namnet.", "Тема с таким названием уже существует.", "Ein Thema mit diesem Namen existiert bereits.", "Téma s tímto názvem již existuje."],
+        ["The name can be at most 100 characters.", "Nimi voi olla enintään 100 merkkiä.", "Namnet får vara högst 100 tecken.", "Название может содержать не более 100 символов.", "Der Name darf höchstens 100 Zeichen lang sein.", "Název může mít nejvýše 100 znaků."],
+        ["The topic was not found.", "Aihetta ei löytynyt.", "Ämnet hittades inte.", "Тема не найдена.", "Das Thema wurde nicht gefunden.", "Téma nebylo nalezeno."],
+        ["Deactivate a restaurant to hide it from the feedback form. Its feedback is kept and the restaurant can be activated again at any time.", "Poista ravintola käytöstä, niin se piilotetaan palautelomakkeesta. Palautteet säilyvät ja ravintolan voi ottaa uudelleen käyttöön milloin tahansa.", "Inaktivera en restaurang för att dölja den i responsformuläret. Responsen sparas och restaurangen kan aktiveras igen när som helst.", "Отключите ресторан, чтобы скрыть его в форме отзыва. Отзывы сохраняются, и ресторан можно снова включить в любой момент.", "Deaktivieren Sie ein Restaurant, um es im Feedbackformular auszublenden. Das Feedback bleibt erhalten und das Restaurant kann jederzeit wieder aktiviert werden.", "Deaktivujte restauraci, aby se skryla ve formuláři zpětné vazby. Zpětná vazba zůstane zachována a restauraci lze kdykoli znovu aktivovat."],
+        ["Hides the restaurant from the feedback form. Its feedback is kept.", "Piilottaa ravintolan palautelomakkeesta. Palautteet säilyvät.", "Döljer restaurangen i responsformuläret. Responsen sparas.", "Скрывает ресторан в форме отзыва. Отзывы сохраняются.", "Blendet das Restaurant im Feedbackformular aus. Das Feedback bleibt erhalten.", "Skryje restauraci ve formuláři zpětné vazby. Zpětná vazba zůstane zachována."],
+        ["Shows the restaurant in the feedback form again.", "Näyttää ravintolan taas palautelomakkeessa.", "Visar restaurangen i responsformuläret igen.", "Снова показывает ресторан в форме отзыва.", "Zeigt das Restaurant wieder im Feedbackformular an.", "Znovu zobrazí restauraci ve formuláři zpětné vazby."],
 
         ["Feedback Results", "Palautetulokset", "Responsresultat", "Результаты отзывов", "Feedback-Ergebnisse", "Výsledky zpětné vazby"],
         ["Explore feedback ratings and comments by topic.", "Tutustu aihekohtaisiin arvioihin ja kommentteihin.", "Utforska betyg och kommentarer per ämne.", "Изучайте оценки и комментарии по темам.", "Entdecken Sie Bewertungen und Kommentare nach Thema.", "Prohlížejte hodnocení a komentáře podle témat."],
@@ -457,12 +462,6 @@
         ["Filter Results", "Suodata tuloksia", "Filtrera resultat", "Фильтр результатов", "Ergebnisse filtern", "Filtrovat výsledky"],
         ["Choose a topic to view its feedback.", "Valitse aihe, jonka palautteita haluat tarkastella.", "Välj ett ämne för att visa dess respons.", "Выберите тему, чтобы просмотреть отзывы.", "Wählen Sie ein Thema aus, um das Feedback anzuzeigen.", "Vyberte téma, jehož zpětnou vazbu chcete zobrazit."],
         ["All Topics", "Kaikki aiheet", "Alla ämnen", "Все темы", "Alle Themen", "Všechna témata"],
-        ["Teacher Feedback", "Opettajapalaute", "Respons om lärare", "Отзыв о преподавателе", "Feedback zu Lehrkräften", "Zpětná vazba k učiteli"],
-        ["Classroom Environment", "Luokkahuoneen ympäristö", "Klassrumsmiljö", "Обстановка в аудитории", "Lernumgebung", "Prostředí učebny"],
-        ["Student Services", "Opiskelijapalvelut", "Studenttjänster", "Студенческие службы", "Studierendenservice", "Studentské služby"],
-        ["Online Learning", "Verkko-opiskelu", "Nätstudier", "Онлайн-обучение", "Online-Lernen", "Online výuka"],
-        ["School Facilities", "Oppilaitoksen tilat", "Skolans lokaler", "Помещения учебного заведения", "Einrichtungen der Hochschule", "Školní zařízení"],
-        ["General Feedback", "Yleinen palaute", "Allmän respons", "Общий отзыв", "Allgemeines Feedback", "Obecná zpětná vazba"],
         ["Feedback summary", "Palauteyhteenveto", "Responssammanfattning", "Сводка отзывов", "Feedback-Zusammenfassung", "Souhrn zpětné vazby"],
         ["Submitted reviews", "Annetut arviot", "Inskickade omdömen", "Отправленные отзывы", "Abgegebene Bewertungen", "Odeslaná hodnocení"],
         ["Out of 5 stars", "Viidestä tähdestä", "Av 5 stjärnor", "Из 5 звёзд", "Von 5 Sternen", "Z 5 hvězdiček"],
@@ -499,39 +498,6 @@
         ["What was good?", "Mikä oli hyvää?", "Vad var bra?", "Что было хорошо?", "Was war gut?", "Co bylo dobré?"],
         ["What was bad?", "Mikä oli huonoa?", "Vad var dåligt?", "Что было плохо?", "Was war schlecht?", "Co bylo špatné?"],
         ["What could be improved?", "Mitä voisi parantaa?", "Vad kunde förbättras?", "Что можно улучшить?", "Was könnte verbessert werden?", "Co by se dalo zlepšit?"],
-        ["Clear teaching.", "Selkeää opetusta.", "Tydlig undervisning.", "Понятное преподавание.", "Klarer Unterricht.", "Srozumitelná výuka."],
-        ["Nothing major.", "Ei mitään erityistä.", "Inget större.", "Ничего существенного.", "Nichts Wesentliches.", "Nic zásadního."],
-        ["More exercises.", "Lisää harjoituksia.", "Fler övningar.", "Больше упражнений.", "Mehr Übungen.", "Více cvičení."],
-        ["Useful content.", "Hyödyllistä sisältöä.", "Användbart innehåll.", "Полезное содержание.", "Nützliche Inhalte.", "Užitečný obsah."],
-        ["Fast pace.", "Nopea tahti.", "Högt tempo.", "Быстрый темп.", "Hohes Tempo.", "Rychlé tempo."],
-        ["More examples.", "Lisää esimerkkejä.", "Fler exempel.", "Больше примеров.", "Mehr Beispiele.", "Více příkladů."],
-        ["Helpful teacher.", "Avulias opettaja.", "Hjälpsam lärare.", "Отзывчивый преподаватель.", "Hilfsbereite Lehrkraft.", "Ochotný učitel."],
-        ["Limited time.", "Aikaa oli rajallisesti.", "Begränsad tid.", "Мало времени.", "Begrenzte Zeit.", "Omezený čas."],
-        ["More Q&A sessions.", "Lisää kysymys- ja vastaustilaisuuksia.", "Fler frågestunder.", "Больше сессий вопросов и ответов.", "Mehr Frage-und-Antwort-Runden.", "Více diskusí s otázkami a odpověďmi."],
-        ["Modern design.", "Moderni ulkoasu.", "Modern design.", "Современный дизайн.", "Modernes Design.", "Moderní design."],
-        ["Navigation is confusing.", "Navigointi on sekavaa.", "Navigeringen är förvirrande.", "Навигация непонятна.", "Die Navigation ist verwirrend.", "Navigace je nepřehledná."],
-        ["Improve menus.", "Paranna valikoita.", "Förbättra menyerna.", "Улучшить меню.", "Menüs verbessern.", "Vylepšit nabídky."],
-        ["Good materials.", "Hyvät materiaalit.", "Bra material.", "Хорошие материалы.", "Gute Materialien.", "Dobré materiály."],
-        ["Some outdated files.", "Osa tiedostoista on vanhentuneita.", "Vissa filer är inaktuella.", "Некоторые файлы устарели.", "Einige Dateien sind veraltet.", "Některé soubory jsou zastaralé."],
-        ["Update documents.", "Päivitä dokumentit.", "Uppdatera dokumenten.", "Обновить документы.", "Dokumente aktualisieren.", "Aktualizovat dokumenty."],
-        ["Comfortable environment.", "Viihtyisä ympäristö.", "Trevlig miljö.", "Комфортная обстановка.", "Angenehme Umgebung.", "Příjemné prostředí."],
-        ["Room is sometimes noisy.", "Tila on joskus meluisa.", "Rummet är ibland bullrigt.", "В помещении иногда шумно.", "Der Raum ist manchmal laut.", "V místnosti je někdy hlučno."],
-        ["Improve sound insulation.", "Paranna äänieristystä.", "Förbättra ljudisoleringen.", "Улучшить звукоизоляцию.", "Schalldämmung verbessern.", "Zlepšit zvukovou izolaci."],
-        ["Friendly support.", "Ystävällistä tukea.", "Vänlig support.", "Доброжелательная поддержка.", "Freundlicher Support.", "Příjemná podpora."],
-        ["Long waiting times.", "Pitkät odotusajat.", "Långa väntetider.", "Долгое ожидание.", "Lange Wartezeiten.", "Dlouhé čekací doby."],
-        ["Add online appointments.", "Lisää verkkotapaamisia.", "Lägg till möten online.", "Добавить онлайн-запись.", "Online-Termine anbieten.", "Přidat online schůzky."],
-        ["Flexible learning.", "Joustava opiskelu.", "Flexibelt lärande.", "Гибкое обучение.", "Flexibles Lernen.", "Flexibilní výuka."],
-        ["Occasional technical problems.", "Satunnaisia teknisiä ongelmia.", "Enstaka tekniska problem.", "Периодические технические проблемы.", "Gelegentliche technische Probleme.", "Občasné technické problémy."],
-        ["Improve video quality.", "Paranna videon laatua.", "Förbättra videokvaliteten.", "Улучшить качество видео.", "Videoqualität verbessern.", "Zlepšit kvalitu videa."],
-        ["Clean facilities.", "Siistit tilat.", "Rena lokaler.", "Чистые помещения.", "Saubere Einrichtungen.", "Čisté prostory."],
-        ["Limited study spaces.", "Opiskelutiloja on vähän.", "Begränsat med studieplatser.", "Мало мест для занятий.", "Begrenzte Lernplätze.", "Málo studijních míst."],
-        ["Add more quiet areas.", "Lisää hiljaisia tiloja.", "Skapa fler tysta områden.", "Добавить тихие зоны.", "Mehr Ruhezonen schaffen.", "Přidat více tichých míst."],
-        ["Interesting event.", "Mielenkiintoinen tapahtuma.", "Intressant evenemang.", "Интересное мероприятие.", "Interessante Veranstaltung.", "Zajímavá akce."],
-        ["Crowded venue.", "Tapahtumapaikka oli ahdas.", "Trång lokal.", "Переполненное помещение.", "Überfüllter Veranstaltungsort.", "Přeplněné místo."],
-        ["Choose a larger room.", "Valitse suurempi tila.", "Välj ett större rum.", "Выбрать помещение побольше.", "Einen größeren Raum wählen.", "Vybrat větší místnost."],
-        ["Good overall experience.", "Kokonaisuutena hyvä kokemus.", "Bra helhetsupplevelse.", "В целом хороший опыт.", "Insgesamt eine gute Erfahrung.", "Celkově dobrá zkušenost."],
-        ["Communication could improve.", "Viestintää voisi parantaa.", "Kommunikationen kunde förbättras.", "Коммуникацию можно улучшить.", "Die Kommunikation könnte verbessert werden.", "Komunikaci by bylo možné zlepšit."],
-        ["Send updates more often.", "Lähetä päivityksiä useammin.", "Skicka uppdateringar oftare.", "Отправлять обновления чаще.", "Häufiger Updates senden.", "Posílat aktualizace častěji."]
     ]);
 
     addTranslations([
@@ -613,11 +579,7 @@
         if (!actions) {
             actions = document.createElement("div");
             actions.className = "auth-actions";
-            if (header.classList.contains("about-site-header")) {
-                header.querySelector(".about-header-top").appendChild(actions);
-            } else {
-                header.appendChild(actions);
-            }
+            header.appendChild(actions);
         }
 
         actions.classList.add("has-theme-toggle");
@@ -685,10 +647,12 @@
         if (language === "en") {
             return value;
         }
-        const topicCount = value.match(/^(\d+) Topics?$/);
+        const topicCount = value.match(/^(\d+) (Topics?|Restaurants?)$/);
         if (topicCount) {
-            const word = topicCount[1] === "1" ? "Topic" : "Topics";
-            return `${topicCount[1]} ${getTranslation(word, language)}`;
+            const noun = topicCount[2].startsWith("Restaurant")
+                ? (topicCount[1] === "1" ? "Restaurant" : "Restaurants")
+                : (topicCount[1] === "1" ? "Topic" : "Topics");
+            return `${topicCount[1]} ${getTranslation(noun, language)}`;
         }
         const reviewCount = value.match(/^(\d+) reviews$/);
         if (reviewCount) {
@@ -749,7 +713,7 @@
             if (element.matches("[data-i18n], [data-i18n-aria]") || element.closest(".language-switcher")) {
                 return;
             }
-            ["placeholder", "aria-label", "title", "alt"].forEach(attribute => {
+            ["placeholder", "aria-label", "title", "alt", "data-confirm"].forEach(attribute => {
                 if (!element.hasAttribute(attribute)) {
                     return;
                 }

@@ -1,72 +1,334 @@
 {% load static_version %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+    <!-- Sivuston merkistö ja responsiivisuus. -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Admin Dashboard | Feedback System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Selaimen välilehdellä näkyvä otsikko. -->
+    <title>Admin Dashboard – Feedback System</title>
+
+    <!-- Sovelluksen yhteiset CSS-tyylit. -->
     <link rel="stylesheet" href="{% static_v 'css/style.css' %}">
+
+    <!-- Fonttikokojen ja ulkoasun parannukset. -->
     <link rel="stylesheet" href="{% static_v 'css/improvements.css' %}">
+
+    <!-- Sovelluksen JavaScript-toiminnot. -->
+    <script src="{% static_v 'js/main.js' %}" defer></script>
     <script src="{% static_v 'js/language.js' %}" defer></script>
 </head>
+
 <body>
-    <div class="landing">
-        <header class="site-header wrap">
-            <a class="brand" href="{% url 'home' %}">Feedback System</a>
-            <nav class="nav-links" aria-label="Admin navigation">
-                <a href="{% url 'dashboard' %}">Feedback</a>
-                <a href="{% url 'manage_topics' %}">Manage Topics</a>
-                <a href="{% url 'results' %}">Results</a>
-            </nav>
-            <div class="auth-actions">
+
+<div class="landing">
+
+    <!-- Koristeelliset tausta-aallot. -->
+    <div class="wave"></div>
+    <div class="wave second"></div>
+
+    <!-- SIVUSTON NAVIGAATIO -->
+    <header class="site-header wrap">
+
+        <!-- Sivuston nimi. -->
+        <a class="brand" href="{% url 'home' %}">
+            Feedback System
+        </a>
+
+        <!-- Mobiilivalikon painike. -->
+        <button
+            type="button"
+            class="mobile-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="admin-navigation">
+            ☰
+        </button>
+
+        <!-- Ylläpitäjän navigaatiolinkit. -->
+        <nav
+            class="nav-links"
+            id="admin-navigation"
+            aria-label="Admin navigation">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <a href="{% url 'about' %}">About</a>
+
+            <a href="{% url 'dashboard' %}">Feedback</a>
+
+            <a
+                class="active"
+                href="{% url 'admin_dashboard' %}"
+                aria-current="page">
+                Admin
+            </a>
+
+            <a href="{% url 'manage_topics' %}">Manage Topics</a>
+
+            <a href="{% url 'results' %}">Results</a>
+
+        </nav>
+
+        <!-- Kirjautuminen ja uloskirjautuminen ylätunnisteessa. -->
+        <div class="auth-actions">
+            {% if user.is_authenticated %}
                 <form method="post" action="{% url 'logout' %}">
                     {% csrf_token %}
-                    <button class="btn btn-outline" type="submit">Log Out</button>
+                    <button type="submit" class="btn btn-outline">Log Out</button>
                 </form>
-            </div>
-        </header>
-        <main class="admin-container wrap">
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-outline">Log In</a>
+                <a href="{% url 'register' %}" class="btn btn-light">Register</a>
+            {% endif %}
+        </div>
+
+    </header>
+
+    <!-- YLLÄPITÄJÄN PÄÄSISÄLTÖ -->
+    <main class="admin-container wrap">
+
+        <!-- ADMIN DASHBOARDIN OTSIKKO -->
+        <section class="admin-header">
+
+            <span class="dashboard-label">
+                ADMINISTRATION
+            </span>
+
             <h1>Admin Dashboard</h1>
-            <section class="admin-stats" aria-label="Feedback statistics">
-                <article class="stat-card"><p>Total Feedback</p><h2>{{ feedback_count }}</h2></article>
-                <article class="stat-card">
-                    <p>Average Rating</p>
-                    <h2>{% if average_grade != None %}{{ average_grade|floatformat:2 }} / 5{% else %}No feedback{% endif %}</h2>
-                </article>
-                <article class="stat-card"><p>Active Topics</p><h2>{{ active_topic_count }}</h2></article>
-            </section>
-            <section class="admin-section">
-                <h2>Recent Feedback</h2>
-                {% if recent_feedback %}
-                    <div class="admin-table-wrapper">
-                        <table class="admin-table">
-                            <caption class="visually-hidden">Recent restaurant feedback</caption>
-                            <thead><tr><th scope="col">Restaurant</th><th scope="col">Rating</th><th scope="col">Comments</th><th scope="col">Date</th></tr></thead>
-                            <tbody>
-                                {% for item in recent_feedback %}
-                                    <tr>
-                                        <td>{{ item.topic.name }}</td>
-                                        <td>{{ item.grade }}/5</td>
-                                        <td>
-                                            {% if item.good %}<p><strong>Good:</strong> {{ item.good }}</p>{% endif %}
-                                            {% if item.bad %}<p><strong>Needs improvement:</strong> {{ item.bad }}</p>{% endif %}
-                                            {% if item.ideas %}<p><strong>Ideas:</strong> {{ item.ideas }}</p>{% endif %}
-                                        </td>
-                                        <td>{{ item.created_at|date:"j.n.Y H:i" }}</td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                {% else %}
-                    <p>No feedback has been submitted yet.</p>
-                {% endif %}
-            </section>
+
             <p>
-                <a class="topic-button" href="{% url 'results' %}">View results</a>
-                <a class="topic-button" href="{% url 'manage_topics' %}">Manage topics</a>
+                Manage feedback topics and monitor user feedback.
             </p>
-        </main>
-    </div>
+
+        </section>
+
+        <!-- PALAUTTEEN POISTON VAHVISTUS JA VIRHEET -->
+        {% if success_message %}
+            <p class="manage-message" role="status" aria-live="polite">
+                {{ success_message }}
+            </p>
+        {% endif %}
+
+        {% if error_message %}
+            <p class="form-error" role="alert">
+                {{ error_message }}
+            </p>
+        {% endif %}
+
+        <!-- TILASTOKORTIT -->
+        <!-- Arvot haetaan tietokannasta admin_dashboard-näkymässä. -->
+        <section
+            class="admin-stats"
+            aria-label="Feedback statistics">
+
+            <!-- KORTTI 1: PALAUTTEIDEN KOKONAISMÄÄRÄ -->
+            <article class="stat-card">
+
+                <div class="stat-icon" aria-hidden="true">
+                    💬
+                </div>
+
+                <p>Total Feedback</p>
+
+                <h2>{{ total_feedback }}</h2>
+
+                <span>Submitted feedback</span>
+
+            </article>
+
+            <!-- KORTTI 2: KESKIARVO -->
+            <article class="stat-card">
+
+                <div class="stat-icon" aria-hidden="true">
+                    ⭐
+                </div>
+
+                <p>Average Rating</p>
+
+                {% if average_grade %}
+                    <h2>{{ average_grade|floatformat:1 }} / 5</h2>
+                {% else %}
+                    <h2>–</h2>
+                {% endif %}
+
+                <span>Average feedback score</span>
+
+            </article>
+
+            <!-- KORTTI 3: AKTIIVISET AIHEET -->
+            <article class="stat-card">
+
+                <div class="stat-icon" aria-hidden="true">
+                    📚
+                </div>
+
+                <p>Active Topics</p>
+
+                <h2>{{ active_topics }}</h2>
+
+                <span>Available feedback topics</span>
+
+            </article>
+
+        </section>
+
+        <!-- YLLÄPITÄJÄN TOIMINNOT -->
+        <section class="admin-section">
+
+            <div class="section-heading">
+                <h2>Quick Actions</h2>
+
+                <p>
+                    Manage topics and explore feedback results.
+                </p>
+            </div>
+
+            <div class="admin-actions-grid">
+
+                <!-- AIHEIDEN HALLINTA -->
+                <article class="admin-action-card">
+
+                    <div class="action-icon" aria-hidden="true">
+                        📁
+                    </div>
+
+                    <h3>Manage Topics</h3>
+
+                    <p>
+                        Add, edit and manage
+                        available feedback topics.
+                    </p>
+
+                    <a
+                        class="topic-button"
+                        href="{% url 'manage_topics' %}">
+                        Manage Topics →
+                    </a>
+
+                </article>
+
+                <!-- PALAUTTEIDEN TULOKSET -->
+                <article class="admin-action-card">
+
+                    <div class="action-icon" aria-hidden="true">
+                        📊
+                    </div>
+
+                    <h3>Feedback Results</h3>
+
+                    <p>
+                        View ratings, comments
+                        and feedback statistics.
+                    </p>
+
+                    <a
+                        class="topic-button"
+                        href="{% url 'results' %}">
+                        View Results →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- VIIMEISIMMÄT PALAUTTEET -->
+        <section class="admin-section">
+
+            <div class="section-heading">
+
+                <h2>Recent Feedback</h2>
+
+                <p>
+                    Latest feedback submitted by users.
+                </p>
+
+            </div>
+
+            <!-- Taulukko sijoitetaan vieritettävään säiliöön mobiilikäyttöä varten. -->
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <caption class="visually-hidden">
+                        Recent Feedback
+                    </caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Topic</th>
+                            <th scope="col">Rating</th>
+                            <th scope="col">Comment</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <!-- Rivit muodostuvat admin_dashboard-näkymän
+                             tietokantakyselystä, joten uusi palaute näkyy
+                             sivulla heti seuraavalla latauksella. -->
+                        {% for item in feedback_items %}
+                            <tr>
+                                <td>{{ item.topic.category.name }} / {{ item.topic.name }}</td>
+                                <td>
+                                    <span class="rating-badge">
+                                        ★ {{ item.grade }}/5
+                                    </span>
+                                </td>
+                                <td>{{ item.comment|default:"–" }}</td>
+                                <td>{{ item.created_at|date:"d.m.Y" }}</td>
+                                <td>
+                                    <!-- Palautteen pysyvä poisto. Vahvistus
+                                         kysytään ennen lähetystä (main.js). -->
+                                    <form
+                                        method="post"
+                                        action="{% url 'admin_dashboard' %}"
+                                        data-confirm="Delete this feedback permanently?">
+
+                                        {% csrf_token %}
+
+                                        <input type="hidden" name="feedback_id" value="{{ item.pk }}">
+                                        <input type="hidden" name="action" value="delete_feedback">
+
+                                        <!-- Otsikko ja title kertovat, että
+                                             poisto on pysyvä; molemmat
+                                             käännetään language.js:ssä. -->
+                                        <button
+                                            type="submit"
+                                            class="topic-delete-btn"
+                                            title="Delete this feedback permanently?"
+                                            aria-label="Delete this feedback permanently?">
+                                            Delete
+                                        </button>
+
+                                    </form>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5">
+                                    No feedback has been submitted yet.
+                                </td>
+                            </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
 </body>
 </html>

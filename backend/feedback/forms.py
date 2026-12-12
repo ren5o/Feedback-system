@@ -2,6 +2,7 @@ from django import forms
 from django.db import transaction
 
 from .models import Feedback, Topic
+from .topics import topic_choices
 
 
 class FeedbackForm(forms.Form):
@@ -35,17 +36,9 @@ class FeedbackForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["topic"].choices = [
-            (str(topic.pk), topic.name)
-            for topic in Topic.objects.filter(
-                is_active=True, category__name="Restaurant Feedback"
-            ).order_by("name")
-        ]
-
-    def topic_details(self):
-        """Return the validated active topic selected by its database id."""
-        return Topic.objects.get(pk=self.cleaned_data["topic"], is_active=True,
-                                 category__name="Restaurant Feedback")
+        # Vaihtoehdot luetaan tietokannasta, joten Manage Topics -sivulla
+        # lisätty tai poistettu aihe näkyy lomakkeessa heti.
+        self.fields["topic"].choices = topic_choices()
 
     @transaction.atomic
     def save(self, user):
@@ -56,7 +49,7 @@ class FeedbackForm(forms.Form):
         account later without changing this form. The feedback author is
         always the user who is logged in when the form is submitted.
         """
-        topic = self.topic_details()
+        topic = Topic.objects.get(slug=self.cleaned_data["topic"])
 
         return Feedback.objects.update_or_create(
             user=user,

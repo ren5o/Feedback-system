@@ -1,0 +1,21 @@
+[Unit]
+Description=Feedback System (Django + gunicorn)
+Documentation=https://github.com/ren5o/Feedback-system
+After=network.target
+
+[Service]
+User=feedback
+Group=feedback
+WorkingDirectory=/opt/feedback-system/backend
+EnvironmentFile=/etc/feedback-system.env
+ExecStart=/opt/feedback-system/.venv/bin/gunicorn feedback_project.wsgi:application \
+    --workers 3 \
+    --bind 127.0.0.1:8000 \
+    --timeout 60 \
+    --access-logfile - \
+    --error-logfile -
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
