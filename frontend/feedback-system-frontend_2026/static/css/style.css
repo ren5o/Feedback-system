@@ -228,6 +228,11 @@ textarea:focus-visible {
     margin-inline: auto;
 }
 
+.wrap-header {
+    width: min(1200px, 95%);
+    margin-inline: auto;
+}
+
 /* 2. YHTEINEN TAUSTA */
 
 .landing {
@@ -335,12 +340,10 @@ textarea:focus-visible {
 .site-header {
     position: relative;
     z-index: 10;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
-
     padding: 24px 0;
 }
 
@@ -355,18 +358,16 @@ textarea:focus-visible {
 .auth-actions {
     display: flex;
     align-items: center;
-    gap: 30px;
+    justify-content: flex-end;
 }
 
 .nav-links a {
     display: inline-flex;
     align-items: center;
-
+    min-width: fit-content;
     min-height: 40px;
-    padding: 8px 2px;
-
+    padding: 8px 10px;
     border-bottom: 3px solid transparent;
-
     font-size: 15px;
     font-weight: 500;
 }
@@ -379,10 +380,11 @@ textarea:focus-visible {
 
 .auth-actions {
     gap: 12px;
+    min-width: fit-content;
 }
 
 .about-site-header {
-    display: block;
+    display: flex;
 }
 
 .about-header-top {
@@ -390,10 +392,6 @@ textarea:focus-visible {
     align-items: center;
     gap: 22px;
     width: 100%;
-}
-
-.about-site-header .brand {
-    margin-left: auto;
 }
 
 .language-switcher {
@@ -413,7 +411,7 @@ textarea:focus-visible {
     border-radius: 9px;
     background: transparent;
     color: inherit;
-    font-size: 23px;
+    font-size: 0.8rem;
     line-height: 1;
     transition: background-color 160ms ease, border-color 160ms ease;
 }
@@ -422,6 +420,22 @@ textarea:focus-visible {
 .language-option[aria-pressed="true"] {
     border-color: var(--glass-border);
     background: var(--glass);
+}
+
+.language-switcher-select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    min-height: 40px;
+    padding: 4px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    font-size: 0.8rem;
+    line-height: 1;
+    transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .language-flag {
@@ -438,12 +452,6 @@ textarea:focus-visible {
     justify-content: flex-end;
     width: 100%;
     margin-top: 8px;
-}
-
-.site-header:not(.about-site-header) {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr) max-content;
-    gap: 8px 20px;
 }
 
 .site-header:not(.about-site-header) > .language-switcher {
@@ -466,7 +474,6 @@ textarea:focus-visible {
 .site-header:not(.about-site-header) > .nav-links {
     grid-column: 1 / -1;
     grid-row: 2;
-    justify-content: flex-end;
     width: 100%;
 }
 
@@ -497,7 +504,7 @@ textarea:focus-visible {
     gap: 12px;
 
     min-height: 46px;
-    min-width: 125px;
+    min-width: fit-content;
 
     padding: 11px 25px;
 
@@ -1794,41 +1801,44 @@ textarea:focus-visible {
 
 /* 16. TABLETTINÄKYMÄ */
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
+
+    .mobile-toggle {
+        display: inline-flex;
+        margin-left: auto;
+    }
 
     .site-header {
         flex-wrap: wrap;
-    }
-
-    .site-header:not(.about-site-header) {
-        grid-template-columns: max-content minmax(0, 1fr);
-    }
-
-    .site-header:not(.about-site-header) > .brand {
-        grid-column: 2;
-        grid-row: 1;
-    }
-
-    .site-header:not(.about-site-header) > .auth-actions {
-        grid-column: 2;
-        grid-row: 2;
-        justify-self: end;
+        height: fit-content;
     }
 
     .nav-links {
-        order: 3;
+        display: none;
         width: 100%;
-        justify-content: center;
+        order: 4;
+        flex-flow: space-evenly nowrap;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
     }
 
-    .site-header:not(.about-site-header) > .nav-links {
-        grid-column: 1 / -1;
-        grid-row: 3;
+    .site-header.menu-open .nav-links,
+    .site-header.menu-open .auth-actions {
+        display: flex;
     }
 
     .auth-actions {
+        order: 2;
         margin-left: auto;
     }
+
+    .language-switcher {
+        order: 3;
+    }
+}
+
+@media (max-width: 1000px) {
 
     .hero {
         min-height: 480px;
@@ -1845,7 +1855,7 @@ textarea:focus-visible {
 
 /* 17. PUHELINNÄKYMÄ */
 
-@media (max-width: 680px) {
+@media (max-width: 700px) {
 
     .wrap {
         width: 92%;
@@ -1872,12 +1882,6 @@ textarea:focus-visible {
     .about-site-header .mobile-toggle {
         grid-column: 2;
         grid-row: 1;
-    }
-
-    .language-switcher {
-        grid-column: 1;
-        grid-row: 1;
-        gap: 1px;
     }
 
     .language-option {
@@ -1927,30 +1931,6 @@ textarea:focus-visible {
 
     .brand {
         font-size: 1.45rem;
-    }
-
-    .mobile-toggle {
-        display: inline-flex;
-        margin-left: auto;
-    }
-
-    .nav-links,
-    .auth-actions {
-        display: none;
-        order: 5;
-
-        width: 100%;
-
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-
-        text-align: center;
-    }
-
-    .site-header.menu-open .nav-links,
-    .site-header.menu-open .auth-actions {
-        display: flex;
     }
 
     .nav-links a {
@@ -2281,7 +2261,7 @@ textarea:focus-visible {
 }
 
 /* Säilyttää responsiivisuuden puhelimilla. */
-@media (max-width: 680px) {
+@media (max-width: 700px) {
     .dashboard-container .topics-grid {
         grid-template-columns: 1fr;
     }
@@ -2445,7 +2425,7 @@ textarea:focus-visible {
     }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 700px) {
 
     /* Tilastot allekkain puhelimella. */
     .results-stats {
@@ -2488,14 +2468,13 @@ textarea:focus-visible {
     margin-left: auto;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 830px) {
     .site-header .auth-actions.has-theme-toggle {
         display: flex;
         flex-direction: row;
         align-items: center;
         justify-content: flex-end;
         width: auto;
-        margin-left: auto;
     }
 
     .site-header:not(.about-site-header) > .auth-actions.has-theme-toggle {
