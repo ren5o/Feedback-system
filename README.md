@@ -2,6 +2,8 @@
 
 HAMKin ravintolapalautesovellus. Varsinainen sovellus on Django-backendissa; `frontend/feedback-system-frontend_2026/` sisältää erillisen staattisen demon.
 
+Käyttäjän ohjeet ovat kohdassa [Sovelluksen käyttö](#sovelluksen-käyttö).
+
 ## Tähän mennessä toteutettu
 
 - Django-backendin etusivu, navigointi ja sivureitit.
@@ -28,6 +30,8 @@ HAMKin ravintolapalautesovellus. Varsinainen sovellus on Django-backendissa; `fr
 - Ylläpidon sivut (`/staff/` ja `/staff/topics/`) vaativat kirjautuneen ylläpitäjän (`is_staff`): kirjautumaton käyttäjä ohjataan kirjautumissivulle `next`-parametrilla, eikä `Admin`-linkki näy tavalliselle käyttäjälle.
 - Django-tarkistus on suoritettu onnistuneesti komennolla `python manage.py check`.
 - Testit on suoritettu onnistuneesti komennolla `python manage.py test feedback`.
+- Sovellus on julkaisukelpoinen: Azure-virtuaalikoneella sitä ajaa gunicorn ja julkisena välityspalvelimena toimii nginx. WhiteNoise tarjoilee staattiset tiedostot suoraan sovelluksesta.
+- Julkisessa osoitteessa ympäristömuuttujat (`DJANGO_DEBUG`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_SECURE_COOKIES`) korvaavat kehityksen oletukset. Arvot asetetaan palvelimella, eikä salaisuuksia ole repossa.
 
 ## Rakenne ja teknologiat
 
@@ -44,6 +48,9 @@ HAMKin ravintolapalautesovellus. Varsinainen sovellus on Django-backendissa; `fr
 - `backend/feedback/forms.py` – palautelomakkeen validointi ja tallennus.
 - `backend/feedback/templates/feedback/` – Djangon HTML-templatet.
 - `backend/feedback/static/` – CSS- ja JavaScript-tiedostot.
+- `backend/requirements.txt` – Django ja WhiteNoise (staattisten tiedostojen tarjoilu tuotannossa).
+- `backend/requirements-deploy.txt` – tuotannon lisäriippuvuus: gunicorn WSGI-palvelin.
+- `deploy/` – Azure-julkaisun apurit: `setup-azure-vm.sh`, `feedback.service` (systemd) ja `nginx-feedback.conf` (nginx).
 - `frontend/feedback-system-frontend_2026/` – erillinen staattinen frontend-versio ja käyttöliittymän demot; demon etusivu avautuu tiedostosta `index.html`.
 
 ## Paikallinen käyttöönotto
@@ -78,6 +85,35 @@ Avaa selaimessa `http://127.0.0.1:8000/`.
 
 `seed_restaurants` luo tarvittaessa viisi alkuperäistä ravintolaa eikä poista tai ylikirjoita olemassa olevia aiheita. Ylläpitäjä luodaan Django-komennolla `createsuperuser`; Django Admin on osoitteessa `/admin/`. SQLite-tietokantaa (`backend/db.sqlite3`) ei toimiteta versionhallinnassa, joten tietokanta syntyy komennolla `python manage.py migrate`.
 
+## Sovelluksen käyttö
+
+Julkaisun jälkeen sovellus on käytössä osoitteessa
+<https://hamk-feedback-2026.spaincentral.cloudapp.azure.com/>. Asennusta ei
+tarvitse tehdä – riittää, että avaat osoitteen selaimessa. Demo-kone on
+käynnissä testijakson ajan.
+
+1. **Rekisteröidy** etusivun `Register`-linkistä: valitse käyttäjätunnus,
+   sähköposti ja salasana.
+2. **Kirjaudu sisään** `Log In` -linkistä. Kirjautuneelle käyttäjälle valikko
+   näyttää `Log Out` -painikkeen ja ylläpitäjälle myös `Admin`-linkin.
+3. **Valitse ravintola** dashboardilta (`/dashboard/`). Sivulla on kortti
+   jokaisesta aktiivisesta ravintolasta, joista palautetta voi antaa.
+4. **Anna palaute** lomakkeella (`/feedback/`): aihe eli ravintola, arvosana
+   1–5, positiivinen palaute, negatiivinen palaute ja kehitysehdotukset.
+   Onnistunut lähetys vahvistetaan ilmoituksella, jossa on painikkeet
+   tuloksiin ja uuden palautteen antamiseen. Uusi palaute samasta ravintolasta
+   päivittää aiemman palautteen.
+5. **Katso tulokset** `Results`-sivulta (`/results/`): keskiarvo,
+   arvosanajakauma ja uusimmat kommentit. Sivu on julkinen, joten sen voi
+   avata ilman kirjautumista.
+6. **Ylläpitäjänä** (`is_staff`) näet `Admin`-valikon: `/staff/` (tilastot ja
+   palautteiden poisto) ja `/staff/topics/` (ravintolan lisääminen, poisto
+   käytöstä ja pysyvä poistaminen). Django Admin on osoitteessa `/admin/`.
+
+Palautteen lähettäminen edellyttää kirjautumista. Kielivalinnan
+(lippupainikkeet) ja vaalean/tumman teeman vaihto löytyvät sivujen
+otsakkeesta, ja valittu kieli sekä teema säilyvät selaimessa sivulta toiselle.
+
 ## Keskeiset reitit
 
 - `/` – etusivu
@@ -93,19 +129,6 @@ Avaa selaimessa `http://127.0.0.1:8000/`.
 Palautteen lähetys edellyttää kirjautumista. Kirjautumaton käyttäjä ohjataan kirjautumissivulle, ja onnistuneen kirjautumisen jälkeen takaisin palautelomakkeeseen (`next`-parametri).
 
 Ylläpidon sivut (`/staff/` ja `/staff/topics/`) edellyttävät `is_staff`-oikeutta. Tulossivu (`/results/`) on tarkoituksella julkinen.
-
-## Asetukset tuotantoon
-
-Aseta ympäristömuuttujat ennen käynnistystä:
-
-- `DJANGO_SECRET_KEY`: satunnainen salainen avain.
-- `DJANGO_DEBUG=false`
-- `DJANGO_ALLOWED_HOSTS`: pilkuilla erotettu hostlista.
-- `DJANGO_CSRF_TRUSTED_ORIGINS`: tarvittaessa pilkuilla erotellut `https://`-alkuiset origin-osoitteet.
-- `DJANGO_SECURE_SSL_REDIRECT=true` HTTPS-palvelimen takana.
-- `FEEDBACK_DB_PATH`: vaihtoehtoinen polku SQLite-tietokannalle.
-
-Paikallisesti kehitystila käynnistyy oletusarvoisesti ilman ympäristömuuttujia. Tuotannossa käytä HTTPS:ää, aseta salaiset avaimet palvelimen ympäristöön ja suorita `python manage.py collectstatic`.
 
 ## Testit
 

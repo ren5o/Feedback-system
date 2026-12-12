@@ -88,6 +88,10 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': os.getenv('FEEDBACK_DB_PATH', BASE_DIR / 'db.sqlite3'),
+        # Tuotannossa sovellus ajetaan usealla työprosessilla, jolloin SQLite voi
+        # lukittua hetkeksi samanaikaisen kirjoituksen aikana. Odotusaika estää
+        # tavallisessa käytössä "database is locked" -virheet.
+        'OPTIONS': {'timeout': 20},
     }
 }
 
@@ -128,12 +132,44 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# WhiteNoise tarjoilee staattiset tiedostot suoraan WSGI-sovelluksesta, joten
+# nginxille ei tarvita erillistä static-määritystä. `collectstatic` täyttää
+# STATIC_ROOTin tuotannossa.
+STATIC_ROOT.mkdir(parents=True, exist_ok=True)
+
+MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+
+# CompressedStaticFilesStorage pakkaa CSS- ja JS-tiedostot (gzip) eikä vaadi
+# hashattua manifestia, joten myös `runserver` toimii ilman collectstatic-vaihetta.
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
+    },
+}
+
 CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if origin.strip()]
-SECURE_SSL_REDIRECT = os.getenv(
-    'DJANGO_SECURE_SSL_REDIRECT', str(not DEBUG)
-).lower() in ('1', 'true', 'yes')
-SESSION_COOKIE_SECURE = not DEBUG
-CSRF_COOKIE_SECURE = not DEBUG
+
+# Tuotannossa sovellus on nginx-välityspalvelimen takana Azure-virtuaalikoneella,
+# joten alkuperäinen protokolla luetaan X-Forwarded-Proto-otsakkeesta.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# Evästeet merkitään oletuksena Secure-tunnuksella heti, kun DEBUG on pois
+# päältä. Pelkän HTTP-osoitteen demoasennuksessa (esim. Azure-VM:n julkinen IP
+# ennen HTTPS:ää) selain ei tallenna Secure-evästeitä, jolloin kirjautuminen
+# epäonnistuisi. Siksi tunnuksen voi kytkeä erikseen pois muuttujalla
+# DJANGO_SECURE_COOKIES=false (ks. README). Djangon SECURE_SSL_REDIRECT-
+# ohjausta ei käytetä, koska HTTPS-ohjaus tehdään nginxissä.
+_secure_cookies = os.getenv('DJANGO_SECURE_COOKIES')
+if _secure_cookies is None:
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = not DEBUG
+else:
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = (
+        _secure_cookies.strip().lower() in ('1', 'true', 'yes')
+    )
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
