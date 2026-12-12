@@ -378,64 +378,151 @@ textarea:focus-visible {
     border-bottom-color: var(--orange);
 }
 
+/* Ylläpitolinkit näytetään vain admin-roolissa. main.js lisää bodyyn
+   .is-admin-luokan, kun demo-rooli on admin. */
+body:not(.is-admin) [data-admin-only] {
+    display: none !important;
+}
+
 .auth-actions {
     gap: 12px;
     min-width: fit-content;
 }
 
-.about-site-header {
-    display: flex;
-}
-
-.about-header-top {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    width: 100%;
-}
-
 .language-switcher {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 5px;
 }
 
-.language-option {
+/* Valittu kieli: lippu, kielen nimi ja chevron. */
+.language-current {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-width: 38px;
+    gap: 8px;
     min-height: 40px;
-    padding: 4px;
+    padding: 6px 10px;
     border: 1px solid transparent;
-    border-radius: 9px;
+    border-radius: 12px;
     background: transparent;
     color: inherit;
-    font-size: 0.8rem;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
     line-height: 1;
+    cursor: pointer;
     transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.language-option:hover,
-.language-option[aria-pressed="true"] {
+.language-current:hover,
+.language-current[aria-expanded="true"] {
     border-color: var(--glass-border);
     background: var(--glass);
 }
 
-.language-switcher-select {
+.language-current:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.language-current-flag {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-width: 38px;
+}
+
+.language-current .language-flag {
+    width: 22px;
+    height: 15px;
+}
+
+.language-current-name {
+    white-space: nowrap;
+}
+
+.language-chevron {
+    width: 8px;
+    height: 8px;
+    margin-left: 2px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 160ms ease;
+}
+
+.language-current[aria-expanded="true"] .language-chevron {
+    transform: translateY(1px) rotate(-135deg);
+}
+
+/* Avattava kielilista: jokaisen kielen edessä on lippu. */
+.language-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 190px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border: 1px solid var(--field-border);
+    border-radius: 14px;
+    background: var(--field-option-bg);
+    color: var(--field-text);
+    box-shadow: var(--card-shadow);
+}
+
+.language-menu-item {
+    display: block;
+}
+
+.language-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
     min-height: 40px;
-    padding: 4px;
+    padding: 8px 10px;
     border: 1px solid transparent;
-    border-radius: 9px;
+    border-radius: 10px;
     background: transparent;
     color: inherit;
-    font-size: 0.8rem;
-    line-height: 1;
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
     transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.language-option:hover {
+    border-color: var(--field-border);
+    background: var(--field-bg);
+}
+
+/* Näppäimistön fokus näkyy listan sisällä selvästi mutta ei vuoda reunojen yli. */
+.language-option:focus-visible {
+    border-color: var(--field-border);
+    background: var(--field-bg);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+}
+
+.language-option.is-active {
+    border-color: var(--orange);
+    background: rgba(255, 146, 47, 0.16);
+}
+
+.language-option.is-active::after {
+    content: "✓";
+    margin-left: auto;
+    color: var(--orange);
+    font-size: 0.9rem;
+}
+
+.language-option-name {
+    white-space: nowrap;
 }
 
 .language-flag {
@@ -446,35 +533,6 @@ textarea:focus-visible {
     border-radius: 3px;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 1px 2px rgba(15, 23, 42, 0.25);
     pointer-events: none;
-}
-
-.about-site-header .nav-links {
-    justify-content: flex-end;
-    width: 100%;
-    margin-top: 8px;
-}
-
-.site-header:not(.about-site-header) > .language-switcher {
-    grid-column: 1;
-    grid-row: 1;
-}
-
-.site-header:not(.about-site-header) > .brand {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-}
-
-.site-header:not(.about-site-header) > .auth-actions {
-    grid-column: 3;
-    grid-row: 1;
-    margin-left: 0;
-}
-
-.site-header:not(.about-site-header) > .nav-links {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    width: 100%;
 }
 
 .mobile-toggle {
@@ -807,6 +865,16 @@ textarea:focus-visible {
 
 .register-link a:hover {
     text-decoration: underline;
+}
+
+/* Demo-kirjautumisen ohje. Kertoo, millä tunnuksilla ylläpitäjän
+   näkymän saa auki, koska staattisessa demossa ei ole oikeaa backendia. */
+.login-demo-hint {
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
 }
 
 .form-error {
@@ -1657,36 +1725,9 @@ textarea:focus-visible {
 
 /* 15. ABOUT – LYHYT JA KOMPAKTI VERSIO */
 
-.about-container {
-    width: min(1050px, 90%);
-    margin-inline: auto;
-
-    padding-top: 25px;
-    padding-bottom: 45px;
-}
-
-.about-header {
-    max-width: 780px;
-    margin: 0 auto 30px;
-
-    text-align: center;
-}
-
-.about-header h1 {
-    margin: 8px 0 14px;
-
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2.3rem, 4vw, 3.4rem);
-    line-height: 1.15;
-}
-
-.about-header p {
-    margin: 0;
-
-    color: var(--muted);
-    font-size: 17px;
-    line-height: 1.6;
-}
+/* Sivun säiliö ja otsikkoalue tulevat muiden sivujen luokista
+   (.dashboard-container, .dashboard-header), joten About skaalautuu
+   samalla tavalla kuin muutkin sivut. */
 
 .about-card {
     padding: 26px 30px;
@@ -1817,7 +1858,10 @@ textarea:focus-visible {
         display: none;
         width: 100%;
         order: 4;
-        flex-flow: space-evenly nowrap;
+        /* Rivittyy tarvittaessa kahdelle riville, jotta kaikki linkit
+           (myös ylläpidon linkit) mahtuvat kapeallekin näytölle. */
+        flex-flow: row wrap;
+        justify-content: center;
         align-items: center;
         gap: 8px;
         text-align: center;
@@ -1867,66 +1911,14 @@ textarea:focus-visible {
         padding: 18px 0;
     }
 
-    .about-header-top {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 8px 12px;
-    }
-
-    .about-site-header .brand {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        margin: 0;
-    }
-
-    .about-site-header .mobile-toggle {
-        grid-column: 2;
-        grid-row: 1;
+    .language-current {
+        min-height: 44px;
+        padding: 8px 10px;
     }
 
     .language-option {
-        min-width: 36px;
         min-height: 44px;
-        font-size: 21px;
-    }
-
-    .site-header .language-option {
-        min-width: 36px;
-        min-height: 44px;
-    }
-
-    .about-site-header .nav-links {
-        margin-top: 0;
-    }
-
-    .site-header:not(.about-site-header) {
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 8px 12px;
-    }
-
-    .site-header:not(.about-site-header) > .language-switcher {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .site-header:not(.about-site-header) > .brand {
-        grid-column: 1 / -1;
-        grid-row: 2;
-    }
-
-    .site-header:not(.about-site-header) > .mobile-toggle {
-        grid-column: 2;
-        grid-row: 1;
-    }
-
-    .site-header:not(.about-site-header) > .nav-links {
-        grid-column: 1 / -1;
-        grid-row: 3;
-    }
-
-    .site-header:not(.about-site-header) > .auth-actions {
-        grid-column: 1 / -1;
-        grid-row: 4;
+        font-size: 1rem;
     }
 
     .brand {
@@ -1938,8 +1930,12 @@ textarea:focus-visible {
         padding: 12px;
     }
 
+    /* Painikkeet pysyvät oman levyisinään myös puhelimella, jotta yksi
+       painike ei veny koko rivin levyiseksi. */
     .auth-actions .btn {
-        width: 100%;
+        width: auto;
+        min-width: 125px;
+        max-width: 100%;
     }
 
     /* Etusivu. */
@@ -2140,15 +2136,6 @@ textarea:focus-visible {
     }
 
     /* About. */
-
-    .about-container {
-        padding-top: 18px;
-        padding-bottom: 45px;
-    }
-
-    .about-header h1 {
-        font-size: 32px;
-    }
 
     .about-card {
         padding: 22px 20px;
@@ -2464,10 +2451,6 @@ textarea:focus-visible {
     background: var(--toggle-hover);
 }
 
-.about-site-header .auth-actions {
-    margin-left: auto;
-}
-
 @media (max-width: 830px) {
     .site-header .auth-actions.has-theme-toggle {
         display: flex;
@@ -2477,19 +2460,36 @@ textarea:focus-visible {
         width: auto;
     }
 
-    .site-header:not(.about-site-header) > .auth-actions.has-theme-toggle {
-        grid-column: 1 / -1;
-        grid-row: 4;
-        justify-self: end;
-    }
-
     .site-header .auth-actions.has-theme-toggle > .btn {
         display: none;
     }
 
-    .about-site-header .auth-actions.has-theme-toggle {
-        grid-column: 1 / -1;
-        grid-row: 3;
+    /* Avatussa mobiilivalikossa teemavalitsin ja kirjautumispainikkeet
+       muodostavat keskelle tasatun rivin. Painikkeet pitävät oman
+       leveytensä, jotta yksi painike ei veny koko rivin levyiseksi. */
+    .site-header.menu-open .auth-actions.has-theme-toggle {
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-left: 0;
+    }
+
+    .site-header.menu-open .auth-actions.has-theme-toggle > .btn {
+        display: inline-flex;
+        flex: 0 1 auto;
+        width: auto;
+        min-width: 125px;
+        max-width: 100%;
+    }
+
+    /* Kielivalitsin keskitetään omalle rivilleen, jotta avattu valikko
+       näyttää tasapainoiselta eikä jää yksin oikeaan laitaan. */
+    .site-header.menu-open .language-switcher {
+        flex-basis: 100%;
+        justify-content: center;
+        margin-left: 0;
     }
 }
 

@@ -35,14 +35,8 @@
              mobiilivalikon painike, navigaatio ja kirjautumispainikkeet. -->
         <header class="site-header wrap">
 
-            <div class="language-switcher" role="group" aria-label="Choose language" data-i18n-aria="chooseLanguage">
-                <button type="button" class="language-option" data-language="en" lang="en" aria-label="English" aria-pressed="true" title="English"><span class="language-flag" aria-hidden="true"></span></button>
-                <button type="button" class="language-option" data-language="fi" lang="fi" aria-label="Suomi" aria-pressed="false" title="Suomi"><span class="language-flag" aria-hidden="true"></span></button>
-                <button type="button" class="language-option" data-language="sv" lang="sv" aria-label="Svenska" aria-pressed="false" title="Svenska"><span class="language-flag" aria-hidden="true"></span></button>
-                <button type="button" class="language-option" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="false" title="Русский"><span class="language-flag" aria-hidden="true"></span></button>
-                <button type="button" class="language-option" data-language="de" lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch"><span class="language-flag" aria-hidden="true"></span></button>
-                <button type="button" class="language-option" data-language="cs" lang="cs" aria-label="Čeština" aria-pressed="false" title="Čeština"><span class="language-flag" aria-hidden="true"></span></button>
-            </div>
+            <!-- Kielivalitsin rakennetaan language.js:ssä samalla tavalla kuin
+                 muillakin sivuilla, jotta ylätunnisteen rakenne pysyy samana. -->
 
             <a class="brand" href="{% url 'home' %}">Feedback System</a>
 
@@ -55,6 +49,21 @@
                 aria-controls="about-navigation">
                 ☰
             </button>
+
+            <nav
+                class="nav-links"
+                id="about-navigation"
+                aria-label="Main navigation"
+                data-i18n-aria="mainNavigation">
+                <a href="{% url 'home' %}" data-i18n="home">Home</a>
+                <a href="{% url 'about' %}" class="active" aria-current="page" data-i18n="about">About</a>
+                <a href="{% url 'dashboard' %}" data-i18n="feedback">Feedback</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'admin_dashboard' %}" data-i18n="admin">Admin</a>
+                    <a href="{% url 'manage_topics' %}">Manage Topics</a>
+                {% endif %}
+                <a href="{% url 'results' %}" data-i18n="results">Results</a>
+            </nav>
 
             <!-- Kirjautumis-, rekisteröitymis- ja teemapainikkeet. -->
             <div class="auth-actions">
@@ -80,18 +89,6 @@
                 {% endif %}
 
             </div>
-
-            <nav
-                class="nav-links"
-                id="about-navigation"
-                aria-label="Main navigation"
-                data-i18n-aria="mainNavigation">
-                <a href="{% url 'home' %}" data-i18n="home">Home</a>
-                <a href="{% url 'about' %}" class="active" aria-current="page" data-i18n="about">About</a>
-                <a href="{% url 'dashboard' %}" data-i18n="feedback">Feedback</a>
-                {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}" data-i18n="admin">Admin</a>{% endif %}
-                <a href="{% url 'results' %}" data-i18n="results">Results</a>
-            </nav>
 
         </header>
 

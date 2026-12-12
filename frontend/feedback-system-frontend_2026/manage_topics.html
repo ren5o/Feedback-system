@@ -20,7 +20,7 @@
     <script src="static/js/language.js" defer></script>
 </head>
 
-<body>
+<body data-admin-page="true">
 
     <!-- SIVUSTON PÄÄSÄILIÖ -->
     <div class="landing">
@@ -59,12 +59,13 @@
 
                 <a href="dashboard.html">Feedback</a>
 
-                <a href="admin.html">Admin</a>
+                <a href="admin.html" data-admin-only>Admin</a>
 
                 <a
                     href="manage_topics.html"
                     class="active"
-                    aria-current="page">
+                    aria-current="page"
+                    data-admin-only>
                     Manage Topics
                 </a>
 
@@ -74,15 +75,8 @@
 
             </nav>
 
-            <!-- Uloskirjautumisen esikatselulinkki. -->
-            <!-- Varsinainen uloskirjautuminen toteutetaan Flaskissa. -->
-            <div class="auth-actions">
-
-                <a class="btn btn-outline" href="login.html">
-                    Log Out
-                </a>
-
-            </div>
+            <!-- Kirjautumispainikkeet piirtää main.js roolin mukaan. -->
+            <div class="auth-actions"></div>
 
         </header>
 

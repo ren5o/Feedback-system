@@ -34,12 +34,14 @@
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="dashboard.html" class="active" aria-current="page">Feedback</a>
-                <a href="admin.html">Admin</a>
+                <a href="admin.html" data-admin-only>Admin</a>
+                <a href="manage_topics.html" data-admin-only>Manage Topics</a>
+                <a href="feedback_results.html">Results</a>
             </nav>
 
-            <div class="auth-actions">
-                <a href="index.html" class="btn btn-outline">Log Out</a>
-            </div>
+            <!-- Kirjautumispainikkeet piirtää main.js roolin mukaan, joten
+                 kirjautumaton näkee Log In- ja Register-linkit. -->
+            <div class="auth-actions"></div>
         </header>
 
         <main class="feedback-container">

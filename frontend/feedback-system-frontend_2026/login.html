@@ -52,7 +52,11 @@
 
             <a href="dashboard.html">Feedback</a>
 
-            <a href="admin.html">Admin</a>
+            <a href="admin.html" data-admin-only>Admin</a>
+
+            <a href="manage_topics.html" data-admin-only>Manage Topics</a>
+
+            <a href="feedback_results.html">Results</a>
 
         </nav>
         <div class="auth-actions"></div>
@@ -72,7 +76,7 @@
 
             <!-- KIRJAUTUMISLOMAKE -->
             <!-- Käyttäjä voi syöttää käyttäjänimen ja salasanan. -->
-            <!-- Varsinainen kirjautuminen toteutetaan myöhemmin Flask-backendissä. -->
+            <!-- Staattisessa demossa admin/admin avaa ylläpitäjän näkymän. -->
             <form id="login-form">
 
                 <!-- KÄYTTÄJÄNIMIKENTTÄ -->
@@ -112,13 +116,23 @@
                     >
                 </div>
 
+                <!-- Virheilmoitus esimerkiksi silloin, kun tavallinen
+                     käyttäjä yrittää avata ylläpitosivun. -->
+                <p id="login-error" class="form-error" role="alert"></p>
+
                 <!-- KIRJAUTUMISPAINIKE -->
-                <!-- Lähettää lomakkeen, kun backend-toiminnallisuus on yhdistetty. -->
+                <!-- Tarkistaa demo-roolin ja ohjaa seuraavalle sivulle. -->
                 <button type="submit" class="login-submit">
                     Log In
                 </button>
 
             </form>
+
+            <!-- Demo-ohje: ylläpitäjän rooli saadaan admin-tunnuksella. -->
+            <p class="login-demo-hint">
+                Demo: log in with <strong>admin</strong> / <strong>admin</strong>
+                to see the administration pages.
+            </p>
 
             <!-- REKISTERÖITYMISLINKKI -->
             <!-- Ohjaa uuden käyttäjän rekisteröitymissivulle. -->

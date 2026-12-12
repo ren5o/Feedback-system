@@ -1,11 +1,279 @@
-const toggle = document.querySelector('.mobile-toggle');
-const header = document.querySelector('.site-header');
-if (toggle && header) {
+// ==================================================
+// DEMO-ROOLI JA YLLÄPITONÄKYMIEN SUOJAUS
+// ==================================================
+
+// Staattisessa demossa ei ole palvelinpuolen kirjautumista, joten rooli
+// tallennetaan selaimeen. Varsinaisessa Django-sovelluksessa oikeudet
+// tarkistetaan aina palvelimella (user.is_staff).
+(function () {
+    const roleStorageKey = "feedback-system-demo-role";
+    const adminPages = ["admin.html", "manage_topics.html"];
+    const isFileProtocol = window.location.protocol === "file:";
+
+    // localStorage ei ole käytettävissä esimerkiksi silloin, kun demo
+    // avataan suoraan tiedostona. Silloin rooli kuljetetaan URL-parametrissa.
+    let roleStorageAvailable = true;
+
+    // Lukee tallennetun roolin. Tuntematon arvo tarkoittaa kirjautumatonta.
+    function readRole() {
+        try {
+            const role = localStorage.getItem(roleStorageKey);
+            return role === "admin" || role === "user" ? role : "guest";
+        } catch (error) {
+            roleStorageAvailable = false;
+            console.error("Roolin lukeminen epäonnistui:", error);
+            return "guest";
+        }
+    }
+
+    // Tallentaa roolin. Palauttaa false, jos selain estää tallennuksen.
+    function saveRole(role) {
+        try {
+            if (role === "guest") {
+                localStorage.removeItem(roleStorageKey);
+            } else {
+                localStorage.setItem(roleStorageKey, role);
+            }
+            return true;
+        } catch (error) {
+            roleStorageAvailable = false;
+            console.error("Roolin tallentaminen epäonnistui:", error);
+            return false;
+        }
+    }
+
+    // Palauttaa nykyisen sivun tiedostonimen, esimerkiksi "admin.html".
+    function getCurrentPage() {
+        return window.location.pathname.split("/").pop() || "index.html";
+    }
+
+    // Sallii vain saman kansion HTML-sivut, jotta next-parametria ei voi
+    // käyttää ohjaamaan käyttäjää ulkopuoliselle sivustolle. Kirjautumis-
+    // ja rekisteröitymissivut ohitetaan, jotta next ei aiheuta silmukkaa.
+    function getSafeNextPage(value) {
+        const page = (value || "").toLowerCase();
+
+        if (!/^[a-z0-9_-]+\.html$/.test(page)) {
+            return "dashboard.html";
+        }
+
+        return page === "login.html" || page === "register.html"
+            ? "dashboard.html"
+            : page;
+    }
+
+    // Lisää roolin sivun osoitteeseen. Tämä pitää kirjautumisen toimivana
+    // myös silloin, kun localStorage ei säily sivujen välillä.
+    function addRoleToPage(page, currentRole) {
+        if (currentRole !== "admin" && currentRole !== "user") {
+            return page;
+        }
+        const separator = page.includes("?") ? "&" : "?";
+        return `${page}${separator}role=${encodeURIComponent(currentRole)}`;
+    }
+
+    // Välittää roolin eteenpäin paikallisissa linkeissä, jos selaimeen
+    // tallentaminen ei ole käytettävissä.
+    function addRoleToLocalLinks(currentRole) {
+        if (currentRole === "guest") {
+            return;
+        }
+        if (!isFileProtocol && roleStorageAvailable) {
+            return;
+        }
+
+        document.querySelectorAll("a[href]").forEach(function (link) {
+            if (link.hasAttribute("data-logout") || link.closest(".auth-actions")) {
+                return;
+            }
+
+            const href = link.getAttribute("href");
+            if (!href || !/^[^?#]+\.html(?:[?#].*)?$/i.test(href)) {
+                return;
+            }
+            if (/[?&]role=/.test(href)) {
+                return;
+            }
+
+            const [pathAndQuery, hash = ""] = href.split("#");
+            const separator = pathAndQuery.includes("?") ? "&" : "?";
+            const nextHref = `${pathAndQuery}${separator}role=${encodeURIComponent(currentRole)}`;
+            link.setAttribute("href", `${nextHref}${hash ? `#${hash}` : ""}`);
+        });
+    }
+
+    // Piirtää ylätunnisteen kirjautumispainikkeet sivuille, joilla ei ole
+    // omia painikkeita (esimerkiksi About). Näin ylätunniste näyttää samalta
+    // kuin muilla sivuilla: kirjautumaton näkee Log In- ja Register-linkit
+    // ja kirjautunut käyttäjä Log Out -painikkeen. Kirjautumis- ja
+    // rekisteröitymissivuilla painikkeita ei lisätä, koska ne ohjaisivat
+    // samalle sivulle.
+    function renderHeaderAuthActions(currentRole) {
+        const actions = document.querySelector(".site-header .auth-actions");
+        const currentPage = getCurrentPage();
+
+        if (!actions) {
+            return;
+        }
+        if (currentPage === "login.html" || currentPage === "register.html") {
+            return;
+        }
+
+        // Sivuilla, joilla on jo omat painikkeet, ei muuteta mitään.
+        if (actions.querySelector(".btn")) {
+            return;
+        }
+
+        if (currentRole === "guest") {
+            const loginLink = document.createElement("a");
+            loginLink.href = "login.html";
+            loginLink.className = "btn btn-outline";
+            loginLink.textContent = "Log In";
+
+            const registerLink = document.createElement("a");
+            registerLink.href = "register.html";
+            registerLink.className = "btn btn-light";
+            registerLink.textContent = "Register";
+
+            actions.append(loginLink, registerLink);
+            return;
+        }
+
+        const logoutLink = document.createElement("a");
+        logoutLink.href = "index.html";
+        logoutLink.className = "btn btn-outline";
+        logoutLink.textContent = "Log Out";
+        // data-logout saa main.js:n uloskirjautumiskäsittelijän.
+        logoutLink.dataset.logout = "";
+
+        actions.appendChild(logoutLink);
+    }
+
+    // ?role=admin tai ?role=user mahdollistaa demo-roolin vaihtamisen
+    // ilman kirjautumislomaketta.
+    const query = new URLSearchParams(window.location.search);
+    const requestedRole = query.get("role");
+    let role;
+
+    if (requestedRole === "admin" || requestedRole === "user") {
+        saveRole(requestedRole);
+        // URL-parametri on tässä ensisijainen, jotta rooli toimii myös
+        // silloin, kun localStorage ei ole käytettävissä.
+        role = requestedRole;
+    } else if (isFileProtocol) {
+        // Tiedostona avatessa selaimen tallennus voi olla tiedostokohtainen,
+        // joten vanhaa roolia ei käytetä. Rooli kulkee linkkien mukana.
+        role = "guest";
+    } else {
+        role = readRole();
+    }
+
+    const isAdmin = role === "admin";
+
+    // CSS piilottaa [data-admin-only]-linkit, kun body ei ole .is-admin.
+    document.body.classList.toggle("is-admin", isAdmin);
+
+    // Ylläpitosivut vaativat demo-roolin. Oikeassa Django-sovelluksessa
+    // saman tarkistuksen tekee palvelin (is_staff).
+    if (document.body.dataset.adminPage === "true" && !isAdmin) {
+        const nextPage = encodeURIComponent(getCurrentPage());
+        window.location.replace(`login.html?next=${nextPage}`);
+        return;
+    }
+
+    // Ylätunnisteen painikkeet piirretään vasta tässä, jotta demo-rooli on
+    // varmasti selvitetty (esimerkiksi ?role=admin tai localStorage).
+    renderHeaderAuthActions(role);
+
+    const loginForm = document.getElementById("login-form");
+
+    if (loginForm) {
+        const loginError = document.getElementById("login-error");
+
+        loginForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (loginError) {
+                loginError.textContent = "";
+            }
+
+            const usernameInput = document.getElementById("username");
+            const passwordInput = document.getElementById("password");
+
+            if (!usernameInput || !passwordInput) {
+                return;
+            }
+
+            const username = usernameInput.value;
+            const wantsAdmin = username.trim().toLowerCase() === "admin";
+
+            // Demo: admin-tunnuksella saa ylläpitäjän roolin riippumatta
+            // salasanasta, koska demossa ei ole palvelinpuolen tarkistusta.
+            // Muut tunnukset saavat tavallisen käyttäjäroolin.
+            const isAdminLogin = wantsAdmin;
+            const nextRole = isAdminLogin ? "admin" : "user";
+
+            // Ylläpitäjä ohjataan oletuksena ylläpitäjän koontinäytölle.
+            const requestedNext = query.get("next");
+            const nextPage = requestedNext
+                ? getSafeNextPage(requestedNext)
+                : nextRole === "admin" ? "admin.html" : "dashboard.html";
+
+            // Tavallista käyttäjää ei päästetä ylläpitosivulle. Roolia ei
+            // tallenneta, jotta käyttäjä ei jää kirjautuneeksi kesken
+            // epäonnistuneen siirtymän.
+            if (adminPages.includes(nextPage) && nextRole !== "admin") {
+                if (loginError) {
+                    loginError.textContent =
+                        "Administration pages require an admin account. " +
+                        "Log in with the username admin.";
+                }
+                return;
+            }
+
+            const roleSaved = saveRole(nextRole);
+
+            // Jos rooli ei tallentunut selaimeen, se varmistetaan vielä
+            // seuraavan sivun URL-parametrilla.
+            window.location.href = roleSaved && !isFileProtocol
+                ? nextPage
+                : addRoleToPage(nextPage, nextRole);
+        });
+    }
+
+    // Uloskirjautuminen tyhjentää demo-roolin, jolloin ylläpitolinkit
+    // piilotetaan ja ylläpitosivut sulkeutuvat.
+    document.querySelectorAll("a[data-logout]").forEach(function (link) {
+        link.addEventListener("click", function () {
+            saveRole("guest");
+            document.body.classList.remove("is-admin");
+        });
+    });
+
+    // language.js lisää osan linkeistä vasta tämän jälkeen, joten rooli
+    // välitetään linkkeihin vasta DOM:n valmistuttua.
+    if (document.readyState === "complete") {
+        addRoleToLocalLinks(role);
+    } else {
+        window.addEventListener("DOMContentLoaded", function () {
+            addRoleToLocalLinks(role);
+        });
+    }
+})();
+
+(function () {
+  const toggle = document.querySelector('.mobile-toggle');
+  const header = document.querySelector('.site-header');
+
+  if (!toggle || !header) {
+    return;
+  }
+
   toggle.addEventListener('click', () => {
     const expanded = header.classList.toggle('menu-open');
     toggle.setAttribute('aria-expanded', String(expanded));
   });
-}
+})();
 // REKISTERÖITYMISLOMAKKEEN TARKISTUS
 // Varmistaa, että salasana ja salasanan vahvistus vastaavat toisiaan.
 

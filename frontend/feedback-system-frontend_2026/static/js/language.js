@@ -263,6 +263,19 @@
             </svg>`
     };
 
+    let flagInstanceCount = 0;
+
+    // Sama lippu voi esiintyä sivulla useita kertoja (valitsin ja lista),
+    // joten clipPath-tunniste tehdään jokaiselle esiintymälle yksilölliseksi.
+    function getLanguageFlagMarkup(code) {
+        const markup = languageFlags[code] || "";
+        if (!markup.includes("language-flag-en-clip")) {
+            return markup;
+        }
+        const uniqueId = `language-flag-en-clip-${flagInstanceCount++}`;
+        return markup.split("language-flag-en-clip").join(uniqueId);
+    }
+
     const languageIndexes = { fi: 1, sv: 2, ru: 3, de: 4, cs: 5 };
     const textTranslations = {};
 
@@ -491,71 +504,22 @@
         ["Send updates more often.", "Lähetä päivityksiä useammin.", "Skicka uppdateringar oftare.", "Отправлять обновления чаще.", "Häufiger Updates senden.", "Posílat aktualizace častěji."]
     ]);
 
+    let languageTrigger = null;
+    let languageMenu = null;
+
     function ensureLanguageControls() {
         const header = document.querySelector(".site-header");
         if (!header) {
             return [];
         }
 
-        let switcher = header.querySelector(".language-switcher");
-        if (!switcher) {
-            switcher = document.createElement("div");
-            switcher.className = "language-switcher";
-            switcher.setAttribute("role", "group");
-            header.insertBefore(switcher, header.lastChild);
-        }
-
-        if (!switcher.hasAttribute("data-i18n-aria")) {
-            switcher.dataset.i18nAria = "chooseLanguage";
-        }
-
-        let langSelect = header.querySelector(".language-switcher-select");
-        if (!langSelect) {
-            langSelect = document.createElement("select");
-            langSelect.className = "language-switcher-select";
-            langSelect.setAttribute("role", "group");
-            switcher.insertBefore(langSelect, switcher.firstChild);
-        }
-
-        languageNames.forEach(([code, name]) => {
-            if (langSelect.querySelector(`[data-language="${code}"]`)) {
-                return;
-            }
-            const option = document.createElement("option");
-            option.className = "language-option";
-            option.dataset.language = code;
-            option.lang = code;
-            option.setAttribute("aria-label", name);
-            option.title = name;
-            option.setAttribute("aria-pressed", "false");
-            option.innerHTML = name;
-            langSelect.appendChild(option);
-        });
-
-        const nav = header.querySelector(".nav-links");
-        const isStaticPage = nav && nav.querySelector('a[href="index.html"]');
-        if (isStaticPage && !nav.querySelector('a[href="manage_topics.html"]')) {
-            const manageLink = document.createElement("a");
-            manageLink.href = "manage_topics.html";
-            manageLink.textContent = "Manage Topics";
-            nav.appendChild(manageLink);
-        }
-        if (isStaticPage && !nav.querySelector('a[href="feedback_results.html"]')) {
-            const resultsLink = document.createElement("a");
-            resultsLink.href = "feedback_results.html";
-            resultsLink.textContent = "Results";
-            nav.appendChild(resultsLink);
-        }
-
+        // Kirjautumispainikkeet varmistetaan ennen kielivalitsinta, jotta
+        // kielivalitsin on jokaisella sivulla oikeassa reunassa.
         let actions = header.querySelector(".auth-actions");
         if (!actions) {
             actions = document.createElement("div");
             actions.className = "auth-actions";
-            if (header.classList.contains("about-site-header")) {
-                header.querySelector(".about-header-top").appendChild(actions);
-            } else {
-                header.appendChild(actions);
-            }
+            header.appendChild(actions);
         }
 
         actions.classList.add("has-theme-toggle");
@@ -571,6 +535,95 @@
             actions.insertBefore(themeButton, actions.firstChild);
         }
 
+        let switcher = header.querySelector(".language-switcher");
+        if (!switcher) {
+            switcher = document.createElement("div");
+            switcher.className = "language-switcher";
+            switcher.setAttribute("role", "group");
+            header.appendChild(switcher);
+        }
+
+        if (!switcher.hasAttribute("data-i18n-aria")) {
+            switcher.dataset.i18nAria = "chooseLanguage";
+        }
+
+        // Selainten <select>-elementti ei näytä lippukuvia, joten kielivalitsin
+        // rakennetaan painikkeesta ja avattavasta listasta.
+        let trigger = switcher.querySelector(".language-current");
+        if (!trigger) {
+            trigger = document.createElement("button");
+            trigger.type = "button";
+            trigger.className = "language-current";
+            trigger.setAttribute("aria-haspopup", "listbox");
+            trigger.setAttribute("aria-expanded", "false");
+            trigger.setAttribute("aria-controls", "language-menu");
+            trigger.dataset.i18nAria = "chooseLanguage";
+
+            const currentFlag = document.createElement("span");
+            currentFlag.className = "language-current-flag";
+            currentFlag.setAttribute("aria-hidden", "true");
+
+            const currentName = document.createElement("span");
+            currentName.className = "language-current-name";
+
+            const chevron = document.createElement("span");
+            chevron.className = "language-chevron";
+            chevron.setAttribute("aria-hidden", "true");
+
+            trigger.append(currentFlag, currentName, chevron);
+            switcher.appendChild(trigger);
+        }
+
+        let menu = switcher.querySelector(".language-menu");
+        if (!menu) {
+            menu = document.createElement("ul");
+            menu.className = "language-menu";
+            menu.id = "language-menu";
+            menu.setAttribute("role", "listbox");
+            menu.dataset.i18nAria = "chooseLanguage";
+            menu.hidden = true;
+            switcher.appendChild(menu);
+        }
+
+        languageTrigger = trigger;
+        languageMenu = menu;
+
+        languageNames.forEach(([code, name]) => {
+            if (menu.querySelector(`[data-language="${code}"]`)) {
+                return;
+            }
+
+            const item = document.createElement("li");
+            item.className = "language-menu-item";
+            item.setAttribute("role", "none");
+
+            const option = document.createElement("button");
+            option.type = "button";
+            option.className = "language-option";
+            option.dataset.language = code;
+            option.lang = code;
+            option.setAttribute("role", "option");
+            option.setAttribute("aria-selected", "false");
+            option.innerHTML = getLanguageFlagMarkup(code);
+
+            const nameLabel = document.createElement("span");
+            nameLabel.className = "language-option-name";
+            nameLabel.textContent = name;
+            option.appendChild(nameLabel);
+
+            item.appendChild(option);
+            menu.appendChild(item);
+        });
+
+        const nav = header.querySelector(".nav-links");
+        const isStaticPage = nav && nav.querySelector('a[href="index.html"]');
+        if (isStaticPage && !nav.querySelector('a[href="feedback_results.html"]')) {
+            const resultsLink = document.createElement("a");
+            resultsLink.href = "feedback_results.html";
+            resultsLink.textContent = "Results";
+            nav.appendChild(resultsLink);
+        }
+
         return Array.from(switcher.querySelectorAll(".language-option"));
     }
 
@@ -581,6 +634,12 @@
 
     function applyTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
+
+        // Sivuilla, joilla ei ole otsaketta, teema asetetaan ilman painiketta.
+        if (!themeButton) {
+            return;
+        }
+
         themeButton.textContent = theme === "dark" ? "☀️" : "🌙";
         themeButton.setAttribute(
             "aria-label",
@@ -601,15 +660,17 @@
         : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     applyTheme(preferredTheme);
 
-    themeButton.addEventListener("click", () => {
-        const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        try {
-            localStorage.setItem(themeStorageKey, nextTheme);
-        } catch (error) {
-            console.error("Could not save the theme preference:", error);
-        }
-        applyTheme(nextTheme);
-    });
+    if (themeButton) {
+        themeButton.addEventListener("click", () => {
+            const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            try {
+                localStorage.setItem(themeStorageKey, nextTheme);
+            } catch (error) {
+                console.error("Could not save the theme preference:", error);
+            }
+            applyTheme(nextTheme);
+        });
+    }
 
     const originalText = new WeakMap();
     const originalAttributes = new WeakMap();
@@ -731,8 +792,24 @@
         translateSubtree(document.documentElement, language);
 
         languageOptions.forEach(option => {
-            option.setAttribute("aria-pressed", String(option.dataset.language === language));
+            const isActive = option.dataset.language === language;
+            option.setAttribute("aria-selected", String(isActive));
+            option.classList.toggle("is-active", isActive);
         });
+
+        // Valittu kieli ja sen lippu näkyvät myös suljetussa valitsimessa.
+        if (languageTrigger) {
+            const current = languageNames.find(([code]) => code === language);
+            const currentFlag = languageTrigger.querySelector(".language-current-flag");
+            const currentName = languageTrigger.querySelector(".language-current-name");
+            if (currentFlag) {
+                currentFlag.innerHTML = getLanguageFlagMarkup(language);
+            }
+            if (currentName && current) {
+                currentName.textContent = current[1];
+            }
+            languageTrigger.lang = language;
+        }
     }
 
     let savedLanguage = "en";
@@ -749,10 +826,84 @@
 
     applyLanguage(savedLanguage);
 
+    function setLanguageMenuOpen(open) {
+        if (!languageTrigger || !languageMenu) {
+            return;
+        }
+        languageMenu.hidden = !open;
+        languageTrigger.setAttribute("aria-expanded", String(open));
+        if (open) {
+            const selected = languageMenu.querySelector('.language-option[aria-selected="true"]');
+            const first = languageMenu.querySelector(".language-option");
+            (selected || first).focus();
+        }
+    }
+
+    if (languageTrigger && languageMenu) {
+        languageTrigger.addEventListener("click", () => {
+            setLanguageMenuOpen(languageMenu.hidden);
+        });
+
+        languageTrigger.addEventListener("keydown", event => {
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                setLanguageMenuOpen(true);
+            }
+        });
+
+        languageMenu.addEventListener("keydown", event => {
+            const options = Array.from(languageMenu.querySelectorAll(".language-option"));
+            if (!options.length) {
+                return;
+            }
+            const index = options.indexOf(document.activeElement);
+
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                const step = event.key === "ArrowDown" ? 1 : -1;
+                options[(index + step + options.length) % options.length].focus();
+            } else if (event.key === "Home") {
+                event.preventDefault();
+                options[0].focus();
+            } else if (event.key === "End") {
+                event.preventDefault();
+                options[options.length - 1].focus();
+            }
+        });
+
+        document.addEventListener("click", event => {
+            if (!languageMenu.hidden && !languageTrigger.parentElement.contains(event.target)) {
+                setLanguageMenuOpen(false);
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && !languageMenu.hidden) {
+                setLanguageMenuOpen(false);
+                languageTrigger.focus();
+            }
+        });
+
+        // Valikko suljetaan, kun fokus siirtyy valitsimen ulkopuolelle
+        // esimerkiksi Tab-näppäimellä.
+        languageTrigger.parentElement.addEventListener("focusout", event => {
+            const nextFocus = event.relatedTarget;
+            if (!languageMenu.hidden &&
+                (!nextFocus || !languageTrigger.parentElement.contains(nextFocus))) {
+                setLanguageMenuOpen(false);
+            }
+        });
+    }
+
+    // Valittu kieli vaihdetaan ja tallennetaan, kun listan kohdetta klikataan.
     languageOptions.forEach(option => {
         option.addEventListener("click", () => {
             const language = option.dataset.language;
             applyLanguage(language);
+            setLanguageMenuOpen(false);
+            if (languageTrigger) {
+                languageTrigger.focus();
+            }
 
             try {
                 localStorage.setItem("feedback-system-language", language);

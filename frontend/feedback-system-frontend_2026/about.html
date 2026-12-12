@@ -30,23 +30,19 @@
         <div class="wave second"></div>
 
         <!-- NAVIGAATIOVALIKKO -->
-        <header class="site-header about-site-header wrap-header">
+        <header class="site-header wrap-header">
 
-            <div class="about-header-top">
+            <a class="brand" href="index.html">Feedback System</a>
 
-                <a class="brand" href="index.html">Feedback System</a>
-
-                <button
-                    type="button"
-                    class="mobile-toggle"
-                    aria-label="Open menu"
-                    data-i18n-aria="openMenu"
-                    aria-expanded="false"
-                    aria-controls="about-navigation">
-                    ☰
-                </button>
-
-            </div>
+            <button
+                type="button"
+                class="mobile-toggle"
+                aria-label="Open menu"
+                data-i18n-aria="openMenu"
+                aria-expanded="false"
+                aria-controls="about-navigation">
+                ☰
+            </button>
 
             <nav
                 class="nav-links"
@@ -56,21 +52,24 @@
                 <a href="index.html" data-i18n="home">Home</a>
                 <a href="about.html" class="active" aria-current="page" data-i18n="about">About</a>
                 <a href="dashboard.html" data-i18n="feedback">Feedback</a>
-                <a href="admin.html" data-i18n="admin">Admin</a>
+                <a href="admin.html" data-i18n="admin" data-admin-only>Admin</a>
+                <a href="manage_topics.html" data-admin-only>Manage Topics</a>
+                <a href="feedback_results.html">Results</a>
             </nav>
+
             <div class="auth-actions"></div>
 
         </header>
 
         <!-- ABOUT-SIVUN PÄÄSISÄLTÖ -->
-        <main class="about-container wrap">
+        <!-- Sama säiliö ja otsikkoalue kuin muillakin sivuilla, jotta
+             leveys, fonttikoot ja välistys skaalautuvat identtisesti. -->
+        <main class="dashboard-container wrap">
 
             <!-- SIVUN OTSIKKO -->
-            <section class="about-header">
+            <section class="dashboard-header">
 
-                <span class="dashboard-label">
-                    <span data-i18n="projectLabel">ABOUT OUR PROJECT</span>
-                </span>
+                <span class="dashboard-label" data-i18n="projectLabel">ABOUT OUR PROJECT</span>
 
                 <h1 data-i18n="aboutTitle">About Feedback System</h1>
 

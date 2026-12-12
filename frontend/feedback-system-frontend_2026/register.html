@@ -33,7 +33,7 @@
         <div class="wave second"></div>
 
         <!-- SIVUSTON NAVIGAATIO -->
-        <header class="site-header wrap">
+        <header class="site-header wrap-header">
 
             <!-- Sivuston nimi toimii linkkinä etusivulle. -->
             <a class="brand" href="index.html">
@@ -58,9 +58,15 @@
 
                 <a href="dashboard.html">Feedback</a>
 
-                <a href="admin.html">Admin</a>
+                <a href="admin.html" data-admin-only>Admin</a>
+
+                <a href="manage_topics.html" data-admin-only>Manage Topics</a>
+
+                <a href="feedback_results.html">Results</a>
 
             </nav>
+
+            <div class="auth-actions"></div>
 
         </header>
 

@@ -59,9 +59,12 @@
 
                 <a href="{% url 'dashboard' %}">Feedback</a>
 
-                <a href="{% url 'results' %}">Results</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'admin_dashboard' %}">Admin</a>
+                    <a href="{% url 'manage_topics' %}">Manage Topics</a>
+                {% endif %}
 
-                {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}">Admin</a>{% endif %}
+                <a href="{% url 'results' %}">Results</a>
 
             </nav>
 

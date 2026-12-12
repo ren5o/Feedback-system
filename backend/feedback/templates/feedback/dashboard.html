@@ -35,12 +35,26 @@
                 <a href="{% url 'home' %}">Home</a>
                 <a href="{% url 'about' %}">About</a>
                 <a href="{% url 'dashboard' %}" class="active" aria-current="page">Feedback</a>
-                {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}">Admin</a>{% endif %}
+                {% if user.is_staff %}
+                    <a href="{% url 'admin_dashboard' %}">Admin</a>
+                    <a href="{% url 'manage_topics' %}">Manage Topics</a>
+                {% endif %}
                 <a href="{% url 'results' %}">Results</a>
             </nav>
 
             <!-- Kirjautumis- ja rekisteröitymispainikkeet. -->
             <div class="auth-actions">
+
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Switch to light mode"
+                    title="Change theme"
+                >
+                    ☀️
+                </button>
+
                 {% if user.is_authenticated %}
                     <form method="post" action="{% url 'logout' %}">
                         {% csrf_token %}

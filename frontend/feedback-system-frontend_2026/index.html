@@ -51,10 +51,13 @@
                 <a href="index.html" class="active" aria-current="page">Home</a>
                 <a href="about.html">About</a>
                 <a href="dashboard.html">Feedback</a>
-                <a href="admin.html">Admin</a>
+                <a href="admin.html" data-admin-only>Admin</a>
+                <a href="manage_topics.html" data-admin-only>Manage Topics</a>
+                <a href="feedback_results.html">Results</a>
             </nav>
 
-            <!-- Kirjautumis-, rekisteröitymis- ja teemapainikkeet. -->
+            <!-- Teemavalitsin ja kirjautumispainikkeet. main.js piirtää
+                 Log In-/Register- tai Log Out -painikkeen roolin mukaan. -->
             <div class="auth-actions">
                 <button
                     type="button"
@@ -65,9 +68,6 @@
                 >
                     ☀️
                 </button>
-
-                <a href="/login/" class="btn btn-outline">Log In</a>
-                <a href="/register/" class="btn btn-light">Register</a>
             </div>
 
         </header>
@@ -90,11 +90,11 @@
                     </p>
 
                     <div class="hero-buttons">
-                        <a href="/login/" class="btn btn-light">
+                        <a href="login.html" class="btn btn-light">
                             Log In <span aria-hidden="true">⟶</span>
                         </a>
 
-                        <a href="/register/" class="btn btn-outline">
+                        <a href="register.html" class="btn btn-outline">
                             Register
                         </a>
                     </div>

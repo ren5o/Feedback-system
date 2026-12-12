@@ -1,3 +1,5 @@
+import re
+
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
@@ -426,6 +428,75 @@ class FeedbackSavingTests(TestCase):
         )
 
         self.assertRedirects(response, reverse("home"))
+
+
+class LoginRedirectTests(TestCase):
+    """Kirjautumisen jälkeen käyttäjä ohjataan oikeaan näkymään.
+
+    Ylläpitäjän piti aiemmin etsiä Admin-linkki itse, minkä vuoksi
+    kirjautuminen näytti epäonnistuneen: sivusto avasi etusivun, vaikka
+    käyttäjällä oli ylläpito-oikeudet.
+    """
+
+    def setUp(self):
+        User = get_user_model()
+        self.staff = User.objects.create_user(
+            username="paivi", password="test-pass-123", is_staff=True
+        )
+        self.member = User.objects.create_user(
+            username="mikko", password="test-pass-123"
+        )
+
+    def test_staff_login_opens_the_admin_dashboard(self):
+        response = self.client.post(
+            reverse("login"),
+            {"username": "paivi", "password": "test-pass-123"},
+        )
+
+        self.assertRedirects(response, reverse("admin_dashboard"))
+
+    def test_staff_login_still_returns_to_the_requested_page(self):
+        response = self.client.post(
+            reverse("login"),
+            {
+                "username": "paivi",
+                "password": "test-pass-123",
+                "next": reverse("manage_topics"),
+            },
+        )
+
+        self.assertRedirects(response, reverse("manage_topics"))
+
+    def test_member_login_opens_the_feedback_page(self):
+        response = self.client.post(
+            reverse("login"),
+            {"username": "mikko", "password": "test-pass-123"},
+        )
+
+        self.assertRedirects(response, reverse("home"))
+
+    def test_logged_in_staff_is_sent_to_the_admin_dashboard(self):
+        self.client.force_login(self.staff)
+
+        response = self.client.get(reverse("login"))
+
+        self.assertRedirects(response, reverse("admin_dashboard"))
+
+    def test_logged_in_member_is_sent_to_the_dashboard(self):
+        self.client.force_login(self.member)
+
+        response = self.client.get(reverse("login"))
+
+        self.assertRedirects(response, reverse("dashboard"))
+
+    def test_wrong_password_shows_an_error_instead_of_redirecting(self):
+        response = self.client.post(
+            reverse("login"),
+            {"username": "paivi", "password": "wrong-password"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Invalid username or password.")
 
 
 class AdminDashboardTests(TestCase):
@@ -1151,6 +1222,9 @@ class HeaderAuthControlsTests(TestCase):
                     response,
                     f'<a href="{reverse("register")}" class="btn btn-light">Register</a>',
                 )
+                # Kirjautumaton ei saa nähdä uloskirjautumispainiketta edes
+                # silloin, kun sivu näytetään ilman istuntoa.
+                self.assertNotContains(response, "Log Out")
 
     def test_every_page_uses_the_shared_header_markup(self):
         """Ylätunniste on kaikilla sivuilla sama, joten myös mitoitus on sama.
@@ -1158,6 +1232,8 @@ class HeaderAuthControlsTests(TestCase):
         About-sivulla oli aiemmin oma ylätunnisteen rakenne, jonka vuoksi
         painikkeet ja kielivalitsin skaalautuivat eri tavalla kuin muilla
         sivuilla. Siksi sivu ei saa enää käyttää omia ylätunnisteluokkia.
+        Kielivalitsin rakennetaan language.js:ssä, joten sitä ei kirjoiteta
+        käsin yhdellekään sivulle.
         """
         pages = (
             "home",
@@ -1176,6 +1252,92 @@ class HeaderAuthControlsTests(TestCase):
                 self.assertContains(response, '<header class="site-header wrap">')
                 self.assertNotContains(response, "about-site-header")
                 self.assertNotContains(response, "about-header-top")
+                self.assertNotContains(response, 'class="language-switcher"')
+                self.assertNotContains(response, 'class="language-option"')
+
+    def header_order(self, url_name):
+        """Palauttaa yhden sivun ylätunnisteen luokat dokumenttijärjestyksessä."""
+        html = self.client.get(reverse(url_name)).content.decode()
+        header = re.search(r"<header.*?</header>", html, re.S).group(0)
+
+        return re.findall(
+            r'class="(brand|mobile-toggle|nav-links|auth-actions|theme-toggle)"',
+            header,
+        )
+
+    def test_header_elements_are_in_the_same_order_on_every_page(self):
+        """Ylätunnisteen osat ovat samassa järjestyksessä kaikilla sivuilla.
+
+        ``.site-header`` on leveällä näytöllä flex-rivi, joten elementtien
+        järjestys ratkaisee, missä navigaatio ja painikkeet näkyvät. About-
+        sivulla navigaatio oli kirjautumispainikkeiden jälkeen, jolloin
+        ylätunniste näytti erilaiselta kuin muilla sivuilla.
+        """
+        pages = (
+            "home",
+            "about",
+            "dashboard",
+            "results",
+            "login",
+            "register",
+        )
+        expected_order = self.header_order("home")
+
+        self.assertTrue(expected_order)
+        for url_name in pages:
+            with self.subTest(page=url_name):
+                self.assertEqual(self.header_order(url_name), expected_order)
+
+        # Ylläpitäjän sivuilla on sama järjestys, vaikka navigaatiossa on
+        # kaksi linkkiä enemmän kuin muilla sivuilla.
+        self.client.force_login(self.user)
+        for url_name in ("admin_dashboard", "manage_topics", "dashboard"):
+            with self.subTest(page=url_name, role="staff"):
+                self.assertEqual(self.header_order(url_name), expected_order)
+
+    def nav_links(self, url_name):
+        """Palauttaa yhden sivun navigaatiolinkkien tekstit järjestyksessä."""
+        html = self.client.get(reverse(url_name)).content.decode()
+        header = re.search(r"<header.*?</header>", html, re.S).group(0)
+        nav = re.search(r'<nav[^>]*class="nav-links".*?</nav>', header, re.S).group(0)
+
+        return re.findall(r">\s*([^<>]+?)\s*</a>", nav)
+
+    def test_every_page_lists_the_same_navigation_links(self):
+        """Navigaatiossa on samat linkit joka sivulla, myös ylläpitäjänä.
+
+        About-sivun navigaatio poikkesi muista sivuista, joten ylätunniste
+        näytti erilaiselta. Ylläpitäjälle navigaatioon lisätään Admin- ja
+        Manage Topics -linkit, mutta lisäys tehdään samaan kohtaan kaikilla
+        sivuilla.
+        """
+        pages = ("home", "about", "dashboard", "results", "login", "register")
+        expected_guest = ["Home", "About", "Feedback", "Results"]
+
+        self.assertEqual(self.nav_links("home"), expected_guest)
+        for url_name in pages:
+            with self.subTest(page=url_name):
+                self.assertEqual(self.nav_links(url_name), expected_guest)
+
+        self.client.force_login(self.user)
+        expected_staff = [
+            "Home",
+            "About",
+            "Feedback",
+            "Admin",
+            "Manage Topics",
+            "Results",
+        ]
+        for url_name in (
+            "home",
+            "about",
+            "dashboard",
+            "results",
+            "admin_dashboard",
+            "manage_topics",
+        ):
+            with self.subTest(page=url_name, role="staff"):
+                self.assertEqual(self.nav_links(url_name), expected_staff)
 
     def test_about_page_reuses_the_shared_page_layout(self):
         """About käyttää samaa sisältörakennetta kuin muut sivut.
@@ -1308,6 +1470,35 @@ class AdminAccessTests(TestCase):
 
         self.client.force_login(self.staff)
         self.assertContains(self.client.get(reverse("home")), admin_url)
+
+    def test_manage_topics_link_is_shown_on_every_page_to_staff_users(self):
+        manage_url = f'href="{reverse("manage_topics")}"'
+        public_pages = ("home", "about", "dashboard", "results")
+
+        # Kirjautumaton käyttäjä näkee tavallisen valikon ilman
+        # ylläpidon linkkejä myös kirjautumis- ja rekisteröitymissivulla.
+        for url_name in public_pages + ("login", "register"):
+            with self.subTest(page=url_name, user="anonymous"):
+                response = self.client.get(reverse(url_name))
+                self.assertEqual(response.status_code, 200)
+                self.assertNotContains(response, manage_url)
+
+        # Tavallinen kirjautunut käyttäjä ei näe ylläpidon linkkiä.
+        self.client.force_login(self.member)
+        for url_name in public_pages + ("feedback",):
+            with self.subTest(page=url_name, user="member"):
+                response = self.client.get(reverse(url_name))
+                self.assertEqual(response.status_code, 200)
+                self.assertNotContains(response, manage_url)
+
+        # Ylläpitäjälle Manage Topics näkyy jokaisella sivulla, jonka hän
+        # voi avata, ei vain admin- tai results-sivulla.
+        self.client.force_login(self.staff)
+        for url_name in public_pages + ("feedback",) + self.protected:
+            with self.subTest(page=url_name, user="staff"):
+                response = self.client.get(reverse(url_name))
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, manage_url)
 
     def test_deleting_requires_staff_rights(self):
         # Tavallinen käyttäjä ei voi poistaa aiheita eikä palautteita, vaikka

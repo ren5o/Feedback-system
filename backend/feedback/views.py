@@ -299,9 +299,11 @@ def results(request):
 
 
 def login(request):
-    # Kirjautunut käyttäjä ohjataan suoraan koontinäytölle.
+    # Kirjautunut käyttäjä ohjataan suoraan koontinäytölle. Ylläpitäjä
+    # ohjataan ylläpidon koontinäytölle, jotta ylläpito-oikeudet näkyvät
+    # heti eikä kirjautuminen näytä epäonnistuneelta.
     if request.user.is_authenticated:
-        return redirect("dashboard")
+        return redirect("admin_dashboard" if request.user.is_staff else "dashboard")
 
     error_message = ""
     # `next` lets login_required send the user back to the feedback form.
@@ -322,6 +324,11 @@ def login(request):
                 require_https=request.is_secure(),
             ):
                 return redirect(next_url)
+
+            # Ylläpitäjä näkee kirjautumisen jälkeen suoraan ylläpidon
+            # koontinäytön, jotta Admin-linkin sivut ovat heti käytettävissä.
+            if user.is_staff:
+                return redirect("admin_dashboard")
 
             return redirect("home")
 

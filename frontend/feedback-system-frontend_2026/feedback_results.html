@@ -26,12 +26,13 @@
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="dashboard.html">Feedback</a>
-            <a href="admin.html">Admin</a>
-            <a href="manage_topics.html">Manage Topics</a>
+            <a href="admin.html" data-admin-only>Admin</a>
+            <a href="manage_topics.html" data-admin-only>Manage Topics</a>
             <a class="active" href="feedback_results.html" aria-current="page">Results</a>
         </nav>
-        <!-- Tämä on vain esikatselulinkki, ei oikea uloskirjautuminen. -->
-        <div class="auth-actions"><a class="btn btn-outline" href="login.html">Log Out</a></div>
+        <!-- Kirjautumispainikkeet piirtää main.js roolin mukaan, joten
+             kirjautumaton näkee Log In- ja Register-linkit. -->
+        <div class="auth-actions"></div>
     </header>
 
     <main class="results-container wrap">

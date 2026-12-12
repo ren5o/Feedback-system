@@ -162,7 +162,6 @@
 .dashboard-header,
 .feedback-heading,
 .results-heading,
-.about-header,
 .admin-header,
 .manage-header {
     min-width: 0;
@@ -310,7 +309,6 @@
     }
 
     .results-heading h1,
-    .about-header h1,
     .login-card h1 {
         font-size: clamp(1.6rem, 8.5vw, 2rem);
     }
@@ -333,30 +331,41 @@
     }
 }
 
-/* 5.4 Navigaatio rivittyy, jos käännetty linkki on pitkä. */
+/* 5.4 Navigaatio rivittyy, jos käännetty linkki on pitkä tai jos
+   ylläpitäjän kuusi linkkiä eivät mahdu yhdelle riville. */
 
 .nav-links {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     row-gap: 4px;
 }
 
-/* 5.5 Kielivalitsin mahtuu myös kaikkein kapeimmalle näytölle. */
+/* 5.5 Kielivalitsin mahtuu myös kaikkein kapeimmalle näytölle.
+   Valitsin rajataan .site-headeriin, jotta nämä säännöt voittavat
+   style.css:n mobiilisäännöt samalla tarkkuudella. */
 
 @media (max-width: 380px) {
 
-    .language-switcher {
+    .site-header .language-switcher {
         gap: 0;
     }
 
-    .language-option,
-    .site-header .language-option {
-        min-width: 31px;
-        padding: 2px;
+    .site-header .language-current {
+        gap: 6px;
+        padding: 6px;
+        font-size: 0.85rem;
     }
 
-    .language-flag {
-        width: 21px;
-        height: 14px;
+    .site-header .language-current .language-flag {
+        width: 20px;
+        height: 13px;
+    }
+
+    .site-header .language-current-name {
+        display: none;
+    }
+
+    .site-header .language-menu {
+        min-width: 170px;
     }
 }
 

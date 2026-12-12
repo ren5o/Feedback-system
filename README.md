@@ -85,6 +85,13 @@ Avaa selaimessa `http://127.0.0.1:8000/`.
 
 `seed_restaurants` luo tarvittaessa viisi alkuperäistä ravintolaa eikä poista tai ylikirjoita olemassa olevia aiheita. Ylläpitäjä luodaan Django-komennolla `createsuperuser`; Django Admin on osoitteessa `/admin/`. SQLite-tietokantaa (`backend/db.sqlite3`) ei toimiteta versionhallinnassa, joten tietokanta syntyy komennolla `python manage.py migrate`.
 
+Staattisen demon tunnus **admin / admin** toimii vain demossa, jossa rooli
+tallennetaan selaimeen. Django-sovelluksessa kirjautuminen tarkistetaan aina
+palvelimella: `Admin`-linkki näkyy vain käyttäjälle, jolla on `is_staff`-oikeus,
+ja ylläpitäjän kirjautuminen vie suoraan ylläpidon koontinäytölle (`/staff/`).
+Jos paikallisen ylläpitäjän salasana on unohtunut, sen voi vaihtaa
+`backend`-kansiossa komennolla `python manage.py changepassword admin`.
+
 ## Sovelluksen käyttö
 
 Julkaisun jälkeen sovellus on käytössä osoitteessa
@@ -96,6 +103,8 @@ käynnissä testijakson ajan.
    sähköposti ja salasana.
 2. **Kirjaudu sisään** `Log In` -linkistä. Kirjautuneelle käyttäjälle valikko
    näyttää `Log Out` -painikkeen ja ylläpitäjälle myös `Admin`-linkin.
+   Ylläpitäjä ohjataan kirjautumisen jälkeen suoraan ylläpidon koontinäytölle
+   (`/staff/`) ja tavallinen käyttäjä etusivulle.
 3. **Valitse ravintola** dashboardilta (`/dashboard/`). Sivulla on kortti
    jokaisesta aktiivisesta ravintolasta, joista palautetta voi antaa.
 4. **Anna palaute** lomakkeella (`/feedback/`): aihe eli ravintola, arvosana
