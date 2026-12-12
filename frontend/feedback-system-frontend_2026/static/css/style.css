@@ -343,6 +343,7 @@ textarea:focus-visible {
 
 .auth-actions {
     gap: 12px;
+    min-width: fit-content;
 }
 
 .about-site-header {
@@ -360,7 +361,6 @@ textarea:focus-visible {
     display: flex;
     align-items: center;
     gap: 5px;
-    margin-left: 12px;
 }
 
 .language-option {
@@ -374,7 +374,7 @@ textarea:focus-visible {
     border-radius: 9px;
     background: transparent;
     color: inherit;
-    font-size: 1rem;
+    font-size: 0.8rem;
     line-height: 1;
     transition: background-color 160ms ease, border-color 160ms ease;
 }
@@ -396,14 +396,9 @@ textarea:focus-visible {
     border-radius: 9px;
     background: transparent;
     color: inherit;
-    font-size: 1rem;
+    font-size: 0.8rem;
     line-height: 1;
     transition: background-color 160ms ease, border-color 160ms ease;
-}
-
-.language-switcher-select:hover {
-    border-color: var(--glass-border);
-    background: var(--glass);
 }
 
 .language-flag {
@@ -1778,36 +1773,7 @@ textarea:focus-visible {
 
 /* 16. TABLETTINÄKYMÄ */
 
-@media (max-width: 1000px) {
-
-    .nav-links {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .site-header:not(.about-site-header) > .nav-links {
-        grid-column: 1 / -1;
-        grid-row: 3;
-    }
-
-    .auth-actions {
-        margin-left: auto;
-    }
-
-    .hero {
-        min-height: 480px;
-    }
-
-    .topics-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .about-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 950px) {
+@media (max-width: 1200px) {
 
     .mobile-toggle {
         display: inline-flex;
@@ -1841,6 +1807,21 @@ textarea:focus-visible {
 
     .language-switcher {
         order: 3;
+    }
+}
+
+@media (max-width: 1000px) {
+
+    .hero {
+        min-height: 480px;
+    }
+
+    .topics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -2459,7 +2440,7 @@ textarea:focus-visible {
     margin-left: auto;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 830px) {
     .site-header .auth-actions.has-theme-toggle {
         display: flex;
         flex-direction: row;
