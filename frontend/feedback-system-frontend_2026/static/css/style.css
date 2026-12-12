@@ -343,7 +343,7 @@ textarea:focus-visible {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    gap: 20px;
     padding: 24px 0;
 }
 
@@ -1874,7 +1874,6 @@ body:not(.is-admin) [data-admin-only] {
 
     .auth-actions {
         order: 2;
-        margin-left: auto;
     }
 
     .language-switcher {
@@ -2451,7 +2450,7 @@ body:not(.is-admin) [data-admin-only] {
     background: var(--toggle-hover);
 }
 
-@media (max-width: 830px) {
+@media (max-width: 840px) {
     .site-header .auth-actions.has-theme-toggle {
         display: flex;
         flex-direction: row;
