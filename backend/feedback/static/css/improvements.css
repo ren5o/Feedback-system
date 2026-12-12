@@ -107,9 +107,11 @@
 
 /* ==================================================
    5. MONIKIELINEN SKAALAUS
+   Kaikki kieliversiot mukautuvat ikkunan kokoon.
+   Teksti ei leikkaudu eikä mene muiden elementtien päälle.
    ================================================== */
 
-/* Pitkät sanat ja käännökset rivittyvät järkevästi. */
+/* 5.1 Pitkät sanat ja käännökset rivittyvät turvallisesti. */
 
 .landing h1,
 .landing h2,
@@ -142,8 +144,7 @@
 .landing .login-submit,
 .landing .topic-button,
 .landing .topic-edit-btn,
-.landing .topic-toggle-btn,
-.landing .topic-delete-btn {
+.landing .topic-toggle-btn {
     hyphens: auto;
 }
 
@@ -166,7 +167,8 @@
     min-width: 0;
 }
 
-/* Aihekortit: ruudukko mukautuu korttien todelliseen leveyteen. */
+/* 5.2 Aihekortit: ruudukko mukautuu korttien todelliseen leveyteen,
+   joten kapealla näytöllä kortit eivät puristu liian pieniksi. */
 
 .dashboard-container .topics-grid {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -297,7 +299,7 @@
     text-wrap: balance;
 }
 
-/* Otsikot skaalautuvat saumattomasti myös kapeilla näytöillä. */
+/* 5.3 Otsikot skaalautuvat saumattomasti myös kapeilla näytöillä. */
 
 @media (max-width: 680px) {
 
@@ -329,56 +331,62 @@
     }
 }
 
-/* Navigaatio rivittyy, jos käännetty linkki on pitkä. */
+/* 5.4 Navigaatio rivittyy, jos käännetty linkki on pitkä tai jos
+   ylläpitäjän kuusi linkkiä eivät mahdu yhdelle riville. */
 
 .nav-links {
     flex-wrap: wrap;
     row-gap: 4px;
 }
 
-@media (min-width: 681px) and (max-width: 1000px) {
-    .nav-links {
-        gap: 6px 22px;
-    }
-}
-
-/* Kielivalitsin mahtuu myös kaikkein kapeimmalle näytölle. */
+/* 5.5 Kielivalitsin mahtuu myös kaikkein kapeimmalle näytölle.
+   Valitsin rajataan .site-headeriin, jotta nämä säännöt voittavat
+   style.css:n mobiilisäännöt samalla tarkkuudella. */
 
 @media (max-width: 380px) {
 
-    .language-switcher {
+    .site-header .language-switcher {
         gap: 0;
     }
 
-    .language-option,
-    .site-header .language-option {
-        min-width: 31px;
-        padding: 2px;
+    .site-header .language-current {
+        gap: 6px;
+        padding: 6px;
+        font-size: 0.85rem;
     }
 
-    .language-flag {
-        width: 21px;
-        height: 14px;
+    .site-header .language-current .language-flag {
+        width: 20px;
+        height: 13px;
+    }
+
+    .site-header .language-current-name {
+        display: none;
+    }
+
+    .site-header .language-menu {
+        min-width: 170px;
     }
 }
 
-/* Painikkeiden tekstit pysyvät painikkeiden sisällä. */
+/* 5.6 Painikkeiden tekstit pysyvät painikkeiden sisällä. */
 
 .btn,
 .login-submit,
 .topic-button,
 .topic-edit-btn,
-.topic-toggle-btn,
-.topic-delete-btn {
+.topic-toggle-btn {
     max-width: 100%;
     flex-wrap: wrap;
     text-wrap: balance;
 }
 
-/* Taulukot muuttuvat korteiksi kapealla näytöllä. */
+/* 5.7 Taulukot muuttuvat korteiksi kapealla näytöllä.
+   Näin pitkät käännökset eivät jää piiloon vaakavierityksen taakse. */
 
 @media (max-width: 820px) {
 
+    /* Poistetaan taulukon kiinteä minimileveys. */
     .manage-card .admin-table {
         min-width: 0;
     }
@@ -395,6 +403,8 @@
         width: 100%;
     }
 
+    /* Sarakeotsikot piilotetaan näkyvistä, mutta ne jäävät
+       ruudunlukijoille. */
     .admin-table thead {
         position: absolute;
         width: 1px;
@@ -435,13 +445,14 @@
     }
 }
 
-/* Tilamerkki pysyy yhdellä rivillä myös taulukkonäkymässä.*/
+/* Tilamerkki pysyy yhdellä rivillä myös taulukkonäkymässä, jotta
+   kapea sarake ei tavuta sitä keskeltä. */
 
 .topic-status {
     white-space: nowrap;
 }
 
-/* Etusivun otsikko ei kasva liian suureksi pienellä näytöllä. */
+/* 5.8 Etusivun otsikko ei kasva liian suureksi pienellä näytöllä. */
 
 @media (max-width: 680px) {
     .hero h1 {
@@ -449,7 +460,7 @@
     }
 }
 
-/* Kuuden linkin navigaatio mahtuu yhdelle riville
+/* 5.9 Kuuden linkin navigaatio mahtuu yhdelle riville
    myös tablettikoossa. */
 
 @media (min-width: 681px) and (max-width: 900px) {
@@ -460,7 +471,8 @@
     }
 }
 
-/* Osion otsikko ei puristu kuvauksen viereen. */
+/* 5.10 Osion otsikko ei puristu kuvauksen viereen: otsikko
+   pysyy luettavan levyisenä ja kuvaus siirtyy tarvittaessa alle. */
 
 .section-heading,
 .results-section-heading {
@@ -482,7 +494,8 @@
     min-width: 0;
 }
 
-/* Etusivun otsikko ei tavutu keskeltä tablettikoossa */
+/* 5.11 Etusivun hero-otsikko ei tavutu keskeltä tablettikoossa:
+   otsikko pienenee hieman ja ominaisuudet saavat lisää tilaa. */
 
 @media (min-width: 681px) and (max-width: 1000px) {
 
@@ -509,10 +522,15 @@
         padding: 15px 14px;
     }
 
+    /* Ominaisuuksien otsikko mahtuu yhdelle riville myös kapeassa
+       sarakkeessa, joten sitä ei tarvitse tavuttaa. */
     .feature h2 {
         font-size: clamp(1.2rem, 2.6vw, 1.75rem);
     }
 }
+
+/* Kapeassa tablettikoossa ominaisuudet pinoutuvat yhdeksi palstaksi,
+   jotta kuvaukset eivät puristu muutaman sanan mittaisiksi. */
 
 @media (min-width: 681px) and (max-width: 880px) {
 
@@ -527,6 +545,7 @@
         padding: 20px;
     }
 
+    /* Erotinviiva kääntyy vaakatasoon, kuten puhelinnäkymässä. */
     .feature + .feature::before {
         top: -6px;
         bottom: auto;
@@ -549,6 +568,12 @@
         font-size: 1.05rem;
     }
 }
+
+/* ==================================================
+   DJANGO-SOVELLUKSEN LISÄYKSET
+   Nämä osat renderöidään palvelimella, joten niitä ei ole
+   staattisessa demossa.
+   ================================================== */
 
 /* Manage Topics -lomake: kentät vierekkäin, kun tilaa riittää. */
 
@@ -690,7 +715,7 @@ body.has-success-dialog {
     line-height: 1.6;
 }
 
-/* Tallennettu ravintola ja annettu arvosana. */
+/* Tallennettu aihe ja annettu arvosana. */
 .feedback-success-summary {
     display: flex;
     flex-wrap: wrap;

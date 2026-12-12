@@ -269,13 +269,17 @@
             </svg>`
     };
 
-    function renderLanguageFlag(button, code) {
-        const flag = languageFlags[code];
-        if (!flag || button.dataset.flagRendered === code) {
-            return;
+    let flagInstanceCount = 0;
+
+    // Sama lippu voi esiintyä sivulla useita kertoja (valitsin ja lista),
+    // joten clipPath-tunniste tehdään jokaiselle esiintymälle yksilölliseksi.
+    function getLanguageFlagMarkup(code) {
+        const markup = languageFlags[code] || "";
+        if (!markup.includes("language-flag-en-clip")) {
+            return markup;
         }
-        button.innerHTML = flag;
-        button.dataset.flagRendered = code;
+        const uniqueId = `language-flag-en-clip-${flagInstanceCount++}`;
+        return markup.split("language-flag-en-clip").join(uniqueId);
     }
 
     const languageIndexes = { fi: 1, sv: 2, ru: 3, de: 4, cs: 5 };
@@ -308,7 +312,6 @@
         ["Change theme", "Vaihda teemaa", "Byt tema", "Изменить тему", "Design ändern", "Změnit motiv"],
         ["Admin", "Ylläpito", "Administration", "Администрирование", "Verwaltung", "Správa"],
         ["Topics", "aihetta", "ämnen", "тем", "Themen", "témata"],
-        ["Restaurants", "ravintolaa", "restauranger", "ресторанов", "Restaurants", "restaurací"],
         ["Active", "Aktiivinen", "Aktiv", "Активна", "Aktiv", "Aktivní"],
         ["Inactive", "Ei aktiivinen", "Inaktiv", "Неактивна", "Inaktiv", "Neaktivní"],
         ["Edit", "Muokkaa", "Redigera", "Редактировать", "Bearbeiten", "Upravit"],
@@ -370,11 +373,6 @@
         ["Share your ideas for improvement...", "Kerro parannusideoistasi...", "Dela dina idéer för förbättringar...", "Поделитесь идеями по улучшению...", "Teilen Sie Ihre Verbesserungsvorschläge...", "Podělte se o nápady na zlepšení..."],
         ["Submit Feedback →", "Lähetä palaute →", "Skicka respons →", "Отправить отзыв →", "Feedback senden →", "Odeslat zpětnou vazbu →"],
         ["Cancel / Back", "Peruuta / Takaisin", "Avbryt / Tillbaka", "Отмена / Назад", "Abbrechen / Zurück", "Zrušit / Zpět"],
-        ["Thank you for your feedback!", "Kiitos palautteestasi!", "Tack för din respons!", "Спасибо за ваш отзыв!", "Vielen Dank für Ihr Feedback!", "Děkujeme za vaši zpětnou vazbu!"],
-        ["Feedback saved successfully.", "Palaute tallennettiin onnistuneesti.", "Responsen sparades.", "Отзыв успешно сохранён.", "Feedback erfolgreich gespeichert.", "Zpětná vazba byla uložena."],
-        ["Thanks! Your earlier feedback for this topic was updated.", "Kiitos! Aiempi palautteesi tästä aiheesta päivitettiin.", "Tack! Din tidigare respons om det här ämnet uppdaterades.", "Спасибо! Ваш предыдущий отзыв по этой теме обновлён.", "Danke! Ihr früheres Feedback zu diesem Thema wurde aktualisiert.", "Děkujeme! Vaše dřívější zpětná vazba k tomuto tématu byla aktualizována."],
-        ["Give Another Feedback", "Anna uusi palaute", "Ge ny respons", "Оставить ещё отзыв", "Weiteres Feedback geben", "Napsat další zpětnou vazbu"],
-        ["Close", "Sulje", "Stäng", "Закрыть", "Schließen", "Zavřít"],
 
         ["USER DASHBOARD", "KÄYTTÄJÄN KOONTINÄKYMÄ", "ANVÄNDARÖVERSIKT", "ПАНЕЛЬ ПОЛЬЗОВАТЕЛЯ", "BENUTZERÜBERSICHT", "UŽIVATELSKÝ PANEL"],
         ["Tell us about your experience. Your feedback helps us improve.", "Kerro kokemuksestasi. Palautteesi auttaa meitä kehittymään.", "Berätta om din upplevelse. Din respons hjälper oss att bli bättre.", "Расскажите о своих впечатлениях. Ваш отзыв поможет нам стать лучше.", "Erzählen Sie uns von Ihren Erfahrungen. Ihr Feedback hilft uns, besser zu werden.", "Řekněte nám o své zkušenosti. Vaše zpětná vazba nám pomáhá se zlepšovat."],
@@ -411,24 +409,22 @@
         ["Rating", "Arvio", "Betyg", "Оценка", "Bewertung", "Hodnocení"],
         ["Comment", "Kommentti", "Kommentar", "Комментарий", "Kommentar", "Komentář"],
         ["Date", "Päivämäärä", "Datum", "Дата", "Datum", "Datum"],
-        ["No feedback has been submitted yet.", "Palautetta ei ole vielä annettu.", "Ingen respons har lämnats ännu.", "Отзывов пока нет.", "Es wurde noch kein Feedback abgegeben.", "Zatím nebyla odeslána žádná zpětná vazba."],
+
         ["Manage Topics", "Hallinnoi aiheita", "Hantera ämnen", "Управление темами", "Themen verwalten", "Spravovat témata"],
         ["Create, edit and manage feedback topics.", "Luo, muokkaa ja hallinnoi palautekohteita.", "Skapa, redigera och hantera responsämnen.", "Создавайте, редактируйте и управляйте темами отзывов.", "Erstellen und verwalten Sie Feedback-Themen.", "Vytvářejte a spravujte témata zpětné vazby."],
-        ["Add New Restaurant", "Lisää uusi ravintola", "Lägg till en restaurang", "Добавить новый ресторан", "Neues Restaurant hinzufügen", "Přidat novou restauraci"],
+        ["Demo mode – changes are saved in this browser only.", "Demotila – muutokset tallentuvat vain tähän selaimeen.", "Demoläge – ändringar sparas endast i den här webbläsaren.", "Демо-режим — изменения сохраняются только в этом браузере.", "Demo-Modus – Änderungen werden nur in diesem Browser gespeichert.", "Demo režim – změny se ukládají pouze v tomto prohlížeči."],
+        ["Add New Topic", "Lisää uusi aihe", "Lägg till ett ämne", "Добавить новую тему", "Neues Thema hinzufügen", "Přidat nové téma"],
         ["Create a new topic for users to give feedback on.", "Luo uusi aihe, josta käyttäjät voivat antaa palautetta.", "Skapa ett nytt ämne som användare kan ge respons om.", "Создайте новую тему, по которой пользователи смогут оставить отзыв.", "Erstellen Sie ein neues Thema, zu dem Nutzer Feedback geben können.", "Vytvořte nové téma, ke kterému mohou uživatelé napsat zpětnou vazbu."],
-        ["Restaurant Name", "Ravintolan nimi", "Restaurangens namn", "Название ресторана", "Restaurantname", "Název restaurace"],
-        ["Enter restaurant name", "Anna ravintolan nimi", "Ange restaurangens namn", "Введите название ресторана", "Restaurantnamen eingeben", "Zadejte název restaurace"],
+        ["Topic Name", "Aiheen nimi", "Ämnets namn", "Название темы", "Themenname", "Název tématu"],
+        ["Enter topic name", "Anna aiheen nimi", "Ange ämnets namn", "Введите название темы", "Themenname eingeben", "Zadejte název tématu"],
         ["Description", "Kuvaus", "Beskrivning", "Описание", "Beschreibung", "Popis"],
         ["Describe the feedback topic...", "Kuvaile palautekohdetta...", "Beskriv responsämnet...", "Опишите тему отзыва...", "Beschreiben Sie das Feedback-Thema...", "Popište téma zpětné vazby..."],
         ["Active topic", "Aktiivinen aihe", "Aktivt ämne", "Активная тема", "Aktives Thema", "Aktivní téma"],
-        ["Add Restaurant", "Lisää ravintola", "Lägg till restaurang", "Добавить ресторан", "Restaurant hinzufügen", "Přidat restauraci"],
+        ["Add Topic", "Lisää aihe", "Lägg till ämne", "Добавить тему", "Thema hinzufügen", "Přidat téma"],
         ["Cancel Edit", "Peruuta muokkaus", "Avbryt redigering", "Отменить редактирование", "Bearbeitung abbrechen", "Zrušit úpravy"],
-        ["Existing Restaurants", "Nykyiset ravintolat", "Befintliga restauranger", "Существующие рестораны", "Vorhandene Restaurants", "Existující restaurace"],
+        ["Existing Topics", "Nykyiset aiheet", "Befintliga ämnen", "Существующие темы", "Vorhandene Themen", "Existující témata"],
         ["Manage the topics available in the system.", "Hallinnoi järjestelmässä käytettävissä olevia aiheita.", "Hantera ämnena som finns i systemet.", "Управляйте темами, доступными в системе.", "Verwalten Sie die im System verfügbaren Themen.", "Spravujte témata dostupná v systému."],
         ["Status", "Tila", "Status", "Статус", "Status", "Stav"],
-        ["Category", "Kategoria", "Kategori", "Категория", "Kategorie", "Kategorie"],
-        ["These are the restaurants the feedback form currently offers.", "Nämä ovat ravintolat, joista palautetta voi tällä hetkellä antaa.", "Det här är restaurangerna som responsformuläret erbjuder just nu.", "Это рестораны, по которым сейчас можно оставить отзыв.", "Dies sind die Restaurants, zu denen derzeit Feedback gegeben werden kann.", "Toto jsou restaurace, ke kterým lze nyní napsat zpětnou vazbu."],
-        ["Topics are defined in the feedback form configuration (feedback/constants.py). Every topic listed there appears in the feedback form and in this list automatically.", "Aiheet määritellään palautelomakkeen asetuksissa (feedback/constants.py). Jokainen siellä listattu aihe näkyy automaattisesti sekä lomakkeessa että tässä luettelossa.", "Ämnena definieras i responsformulärets konfiguration (feedback/constants.py). Varje ämne som listas där visas automatiskt i formuläret och i den här listan.", "Темы задаются в настройках формы отзыва (feedback/constants.py). Каждая тема из этого файла автоматически появляется в форме и в этом списке.", "Die Themen werden in der Konfiguration des Feedback-Formulars (feedback/constants.py) festgelegt. Jedes dort aufgeführte Thema erscheint automatisch im Formular und in dieser Liste.", "Témata se definují v konfiguraci formuláře zpětné vazby (feedback/constants.py). Každé zde uvedené téma se automaticky zobrazí ve formuláři i v tomto seznamu."],
         ["Actions", "Toiminnot", "Åtgärder", "Действия", "Aktionen", "Akce"],
         ["List of feedback topics", "Palautekohteiden luettelo", "Lista över responsämnen", "Список тем отзывов", "Liste der Feedback-Themen", "Seznam témat zpětné vazby"],
         ["← Back to Admin", "← Takaisin ylläpitoon", "← Tillbaka till administrationen", "← Назад в панель администратора", "← Zurück zur Verwaltung", "← Zpět do správy"],
@@ -436,25 +432,6 @@
 
         // Tulossivu on julkinen, joten sen merkintä ei viittaa ylläpitoon.
         ["PUBLIC RESULTS", "JULKISET TULOKSET", "OFFENTLIGA RESULTAT", "ПУБЛИЧНЫЕ РЕЗУЛЬТАТЫ", "ÖFFENTLICHE ERGEBNISSE", "VEŘEJNÉ VÝSLEDKY"],
-        ["Restaurants you add here appear in the feedback form immediately.", "Täällä lisätyt ravintolat näkyvät heti palautelomakkeessa.", "Restauranger du lägger till här visas direkt i responsformuläret.", "Добавленные здесь рестораны сразу появятся в форме отзыва.", "Hier hinzugefügte Restaurants erscheinen sofort im Feedback-Formular.", "Zde přidané restaurace se okamžitě zobrazí ve formuláři zpětné vazby."],
-        // Käytöstä poistaminen ja käyttöönotto eivät ole pysyviä poistoja,
-        // joten painikkeissa vältetään sanoja Remove ja Restore.
-        ["Deactivate", "Poista käytöstä", "Inaktivera", "Отключить", "Deaktivieren", "Deaktivovat"],
-        ["Activate", "Ota käyttöön", "Aktivera", "Включить", "Aktivieren", "Aktivovat"],
-        ["Delete", "Poista pysyvästi", "Ta bort permanent", "Удалить навсегда", "Endgültig löschen", "Trvale odstranit"],
-        ["Delete this restaurant and all of its feedback permanently?", "Poistetaanko ravintola ja kaikki sen palautteet pysyvästi?", "Ta bort restaurangen och all dess respons permanent?", "Удалить ресторан и все его отзывы навсегда?", "Restaurant und das gesamte zugehörige Feedback endgültig löschen?", "Trvale odstranit restauraci a veškerou její zpětnou vazbu?"],
-        ["Delete this feedback permanently?", "Poistetaanko palaute pysyvästi?", "Ta bort responsen permanent?", "Удалить отзыв навсегда?", "Dieses Feedback endgültig löschen?", "Trvale odstranit tuto zpětnou vazbu?"],
-        ["Delete removes the restaurant from the database together with all of its feedback.", "Delete poistaa ravintolan tietokannasta ja kaikki sen palautteet.", "Delete tar bort restaurangen från databasen tillsammans med all dess respons.", "Delete удаляет ресторан из базы данных вместе со всеми его отзывами.", "Delete entfernt das Restaurant samt dem gesamten zugehörigen Feedback aus der Datenbank.", "Delete trvale odstraní restauraci z databáze i s veškerou její zpětnou vazbou."],
-        ["Topic deleted permanently.", "Aihe poistettiin pysyvästi.", "Ämnet togs bort permanent.", "Тема удалена навсегда.", "Thema wurde endgültig gelöscht.", "Téma bylo trvale odstraněno."],
-        ["Feedback deleted successfully.", "Palaute poistettiin.", "Responsen togs bort.", "Отзыв удалён.", "Feedback wurde gelöscht.", "Zpětná vazba byla odstraněna."],
-        ["The feedback was not found.", "Palautetta ei löytynyt.", "Responsen hittades inte.", "Отзыв не найден.", "Das Feedback wurde nicht gefunden.", "Zpětná vazba nebyla nalezena."],
-        ["Restaurant", "Ravintola", "Restaurang", "Ресторан", "Restaurant", "Restaurace"],
-        ["A topic with this name already exists.", "Tämän niminen aihe on jo olemassa.", "Det finns redan ett ämne med det här namnet.", "Тема с таким названием уже существует.", "Ein Thema mit diesem Namen existiert bereits.", "Téma s tímto názvem již existuje."],
-        ["The name can be at most 100 characters.", "Nimi voi olla enintään 100 merkkiä.", "Namnet får vara högst 100 tecken.", "Название может содержать не более 100 символов.", "Der Name darf höchstens 100 Zeichen lang sein.", "Název může mít nejvýše 100 znaků."],
-        ["The topic was not found.", "Aihetta ei löytynyt.", "Ämnet hittades inte.", "Тема не найдена.", "Das Thema wurde nicht gefunden.", "Téma nebylo nalezeno."],
-        ["Deactivate a restaurant to hide it from the feedback form. Its feedback is kept and the restaurant can be activated again at any time.", "Poista ravintola käytöstä, niin se piilotetaan palautelomakkeesta. Palautteet säilyvät ja ravintolan voi ottaa uudelleen käyttöön milloin tahansa.", "Inaktivera en restaurang för att dölja den i responsformuläret. Responsen sparas och restaurangen kan aktiveras igen när som helst.", "Отключите ресторан, чтобы скрыть его в форме отзыва. Отзывы сохраняются, и ресторан можно снова включить в любой момент.", "Deaktivieren Sie ein Restaurant, um es im Feedbackformular auszublenden. Das Feedback bleibt erhalten und das Restaurant kann jederzeit wieder aktiviert werden.", "Deaktivujte restauraci, aby se skryla ve formuláři zpětné vazby. Zpětná vazba zůstane zachována a restauraci lze kdykoli znovu aktivovat."],
-        ["Hides the restaurant from the feedback form. Its feedback is kept.", "Piilottaa ravintolan palautelomakkeesta. Palautteet säilyvät.", "Döljer restaurangen i responsformuläret. Responsen sparas.", "Скрывает ресторан в форме отзыва. Отзывы сохраняются.", "Blendet das Restaurant im Feedbackformular aus. Das Feedback bleibt erhalten.", "Skryje restauraci ve formuláři zpětné vazby. Zpětná vazba zůstane zachována."],
-        ["Shows the restaurant in the feedback form again.", "Näyttää ravintolan taas palautelomakkeessa.", "Visar restaurangen i responsformuläret igen.", "Снова показывает ресторан в форме отзыва.", "Zeigt das Restaurant wieder im Feedbackformular an.", "Znovu zobrazí restauraci ve formuláři zpětné vazby."],
 
         ["Feedback Results", "Palautetulokset", "Responsresultat", "Результаты отзывов", "Feedback-Ergebnisse", "Výsledky zpětné vazby"],
         ["Explore feedback ratings and comments by topic.", "Tutustu aihekohtaisiin arvioihin ja kommentteihin.", "Utforska betyg och kommentarer per ämne.", "Изучайте оценки и комментарии по темам.", "Entdecken Sie Bewertungen und Kommentare nach Thema.", "Prohlížejte hodnocení a komentáře podle témat."],
@@ -498,29 +475,88 @@
         ["What was good?", "Mikä oli hyvää?", "Vad var bra?", "Что было хорошо?", "Was war gut?", "Co bylo dobré?"],
         ["What was bad?", "Mikä oli huonoa?", "Vad var dåligt?", "Что было плохо?", "Was war schlecht?", "Co bylo špatné?"],
         ["What could be improved?", "Mitä voisi parantaa?", "Vad kunde förbättras?", "Что можно улучшить?", "Was könnte verbessert werden?", "Co by se dalo zlepšit?"],
-    ]);
+        ["Clear teaching.", "Selkeää opetusta.", "Tydlig undervisning.", "Понятное преподавание.", "Klarer Unterricht.", "Srozumitelná výuka."],
+        ["Nothing major.", "Ei mitään erityistä.", "Inget större.", "Ничего существенного.", "Nichts Wesentliches.", "Nic zásadního."],
+        ["More exercises.", "Lisää harjoituksia.", "Fler övningar.", "Больше упражнений.", "Mehr Übungen.", "Více cvičení."],
+        ["Useful content.", "Hyödyllistä sisältöä.", "Användbart innehåll.", "Полезное содержание.", "Nützliche Inhalte.", "Užitečný obsah."],
+        ["Fast pace.", "Nopea tahti.", "Högt tempo.", "Быстрый темп.", "Hohes Tempo.", "Rychlé tempo."],
+        ["More examples.", "Lisää esimerkkejä.", "Fler exempel.", "Больше примеров.", "Mehr Beispiele.", "Více příkladů."],
+        ["Helpful teacher.", "Avulias opettaja.", "Hjälpsam lärare.", "Отзывчивый преподаватель.", "Hilfsbereite Lehrkraft.", "Ochotný učitel."],
+        ["Limited time.", "Aikaa oli rajallisesti.", "Begränsad tid.", "Мало времени.", "Begrenzte Zeit.", "Omezený čas."],
+        ["More Q&A sessions.", "Lisää kysymys- ja vastaustilaisuuksia.", "Fler frågestunder.", "Больше сессий вопросов и ответов.", "Mehr Frage-und-Antwort-Runden.", "Více diskusí s otázkami a odpověďmi."],
+        ["Modern design.", "Moderni ulkoasu.", "Modern design.", "Современный дизайн.", "Modernes Design.", "Moderní design."],
+        ["Navigation is confusing.", "Navigointi on sekavaa.", "Navigeringen är förvirrande.", "Навигация непонятна.", "Die Navigation ist verwirrend.", "Navigace je nepřehledná."],
+        ["Improve menus.", "Paranna valikoita.", "Förbättra menyerna.", "Улучшить меню.", "Menüs verbessern.", "Vylepšit nabídky."],
+        ["Good materials.", "Hyvät materiaalit.", "Bra material.", "Хорошие материалы.", "Gute Materialien.", "Dobré materiály."],
+        ["Some outdated files.", "Osa tiedostoista on vanhentuneita.", "Vissa filer är inaktuella.", "Некоторые файлы устарели.", "Einige Dateien sind veraltet.", "Některé soubory jsou zastaralé."],
+        ["Update documents.", "Päivitä dokumentit.", "Uppdatera dokumenten.", "Обновить документы.", "Dokumente aktualisieren.", "Aktualizovat dokumenty."],
+        ["Comfortable environment.", "Viihtyisä ympäristö.", "Trevlig miljö.", "Комфортная обстановка.", "Angenehme Umgebung.", "Příjemné prostředí."],
+        ["Room is sometimes noisy.", "Tila on joskus meluisa.", "Rummet är ibland bullrigt.", "В помещении иногда шумно.", "Der Raum ist manchmal laut.", "V místnosti je někdy hlučno."],
+        ["Improve sound insulation.", "Paranna äänieristystä.", "Förbättra ljudisoleringen.", "Улучшить звукоизоляцию.", "Schalldämmung verbessern.", "Zlepšit zvukovou izolaci."],
+        ["Friendly support.", "Ystävällistä tukea.", "Vänlig support.", "Доброжелательная поддержка.", "Freundlicher Support.", "Příjemná podpora."],
+        ["Long waiting times.", "Pitkät odotusajat.", "Långa väntetider.", "Долгое ожидание.", "Lange Wartezeiten.", "Dlouhé čekací doby."],
+        ["Add online appointments.", "Lisää verkkotapaamisia.", "Lägg till möten online.", "Добавить онлайн-запись.", "Online-Termine anbieten.", "Přidat online schůzky."],
+        ["Flexible learning.", "Joustava opiskelu.", "Flexibelt lärande.", "Гибкое обучение.", "Flexibles Lernen.", "Flexibilní výuka."],
+        ["Occasional technical problems.", "Satunnaisia teknisiä ongelmia.", "Enstaka tekniska problem.", "Периодические технические проблемы.", "Gelegentliche technische Probleme.", "Občasné technické problémy."],
+        ["Improve video quality.", "Paranna videon laatua.", "Förbättra videokvaliteten.", "Улучшить качество видео.", "Videoqualität verbessern.", "Zlepšit kvalitu videa."],
+        ["Clean facilities.", "Siistit tilat.", "Rena lokaler.", "Чистые помещения.", "Saubere Einrichtungen.", "Čisté prostory."],
+        ["Limited study spaces.", "Opiskelutiloja on vähän.", "Begränsat med studieplatser.", "Мало мест для занятий.", "Begrenzte Lernplätze.", "Málo studijních míst."],
+        ["Add more quiet areas.", "Lisää hiljaisia tiloja.", "Skapa fler tysta områden.", "Добавить тихие зоны.", "Mehr Ruhezonen schaffen.", "Přidat více tichých míst."],
+        ["Interesting event.", "Mielenkiintoinen tapahtuma.", "Intressant evenemang.", "Интересное мероприятие.", "Interessante Veranstaltung.", "Zajímavá akce."],
+        ["Crowded venue.", "Tapahtumapaikka oli ahdas.", "Trång lokal.", "Переполненное помещение.", "Überfüllter Veranstaltungsort.", "Přeplněné místo."],
+        ["Choose a larger room.", "Valitse suurempi tila.", "Välj ett större rum.", "Выбрать помещение побольше.", "Einen größeren Raum wählen.", "Vybrat větší místnost."],
+        ["Good overall experience.", "Kokonaisuutena hyvä kokemus.", "Bra helhetsupplevelse.", "В целом хороший опыт.", "Insgesamt eine gute Erfahrung.", "Celkově dobrá zkušenost."],
+        ["Communication could improve.", "Viestintää voisi parantaa.", "Kommunikationen kunde förbättras.", "Коммуникацию можно улучшить.", "Die Kommunikation könnte verbessert werden.", "Komunikaci by bylo možné zlepšit."],
+        ["Send updates more often.", "Lähetä päivityksiä useammin.", "Skicka uppdateringar oftare.", "Отправлять обновления чаще.", "Häufiger Updates senden.", "Posílat aktualizace častěji."],
 
-    addTranslations([
+        // Django-sovelluksen sivujen tekstit. Nämä eivät näy staattisessa
+        // demossa, joten ne pidetään omana ryhmänään.
+        ["Restaurants", "ravintolaa", "restauranger", "ресторанов", "Restaurants", "restaurací"],
+        ["Thank you for your feedback!", "Kiitos palautteestasi!", "Tack för din respons!", "Спасибо за ваш отзыв!", "Vielen Dank für Ihr Feedback!", "Děkujeme za vaši zpětnou vazbu!"],
+        ["Feedback saved successfully.", "Palaute tallennettiin onnistuneesti.", "Responsen sparades.", "Отзыв успешно сохранён.", "Feedback erfolgreich gespeichert.", "Zpětná vazba byla uložena."],
+        ["Thanks! Your earlier feedback for this topic was updated.", "Kiitos! Aiempi palautteesi tästä aiheesta päivitettiin.", "Tack! Din tidigare respons om det här ämnet uppdaterades.", "Спасибо! Ваш предыдущий отзыв по этой теме обновлён.", "Danke! Ihr früheres Feedback zu diesem Thema wurde aktualisiert.", "Děkujeme! Vaše dřívější zpětná vazba k tomuto tématu byla aktualizována."],
+        ["Give Another Feedback", "Anna uusi palaute", "Ge ny respons", "Оставить ещё отзыв", "Weiteres Feedback geben", "Napsat další zpětnou vazbu"],
+        ["Close", "Sulje", "Stäng", "Закрыть", "Schließen", "Zavřít"],
+        ["No feedback has been submitted yet.", "Palautetta ei ole vielä annettu.", "Ingen respons har lämnats ännu.", "Отзывов пока нет.", "Es wurde noch kein Feedback abgegeben.", "Zatím nebyla odeslána žádná zpětná vazba."],
+        ["Add New Restaurant", "Lisää uusi ravintola", "Lägg till en restaurang", "Добавить новый ресторан", "Neues Restaurant hinzufügen", "Přidat novou restauraci"],
+        ["Restaurant Name", "Ravintolan nimi", "Restaurangens namn", "Название ресторана", "Restaurantname", "Název restaurace"],
+        ["Enter restaurant name", "Anna ravintolan nimi", "Ange restaurangens namn", "Введите название ресторана", "Restaurantnamen eingeben", "Zadejte název restaurace"],
+        ["Add Restaurant", "Lisää ravintola", "Lägg till restaurang", "Добавить ресторан", "Restaurant hinzufügen", "Přidat restauraci"],
+        ["Existing Restaurants", "Nykyiset ravintolat", "Befintliga restauranger", "Существующие рестораны", "Vorhandene Restaurants", "Existující restaurace"],
+        ["Category", "Kategoria", "Kategori", "Категория", "Kategorie", "Kategorie"],
+        ["These are the restaurants the feedback form currently offers.", "Nämä ovat ravintolat, joista palautetta voi tällä hetkellä antaa.", "Det här är restaurangerna som responsformuläret erbjuder just nu.", "Это рестораны, по которым сейчас можно оставить отзыв.", "Dies sind die Restaurants, zu denen derzeit Feedback gegeben werden kann.", "Toto jsou restaurace, ke kterým lze nyní napsat zpětnou vazbu."],
+        ["Topics are defined in the feedback form configuration (feedback/constants.py). Every topic listed there appears in the feedback form and in this list automatically.", "Aiheet määritellään palautelomakkeen asetuksissa (feedback/constants.py). Jokainen siellä listattu aihe näkyy automaattisesti sekä lomakkeessa että tässä luettelossa.", "Ämnena definieras i responsformulärets konfiguration (feedback/constants.py). Varje ämne som listas där visas automatiskt i formuläret och i den här listan.", "Темы задаются в настройках формы отзыва (feedback/constants.py). Каждая тема из этого файла автоматически появляется в форме и в этом списке.", "Die Themen werden in der Konfiguration des Feedback-Formulars (feedback/constants.py) festgelegt. Jedes dort aufgeführte Thema erscheint automatisch im Formular und in dieser Liste.", "Témata se definují v konfiguraci formuláře zpětné vazby (feedback/constants.py). Každé zde uvedené téma se automaticky zobrazí ve formuláři i v tomto seznamu."],
+        ["Restaurants you add here appear in the feedback form immediately.", "Täällä lisätyt ravintolat näkyvät heti palautelomakkeessa.", "Restauranger du lägger till här visas direkt i responsformuläret.", "Добавленные здесь рестораны сразу появятся в форме отзыва.", "Hier hinzugefügte Restaurants erscheinen sofort im Feedback-Formular.", "Zde přidané restaurace se okamžitě zobrazí ve formuláři zpětné vazby."],
+        ["Delete", "Poista pysyvästi", "Ta bort permanent", "Удалить навсегда", "Endgültig löschen", "Trvale odstranit"],
+        ["Delete this restaurant and all of its feedback permanently?", "Poistetaanko ravintola ja kaikki sen palautteet pysyvästi?", "Ta bort restaurangen och all dess respons permanent?", "Удалить ресторан и все его отзывы навсегда?", "Restaurant und das gesamte zugehörige Feedback endgültig löschen?", "Trvale odstranit restauraci a veškerou její zpětnou vazbu?"],
+        ["Delete this feedback permanently?", "Poistetaanko palaute pysyvästi?", "Ta bort responsen permanent?", "Удалить отзыв навсегда?", "Dieses Feedback endgültig löschen?", "Trvale odstranit tuto zpětnou vazbu?"],
+        ["Delete removes the restaurant from the database together with all of its feedback.", "Delete poistaa ravintolan tietokannasta ja kaikki sen palautteet.", "Delete tar bort restaurangen från databasen tillsammans med all dess respons.", "Delete удаляет ресторан из базы данных вместе со всеми его отзывами.", "Delete entfernt das Restaurant samt dem gesamten zugehörigen Feedback aus der Datenbank.", "Delete trvale odstraní restauraci z databáze i s veškerou její zpětnou vazbou."],
+        ["Topic deleted permanently.", "Aihe poistettiin pysyvästi.", "Ämnet togs bort permanent.", "Тема удалена навсегда.", "Thema wurde endgültig gelöscht.", "Téma bylo trvale odstraněno."],
+        ["Feedback deleted successfully.", "Palaute poistettiin.", "Responsen togs bort.", "Отзыв удалён.", "Feedback wurde gelöscht.", "Zpětná vazba byla odstraněna."],
+        ["The feedback was not found.", "Palautetta ei löytynyt.", "Responsen hittades inte.", "Отзыв не найден.", "Das Feedback wurde nicht gefunden.", "Zpětná vazba nebyla nalezena."],
         ["Restaurant", "Ravintola", "Restaurang", "Ресторан", "Restaurant", "Restaurace"],
+        ["A topic with this name already exists.", "Tämän niminen aihe on jo olemassa.", "Det finns redan ett ämne med det här namnet.", "Тема с таким названием уже существует.", "Ein Thema mit diesem Namen existiert bereits.", "Téma s tímto názvem již existuje."],
+        ["The name can be at most 100 characters.", "Nimi voi olla enintään 100 merkkiä.", "Namnet får vara högst 100 tecken.", "Название может содержать не более 100 символов.", "Der Name darf höchstens 100 Zeichen lang sein.", "Název může mít nejvýše 100 znaků."],
+        ["The topic was not found.", "Aihetta ei löytynyt.", "Ämnet hittades inte.", "Тема не найдена.", "Das Thema wurde nicht gefunden.", "Téma nebylo nalezeno."],
+        ["Deactivate a restaurant to hide it from the feedback form. Its feedback is kept and the restaurant can be activated again at any time.", "Poista ravintola käytöstä, niin se piilotetaan palautelomakkeesta. Palautteet säilyvät ja ravintolan voi ottaa uudelleen käyttöön milloin tahansa.", "Inaktivera en restaurang för att dölja den i responsformuläret. Responsen sparas och restaurangen kan aktiveras igen när som helst.", "Отключите ресторан, чтобы скрыть его в форме отзыва. Отзывы сохраняются, и ресторан можно снова включить в любой момент.", "Deaktivieren Sie ein Restaurant, um es im Feedbackformular auszublenden. Das Feedback bleibt erhalten und das Restaurant kann jederzeit wieder aktiviert werden.", "Deaktivujte restauraci, aby se skryla ve formuláři zpětné vazby. Zpětná vazba zůstane zachována a restauraci lze kdykoli znovu aktivovat."],
+        ["Hides the restaurant from the feedback form. Its feedback is kept.", "Piilottaa ravintolan palautelomakkeesta. Palautteet säilyvät.", "Döljer restaurangen i responsformuläret. Responsen sparas.", "Скрывает ресторан в форме отзыва. Отзывы сохраняются.", "Blendet das Restaurant im Feedbackformular aus. Das Feedback bleibt erhalten.", "Skryje restauraci ve formuláři zpětné vazby. Zpětná vazba zůstane zachována."],
+        ["Shows the restaurant in the feedback form again.", "Näyttää ravintolan taas palautelomakkeessa.", "Visar restaurangen i responsformuläret igen.", "Снова показывает ресторан в форме отзыва.", "Zeigt das Restaurant wieder im Feedbackformular an.", "Znovu zobrazí restauraci ve formuláři zpětné vazby."],
         ["Comments", "Kommentit", "Kommentarer", "Комментарии", "Kommentare", "Komentáře"],
         ["Good:", "Hyvää:", "Bra:", "Хорошее:", "Gut:", "Dobré:"],
         ["Needs improvement:", "Kehitettävää:", "Behöver förbättras:", "Что улучшить:", "Verbesserungsbedarf:", "Co zlepšit:"],
         ["Ideas:", "Ideat:", "Idéer:", "Идеи:", "Ideen:", "Nápady:"],
         ["No feedback", "Ei palautteita", "Ingen respons", "Нет отзывов", "Kein Feedback", "Žádná zpětná vazba"],
-        ["Admin Dashboard", "Ylläpidon etusivu", "Administratörens startsida", "Панель администратора", "Admin-Dashboard", "Nástěnka správce"],
-        ["Admin navigation", "Ylläpidon navigaatio", "Administratörsnavigering", "Навигация администратора", "Admin-Navigation", "Navigace správce"],
-        ["No feedback has been submitted yet.", "Palautteita ei ole vielä annettu.", "Ingen respons har skickats ännu.", "Отзывы ещё не отправлялись.", "Es wurde noch kein Feedback abgegeben.", "Zatím nebyla odeslána žádná zpětná vazba."],
         ["View results", "Näytä tulokset", "Visa resultat", "Посмотреть результаты", "Ergebnisse ansehen", "Zobrazit výsledky"],
         ["Manage topics", "Hallinnoi aiheita", "Hantera ämnen", "Управление темами", "Themen verwalten", "Spravovat témata"],
-        ["Manage Topics", "Aiheiden hallinta", "Hantera ämnen", "Управление темами", "Themen verwalten", "Správa témat"],
         ["Add restaurants, rename them or deactivate them in Django administration. Only active topics appear on the feedback form.", "Lisää ravintoloita, nimeä niitä uudelleen tai poista ne käytöstä Djangon ylläpidossa. Vain aktiiviset aiheet näkyvät palautelomakkeella.", "Lägg till restauranger, byt namn på dem eller inaktivera dem i Djangos administration. Endast aktiva ämnen visas i formuläret.", "Добавляйте рестораны, переименовывайте их или отключайте в панели Django. В форме отображаются только активные темы.", "Fügen Sie Restaurants hinzu, benennen Sie sie um oder deaktivieren Sie sie in der Django-Verwaltung. Im Feedbackformular erscheinen nur aktive Themen.", "Přidávejte restaurace, přejmenovávejte je nebo deaktivujte v administraci Django. Ve formuláři se zobrazují pouze aktivní témata."],
         ["Open topic management", "Avaa aiheiden hallinta", "Öppna ämneshanteringen", "Открыть управление темами", "Themenverwaltung öffnen", "Otevřít správu témat"],
-        ["Topics", "Aiheet", "Ämnen", "Темы", "Themen", "Témata"],
-        ["Active", "Aktiivinen", "Aktiv", "Активно", "Aktiv", "Aktivní"],
-        ["Inactive", "Ei aktiivinen", "Inaktiv", "Неактивно", "Inaktiv", "Neaktivní"],
         ["Back to Admin", "Takaisin ylläpitoon", "Tillbaka till administrationen", "Назад в панель администратора", "Zurück zum Admin-Dashboard", "Zpět na nástěnku správce"],
         ["Django topic management", "Aiheiden hallinta Djangossa", "Ämneshantering i Django", "Управление темами Django", "Django-Themenverwaltung", "Správa témat v Djangu"]
+
     ]);
+
+    let languageTrigger = null;
+    let languageMenu = null;
 
     function ensureLanguageControls() {
         const header = document.querySelector(".site-header");
@@ -528,53 +564,8 @@
             return [];
         }
 
-        let switcher = header.querySelector(".language-switcher");
-        if (!switcher) {
-            switcher = document.createElement("div");
-            switcher.className = "language-switcher";
-            switcher.setAttribute("role", "group");
-            header.insertBefore(switcher, header.firstChild);
-        }
-
-        if (!switcher.hasAttribute("data-i18n-aria")) {
-            switcher.dataset.i18nAria = "chooseLanguage";
-        }
-
-        languageNames.forEach(([code, name]) => {
-            if (switcher.querySelector(`[data-language="${code}"]`)) {
-                return;
-            }
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "language-option";
-            button.dataset.language = code;
-            button.lang = code;
-            button.setAttribute("aria-label", name);
-            button.title = name;
-            button.setAttribute("aria-pressed", "false");
-            renderLanguageFlag(button, code);
-            switcher.appendChild(button);
-        });
-
-        switcher.querySelectorAll(".language-option").forEach(button => {
-            renderLanguageFlag(button, button.dataset.language);
-        });
-
-        const nav = header.querySelector(".nav-links");
-        const isStaticPage = nav && nav.querySelector('a[href="index.html"]');
-        if (isStaticPage && !nav.querySelector('a[href="manage_topics.html"]')) {
-            const manageLink = document.createElement("a");
-            manageLink.href = "manage_topics.html";
-            manageLink.textContent = "Manage Topics";
-            nav.appendChild(manageLink);
-        }
-        if (isStaticPage && !nav.querySelector('a[href="feedback_results.html"]')) {
-            const resultsLink = document.createElement("a");
-            resultsLink.href = "feedback_results.html";
-            resultsLink.textContent = "Results";
-            nav.appendChild(resultsLink);
-        }
-
+        // Kirjautumispainikkeet varmistetaan ennen kielivalitsinta, jotta
+        // kielivalitsin on jokaisella sivulla oikeassa reunassa.
         let actions = header.querySelector(".auth-actions");
         if (!actions) {
             actions = document.createElement("div");
@@ -595,20 +586,111 @@
             actions.insertBefore(themeButton, actions.firstChild);
         }
 
+        let switcher = header.querySelector(".language-switcher");
+        if (!switcher) {
+            switcher = document.createElement("div");
+            switcher.className = "language-switcher";
+            switcher.setAttribute("role", "group");
+            header.appendChild(switcher);
+        }
+
+        if (!switcher.hasAttribute("data-i18n-aria")) {
+            switcher.dataset.i18nAria = "chooseLanguage";
+        }
+
+        // Selainten <select>-elementti ei näytä lippukuvia, joten kielivalitsin
+        // rakennetaan painikkeesta ja avattavasta listasta.
+        let trigger = switcher.querySelector(".language-current");
+        if (!trigger) {
+            trigger = document.createElement("button");
+            trigger.type = "button";
+            trigger.className = "language-current";
+            trigger.setAttribute("aria-haspopup", "listbox");
+            trigger.setAttribute("aria-expanded", "false");
+            trigger.setAttribute("aria-controls", "language-menu");
+            trigger.dataset.i18nAria = "chooseLanguage";
+
+            const currentFlag = document.createElement("span");
+            currentFlag.className = "language-current-flag";
+            currentFlag.setAttribute("aria-hidden", "true");
+
+            const currentName = document.createElement("span");
+            currentName.className = "language-current-name";
+
+            const chevron = document.createElement("span");
+            chevron.className = "language-chevron";
+            chevron.setAttribute("aria-hidden", "true");
+
+            trigger.append(currentFlag, currentName, chevron);
+            switcher.appendChild(trigger);
+        }
+
+        let menu = switcher.querySelector(".language-menu");
+        if (!menu) {
+            menu = document.createElement("ul");
+            menu.className = "language-menu";
+            menu.id = "language-menu";
+            menu.setAttribute("role", "listbox");
+            menu.dataset.i18nAria = "chooseLanguage";
+            menu.hidden = true;
+            switcher.appendChild(menu);
+        }
+
+        languageTrigger = trigger;
+        languageMenu = menu;
+
+        languageNames.forEach(([code, name]) => {
+            if (menu.querySelector(`[data-language="${code}"]`)) {
+                return;
+            }
+
+            const item = document.createElement("li");
+            item.className = "language-menu-item";
+            item.setAttribute("role", "none");
+
+            const option = document.createElement("button");
+            option.type = "button";
+            option.className = "language-option";
+            option.dataset.language = code;
+            option.lang = code;
+            option.setAttribute("role", "option");
+            option.setAttribute("aria-selected", "false");
+            option.innerHTML = getLanguageFlagMarkup(code);
+
+            const nameLabel = document.createElement("span");
+            nameLabel.className = "language-option-name";
+            nameLabel.textContent = name;
+            option.appendChild(nameLabel);
+
+            item.appendChild(option);
+            menu.appendChild(item);
+        });
+
+        const nav = header.querySelector(".nav-links");
+        const isStaticPage = nav && nav.querySelector('a[href="index.html"]');
+        if (isStaticPage && !nav.querySelector('a[href="feedback_results.html"]')) {
+            const resultsLink = document.createElement("a");
+            resultsLink.href = "feedback_results.html";
+            resultsLink.textContent = "Results";
+            nav.appendChild(resultsLink);
+        }
+
         return Array.from(switcher.querySelectorAll(".language-option"));
     }
 
     const languageOptions = ensureLanguageControls();
-
-    if (languageOptions.length === 0) {
-        return;
-    }
 
     const themeStorageKey = "feedback-system-theme";
     const themeButton = document.getElementById("theme-toggle");
 
     function applyTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
+
+        // Sivuilla, joilla ei ole otsaketta, teema asetetaan ilman painiketta.
+        if (!themeButton) {
+            return;
+        }
+
         themeButton.textContent = theme === "dark" ? "☀️" : "🌙";
         themeButton.setAttribute(
             "aria-label",
@@ -629,15 +711,17 @@
         : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     applyTheme(preferredTheme);
 
-    themeButton.addEventListener("click", () => {
-        const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        try {
-            localStorage.setItem(themeStorageKey, nextTheme);
-        } catch (error) {
-            console.error("Could not save the theme preference:", error);
-        }
-        applyTheme(nextTheme);
-    });
+    if (themeButton) {
+        themeButton.addEventListener("click", () => {
+            const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            try {
+                localStorage.setItem(themeStorageKey, nextTheme);
+            } catch (error) {
+                console.error("Could not save the theme preference:", error);
+            }
+            applyTheme(nextTheme);
+        });
+    }
 
     const originalText = new WeakMap();
     const originalAttributes = new WeakMap();
@@ -647,12 +731,10 @@
         if (language === "en") {
             return value;
         }
-        const topicCount = value.match(/^(\d+) (Topics?|Restaurants?)$/);
+        const topicCount = value.match(/^(\d+) Topics?$/);
         if (topicCount) {
-            const noun = topicCount[2].startsWith("Restaurant")
-                ? (topicCount[1] === "1" ? "Restaurant" : "Restaurants")
-                : (topicCount[1] === "1" ? "Topic" : "Topics");
-            return `${topicCount[1]} ${getTranslation(noun, language)}`;
+            const word = topicCount[1] === "1" ? "Topic" : "Topics";
+            return `${topicCount[1]} ${getTranslation(word, language)}`;
         }
         const reviewCount = value.match(/^(\d+) reviews$/);
         if (reviewCount) {
@@ -761,8 +843,24 @@
         translateSubtree(document.documentElement, language);
 
         languageOptions.forEach(option => {
-            option.setAttribute("aria-pressed", String(option.dataset.language === language));
+            const isActive = option.dataset.language === language;
+            option.setAttribute("aria-selected", String(isActive));
+            option.classList.toggle("is-active", isActive);
         });
+
+        // Valittu kieli ja sen lippu näkyvät myös suljetussa valitsimessa.
+        if (languageTrigger) {
+            const current = languageNames.find(([code]) => code === language);
+            const currentFlag = languageTrigger.querySelector(".language-current-flag");
+            const currentName = languageTrigger.querySelector(".language-current-name");
+            if (currentFlag) {
+                currentFlag.innerHTML = getLanguageFlagMarkup(language);
+            }
+            if (currentName && current) {
+                currentName.textContent = current[1];
+            }
+            languageTrigger.lang = language;
+        }
     }
 
     let savedLanguage = "en";
@@ -779,10 +877,84 @@
 
     applyLanguage(savedLanguage);
 
+    function setLanguageMenuOpen(open) {
+        if (!languageTrigger || !languageMenu) {
+            return;
+        }
+        languageMenu.hidden = !open;
+        languageTrigger.setAttribute("aria-expanded", String(open));
+        if (open) {
+            const selected = languageMenu.querySelector('.language-option[aria-selected="true"]');
+            const first = languageMenu.querySelector(".language-option");
+            (selected || first).focus();
+        }
+    }
+
+    if (languageTrigger && languageMenu) {
+        languageTrigger.addEventListener("click", () => {
+            setLanguageMenuOpen(languageMenu.hidden);
+        });
+
+        languageTrigger.addEventListener("keydown", event => {
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                setLanguageMenuOpen(true);
+            }
+        });
+
+        languageMenu.addEventListener("keydown", event => {
+            const options = Array.from(languageMenu.querySelectorAll(".language-option"));
+            if (!options.length) {
+                return;
+            }
+            const index = options.indexOf(document.activeElement);
+
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                const step = event.key === "ArrowDown" ? 1 : -1;
+                options[(index + step + options.length) % options.length].focus();
+            } else if (event.key === "Home") {
+                event.preventDefault();
+                options[0].focus();
+            } else if (event.key === "End") {
+                event.preventDefault();
+                options[options.length - 1].focus();
+            }
+        });
+
+        document.addEventListener("click", event => {
+            if (!languageMenu.hidden && !languageTrigger.parentElement.contains(event.target)) {
+                setLanguageMenuOpen(false);
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && !languageMenu.hidden) {
+                setLanguageMenuOpen(false);
+                languageTrigger.focus();
+            }
+        });
+
+        // Valikko suljetaan, kun fokus siirtyy valitsimen ulkopuolelle
+        // esimerkiksi Tab-näppäimellä.
+        languageTrigger.parentElement.addEventListener("focusout", event => {
+            const nextFocus = event.relatedTarget;
+            if (!languageMenu.hidden &&
+                (!nextFocus || !languageTrigger.parentElement.contains(nextFocus))) {
+                setLanguageMenuOpen(false);
+            }
+        });
+    }
+
+    // Valittu kieli vaihdetaan ja tallennetaan, kun listan kohdetta klikataan.
     languageOptions.forEach(option => {
         option.addEventListener("click", () => {
             const language = option.dataset.language;
             applyLanguage(language);
+            setLanguageMenuOpen(false);
+            if (languageTrigger) {
+                languageTrigger.focus();
+            }
 
             try {
                 localStorage.setItem("feedback-system-language", language);

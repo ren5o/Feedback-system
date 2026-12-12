@@ -1,9 +1,5 @@
 @charset "UTF-8";
-
-/* improvements.css ladataan jokaisessa pohjassa omalla <link>-tagilla ja
-   versioituna, joten sitä ei @importata tässä. Import lataisi saman tiedoston
-   toisen kerran ilman versiota ja häviäisi silti aina myöhemmin tulevalle
-   <link>-tagille. */
+@import url("improvements.css");
 
 /* =========================================================
    FEEDBACK SYSTEM 2026 – KOKO SOVELLUKSEN CSS
@@ -17,7 +13,7 @@
    (oletus) ja vaalea teema.
    ========================================================= */
 
-/* ---------- DARK MODE – oletusteema ---------- */
+/* ---------- BLACK THEME – oletusteema ---------- */
 
 :root {
     /* Selaimen omat lomakekontrollit (valikon pudotuslista, vierityspalkit)
@@ -25,16 +21,16 @@
     color-scheme: dark;
 
     /* Perusvärit */
-    --white: #fffaf7;
-    --cream: #fff0e7;
+    --white: #f5f5f5;
+    --cream: #ffffff;
     --orange: #ff922f;
     --pink: #ff4d6d;
     --dark: #000000;
 
     /* Läpinäkyvät pinnat ja tekstit */
     --muted: rgba(255, 255, 255, 0.85);
-    --glass: rgba(255, 255, 255, 0.12);
-    --glass-border: rgba(255, 255, 255, 0.25);
+    --glass: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.2);
 
     /* Lomakekentät (input, select, textarea) – tummalla pohjalla kentät
        ovat tummia, jotta lomake sulautuu muuhun teemaan. */
@@ -44,25 +40,6 @@
     --field-border-hover: rgba(255, 255, 255, 0.75);
     --field-placeholder: rgba(255, 255, 255, 0.55);
     --field-option-bg: #141414;
-
-    /* Toimintopainikkeet ja tilamerkit (käytöstä poisto, poisto, tila) sekä
-       onnistumisviestit. Värit on koottu tänne, jotta vaalea teema voi
-       tummentaa ne ja kontrasti riittää molemmilla pohjilla. */
-    --action-btn-bg: rgba(255, 255, 255, 0.12);
-    --action-btn-border: rgba(255, 255, 255, 0.5);
-    --action-btn-text: #ffffff;
-
-    --danger-bg: rgba(255, 107, 107, 0.18);
-    --danger-bg-hover: rgba(255, 107, 107, 0.32);
-    --danger-border: rgba(255, 107, 107, 0.75);
-    --danger-border-hover: #ff6b6b;
-    --danger-text: #ffd9d9;
-
-    --success-bg: rgba(40, 200, 110, 0.25);
-    --success-text: #d2ffda;
-
-    --inactive-bg: rgba(255, 255, 255, 0.15);
-    --inactive-text: #ffffff;
 
     /* Korostusvärit */
     --accent-strong: #ffb347;
@@ -88,10 +65,22 @@
     --toggle-hover-border: var(--glass-border);
 
     /* Etusivun tausta ja koristeet */
-    --landing-bg: #000000;
-    --landing-glow-opacity: 0;
-    --wave-opacity: 0;
-    --wave-secondary-opacity: 0;
+    --landing-bg:
+        radial-gradient(
+            ellipse at 90% 40%,
+            rgba(70, 70, 70, 0.28),
+            transparent 45%
+        ),
+        linear-gradient(
+            120deg,
+            #202020 0%,
+            #101010 42%,
+            #050505 74%,
+            #000000 100%
+        );
+    --landing-glow-opacity: 1;
+    --wave-opacity: 0.8;
+    --wave-secondary-opacity: 0.7;
 }
 
 /* ---------- LIGHT MODE ---------- */
@@ -104,7 +93,7 @@
     --cream: #fff3e8;
     --orange: #ff922f;
     --pink: #ff4d6d;
-    --dark: #ffffff;
+    --dark: #f5f3fb;
 
     /* Läpinäkyvät pinnat ja tekstit */
     --muted: rgba(33, 27, 60, 0.78);
@@ -119,32 +108,14 @@
     --field-placeholder: #817b9b;
     --field-option-bg: #ffffff;
 
-    /* Toimintopainikkeet ja tilamerkit – vaalealla pohjalla tummemmat sävyt,
-       jotta teksti erottuu valkoisesta taustasta. */
-    --action-btn-bg: rgba(55, 42, 105, 0.08);
-    --action-btn-border: rgba(55, 42, 105, 0.38);
-    --action-btn-text: #211b3c;
-
-    --danger-bg: rgba(178, 32, 32, 0.1);
-    --danger-bg-hover: rgba(178, 32, 32, 0.18);
-    --danger-border: rgba(178, 32, 32, 0.6);
-    --danger-border-hover: #b22020;
-    --danger-text: #8c1d1d;
-
-    --success-bg: rgba(24, 128, 72, 0.16);
-    --success-text: #14663a;
-
-    --inactive-bg: rgba(55, 42, 105, 0.12);
-    --inactive-text: #211b3c;
-
     /* Korostusvärit – vaalealla pohjalla tummempi oranssi
        (tekstikäytössä tummempi sävy pitää kontrastin riittävänä). */
-    --accent-strong: #854500;
-    --accent-text: #714000;
+    --accent-strong: #c46805;
+    --accent-text: #ff922f;
     --accent-number: #e68c33;
     --accent-count: #e68c33;
     --accent-step: #e68c33;
-    --accent-label: #854500;
+    --accent-label: #c56703;
 
     /* Reunat, taustat ja varjot */
     --focus-ring: #ffbd72;
@@ -162,10 +133,21 @@
     --toggle-hover-border: rgba(55, 42, 105, 0.38);
 
     /* Etusivun tausta ja koristeet */
-    --landing-bg: #ffffff;
-    --landing-glow-opacity: 0;
-    --wave-opacity: 0;
-    --wave-secondary-opacity: 0;
+    --landing-bg:
+        radial-gradient(
+            ellipse at 90% 40%,
+            rgba(218, 179, 255, 0.45),
+            transparent 48%
+        ),
+        linear-gradient(
+            120deg,
+            #f5edff 0%,
+            #e9eaff 45%,
+            #f5e9f4 100%
+        );
+    --landing-glow-opacity: 0.18;
+    --wave-opacity: 0.12;
+    --wave-secondary-opacity: 0.08;
 }
 
 *,
@@ -243,6 +225,11 @@ textarea:focus-visible {
 
 .wrap {
     width: min(1200px, 90%);
+    margin-inline: auto;
+}
+
+.wrap-header {
+    width: min(1200px, 95%);
     margin-inline: auto;
 }
 
@@ -353,12 +340,10 @@ textarea:focus-visible {
 .site-header {
     position: relative;
     z-index: 10;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
-
     padding: 24px 0;
 }
 
@@ -373,18 +358,16 @@ textarea:focus-visible {
 .auth-actions {
     display: flex;
     align-items: center;
-    gap: 30px;
+    justify-content: flex-end;
 }
 
 .nav-links a {
     display: inline-flex;
     align-items: center;
-
+    min-width: fit-content;
     min-height: 40px;
-    padding: 8px 2px;
-
+    padding: 8px 10px;
     border-bottom: 3px solid transparent;
-
     font-size: 15px;
     font-weight: 500;
 }
@@ -395,36 +378,151 @@ textarea:focus-visible {
     border-bottom-color: var(--orange);
 }
 
+/* Ylläpitolinkit näytetään vain admin-roolissa. main.js lisää bodyyn
+   .is-admin-luokan, kun demo-rooli on admin. */
+body:not(.is-admin) [data-admin-only] {
+    display: none !important;
+}
+
 .auth-actions {
     gap: 12px;
+    min-width: fit-content;
 }
 
 .language-switcher {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 5px;
 }
 
-.language-option {
+/* Valittu kieli: lippu, kielen nimi ja chevron. */
+.language-current {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-width: 38px;
+    gap: 8px;
     min-height: 40px;
-    padding: 4px;
+    padding: 6px 10px;
     border: 1px solid transparent;
-    border-radius: 9px;
+    border-radius: 12px;
     background: transparent;
     color: inherit;
-    font-size: 23px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
     line-height: 1;
+    cursor: pointer;
     transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.language-option:hover,
-.language-option[aria-pressed="true"] {
+.language-current:hover,
+.language-current[aria-expanded="true"] {
     border-color: var(--glass-border);
     background: var(--glass);
+}
+
+.language-current:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.language-current-flag {
+    display: inline-flex;
+    align-items: center;
+}
+
+.language-current .language-flag {
+    width: 22px;
+    height: 15px;
+}
+
+.language-current-name {
+    white-space: nowrap;
+}
+
+.language-chevron {
+    width: 8px;
+    height: 8px;
+    margin-left: 2px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 160ms ease;
+}
+
+.language-current[aria-expanded="true"] .language-chevron {
+    transform: translateY(1px) rotate(-135deg);
+}
+
+/* Avattava kielilista: jokaisen kielen edessä on lippu. */
+.language-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 190px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border: 1px solid var(--field-border);
+    border-radius: 14px;
+    background: var(--field-option-bg);
+    color: var(--field-text);
+    box-shadow: var(--card-shadow);
+}
+
+.language-menu-item {
+    display: block;
+}
+
+.language-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.language-option:hover {
+    border-color: var(--field-border);
+    background: var(--field-bg);
+}
+
+/* Näppäimistön fokus näkyy listan sisällä selvästi mutta ei vuoda reunojen yli. */
+.language-option:focus-visible {
+    border-color: var(--field-border);
+    background: var(--field-bg);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+}
+
+.language-option.is-active {
+    border-color: var(--orange);
+    background: rgba(255, 146, 47, 0.16);
+}
+
+.language-option.is-active::after {
+    content: "✓";
+    margin-left: auto;
+    color: var(--orange);
+    font-size: 0.9rem;
+}
+
+.language-option-name {
+    white-space: nowrap;
 }
 
 .language-flag {
@@ -435,39 +533,6 @@ textarea:focus-visible {
     border-radius: 3px;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 1px 2px rgba(15, 23, 42, 0.25);
     pointer-events: none;
-}
-
-/* Ylätunnisteen ylärivi: kielivalitsin, nimi ja kirjautumispainikkeet
-   samalla rivillä, navigaatio omalla rivillään. Kaikki sivut käyttävät
-   samaa rakennetta ja samaa mitoitusta. */
-.site-header {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr) max-content;
-    gap: 8px 20px;
-}
-
-.site-header > .language-switcher {
-    grid-column: 1;
-    grid-row: 1;
-}
-
-.site-header > .brand {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-}
-
-.site-header > .auth-actions {
-    grid-column: 3;
-    grid-row: 1;
-    margin-left: 0;
-}
-
-.site-header > .nav-links {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-content: flex-end;
-    width: 100%;
 }
 
 .mobile-toggle {
@@ -497,7 +562,7 @@ textarea:focus-visible {
     gap: 12px;
 
     min-height: 46px;
-    min-width: 125px;
+    min-width: fit-content;
 
     padding: 11px 25px;
 
@@ -802,6 +867,16 @@ textarea:focus-visible {
     text-decoration: underline;
 }
 
+/* Demo-kirjautumisen ohje. Kertoo, millä tunnuksilla ylläpitäjän
+   näkymän saa auki, koska staattisessa demossa ei ole oikeaa backendia. */
+.login-demo-hint {
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
 .form-error {
     min-height: 20px;
     margin-top: 12px;
@@ -860,10 +935,7 @@ textarea:focus-visible {
 /* Kortti ei ole klikattava, joten hover ei nosta sitä eikä lisää varjoa.
    Ainoa hover-tehoste on Give Feedback -painikkeessa. */
 
-/* Sama ikonilaatta palvelee dashboardin korttia ja About-sivun
-   vaihenumeroa (.about-step viimeistelee vain värin ja fontin). */
-.topic-icon,
-.about-step {
+.topic-icon {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -932,19 +1004,6 @@ textarea:focus-visible {
 .feedback-heading p {
     color: var(--muted);
     font-size: 18px;
-}
-
-/* Näyttää kenen käyttäjän nimissä palaute tallennetaan. */
-
-.feedback-author {
-    margin-top: 10px;
-
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.feedback-author strong {
-    color: var(--white);
 }
 
 .feedback-card {
@@ -1156,6 +1215,14 @@ textarea:focus-visible {
 
 .feedback-actions .btn {
     min-height: 50px;
+}
+
+.feedback-status {
+    min-height: 20px;
+    margin-top: 20px;
+
+    color: #d2ffda;
+    font-weight: 600;
 }
 
 /* 12. ADMIN DASHBOARD */
@@ -1405,13 +1472,11 @@ textarea:focus-visible {
     min-width: 190px;
 }
 
-/* Toimintojen vahvistusviesti näkyy sekä tummalla että vaalealla pohjalla:
-   väri tulee teeman muuttujasta. */
 .manage-message {
     min-height: 24px;
     margin-top: 18px;
 
-    color: var(--success-text);
+    color: #d2ffda;
     font-weight: 600;
 }
 
@@ -1450,13 +1515,13 @@ textarea:focus-visible {
 }
 
 .topic-status.active {
-    background: var(--success-bg);
-    color: var(--success-text);
+    background: rgba(40, 200, 110, 0.25);
+    color: #b8ffd0;
 }
 
 .topic-status.inactive {
-    background: var(--inactive-bg);
-    color: var(--inactive-text);
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
 }
 
 .topic-table-actions {
@@ -1466,16 +1531,15 @@ textarea:focus-visible {
 }
 
 .topic-edit-btn,
-.topic-toggle-btn,
-.topic-delete-btn {
+.topic-toggle-btn {
     min-height: 44px;
     padding: 10px 14px;
 
-    border: 1px solid var(--action-btn-border);
+    border: 1px solid rgba(255, 255, 255, 0.5);
     border-radius: 12px;
 
-    background: var(--action-btn-bg);
-    color: var(--action-btn-text);
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
 
     font-size: 14px;
     font-weight: 700;
@@ -1488,23 +1552,9 @@ textarea:focus-visible {
     color: #21135a;
 }
 
-/* Pysyvä poisto erottuu käytöstä poistamisesta punaisella värillä. */
-.topic-delete-btn {
-    border-color: var(--danger-border);
-
-    background: var(--danger-bg);
-    color: var(--danger-text);
-}
-
 .topic-edit-btn:hover,
 .topic-toggle-btn:hover {
     filter: brightness(1.1);
-}
-
-.topic-delete-btn:hover {
-    border-color: var(--danger-border-hover);
-
-    background: var(--danger-bg-hover);
 }
 
 .manage-back {
@@ -1673,31 +1723,17 @@ textarea:focus-visible {
     line-height: 1.6;
 }
 
-/* 15. ABOUT – SAMA MITOITUS KUIN MUUILLA SIVUILLA */
+/* 15. ABOUT – LYHYT JA KOMPAKTI VERSIO */
 
-/* Sivun säiliö (.dashboard-container.wrap) ja otsikkoalue
-   (.dashboard-header) tulevat yhteisistä säännöistä. Kortit, osiot ja
-   painikkeet käyttävät samoja mittoja kuin dashboardin kortit, joten
-   sisältö on samassa linjassa ja saman levyinen. */
-
-/* Sama keskitetty sisältöpalsta kuin dashboardin yksittäisellä kortilla. */
-.about-card,
-.about-section,
-.about-actions {
-    max-width: 1000px;
-    margin-inline: auto;
-}
-
-/* Korttien sisätila ja pyöristys kuten dashboardin kortissa. */
-.about-card,
-.about-feature-card {
-    padding: 38px 32px;
-
-    border-radius: 24px;
-}
+/* Sivun säiliö ja otsikkoalue tulevat muiden sivujen luokista
+   (.dashboard-container, .dashboard-header), joten About skaalautuu
+   samalla tavalla kuin muutkin sivut. */
 
 .about-card {
+    padding: 26px 30px;
     margin-bottom: 20px;
+
+    border-radius: 23px;
 }
 
 .about-card h2,
@@ -1708,23 +1744,18 @@ textarea:focus-visible {
     font-size: clamp(1.5rem, 2.5vw, 2rem);
 }
 
-.about-card p,
-.about-feature-card p {
+.about-card p {
     color: var(--muted);
-    font-size: 17px;
-    line-height: 1.7;
+    font-size: 15px;
+    line-height: 1.75;
 }
 
 .about-card p:last-child {
     margin-bottom: 0;
 }
 
-.about-feature-card p {
-    margin: 0;
-}
-
 .about-section {
-    margin-block: 28px;
+    margin: 28px 0;
 }
 
 .about-section > h2 {
@@ -1735,17 +1766,36 @@ textarea:focus-visible {
 .about-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    /* Sama väli kuin dashboardin korttiruudukossa. */
-    gap: 26px;
+    gap: 18px;
 }
 
-/* Vaihenumero käyttää samaa ikonilaattaa kuin dashboardin kortti. */
-.about-step {
-    margin-bottom: 18px;
+.about-feature-card {
+    min-width: 0;
+    padding: 22px;
 
+    border-radius: 20px;
+
+    transition:
+        transform 0.2s,
+        border-color 0.2s;
+}
+
+.about-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    margin-bottom: 13px;
+
+    border-radius: 14px;
+
+    background: rgba(255, 146, 47, 0.2);
     color: var(--accent-step);
 
-    font-size: 26px;
+    font-size: 20px;
     font-weight: 700;
 }
 
@@ -1753,7 +1803,15 @@ textarea:focus-visible {
     margin: 0 0 12px;
 
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 25px;
+    font-size: 21px;
+}
+
+.about-feature-card p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
 }
 
 .about-development-note {
@@ -1774,7 +1832,7 @@ textarea:focus-visible {
     flex-wrap: wrap;
     gap: 18px;
 
-    margin-top: 55px;
+    margin-top: 28px;
 }
 
 .about-primary-button {
@@ -1784,41 +1842,47 @@ textarea:focus-visible {
 
 /* 16. TABLETTINÄKYMÄ */
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
+
+    .mobile-toggle {
+        display: inline-flex;
+        margin-left: auto;
+    }
 
     .site-header {
         flex-wrap: wrap;
-    }
-
-    .site-header {
-        grid-template-columns: max-content minmax(0, 1fr);
-    }
-
-    .site-header > .brand {
-        grid-column: 2;
-        grid-row: 1;
-    }
-
-    .site-header > .auth-actions {
-        grid-column: 2;
-        grid-row: 2;
-        justify-self: end;
+        height: fit-content;
     }
 
     .nav-links {
-        order: 3;
+        display: none;
         width: 100%;
+        order: 4;
+        /* Rivittyy tarvittaessa kahdelle riville, jotta kaikki linkit
+           (myös ylläpidon linkit) mahtuvat kapeallekin näytölle. */
+        flex-flow: row wrap;
         justify-content: center;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
     }
 
-    .site-header > .nav-links {
-        grid-column: 1 / -1;
-        grid-row: 3;
+    .site-header.menu-open .nav-links,
+    .site-header.menu-open .auth-actions {
+        display: flex;
     }
 
     .auth-actions {
+        order: 2;
         margin-left: auto;
     }
+
+    .language-switcher {
+        order: 3;
+    }
+}
+
+@media (max-width: 1000px) {
 
     .hero {
         min-height: 480px;
@@ -1835,7 +1899,7 @@ textarea:focus-visible {
 
 /* 17. PUHELINNÄKYMÄ */
 
-@media (max-width: 680px) {
+@media (max-width: 700px) {
 
     .wrap {
         width: 92%;
@@ -1847,85 +1911,18 @@ textarea:focus-visible {
         padding: 18px 0;
     }
 
-    .language-switcher {
-        grid-column: 1;
-        grid-row: 1;
-        gap: 1px;
+    .language-current {
+        min-height: 44px;
+        padding: 8px 10px;
     }
 
     .language-option {
-        min-width: 36px;
         min-height: 44px;
-        font-size: 21px;
-    }
-
-    .site-header .language-option {
-        min-width: 36px;
-        min-height: 44px;
-    }
-
-    .site-header {
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 8px 12px;
-    }
-
-    .site-header > .language-switcher {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .site-header > .brand {
-        grid-column: 1 / -1;
-        grid-row: 2;
-    }
-
-    .site-header > .mobile-toggle {
-        grid-column: 2;
-        grid-row: 1;
-    }
-
-    .site-header > .nav-links {
-        grid-column: 1 / -1;
-        grid-row: 3;
-    }
-
-    .site-header > .auth-actions {
-        grid-column: 1 / -1;
-        grid-row: 4;
+        font-size: 1rem;
     }
 
     .brand {
         font-size: 1.45rem;
-    }
-
-    .mobile-toggle {
-        display: inline-flex;
-        margin-left: auto;
-    }
-
-    .nav-links,
-    .auth-actions {
-        display: none;
-        order: 5;
-
-        width: 100%;
-
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-
-        text-align: center;
-    }
-
-    .site-header.menu-open .nav-links,
-    .site-header.menu-open .auth-actions {
-        display: flex;
-    }
-
-    /* Linkit keskitetään sisällön levyisinä, jolloin aktiivisen sivun
-       alleviivaus ei veny koko valikon levyiseksi. */
-    .site-header.menu-open .nav-links {
-        align-items: center;
     }
 
     .nav-links a {
@@ -1933,8 +1930,12 @@ textarea:focus-visible {
         padding: 12px;
     }
 
+    /* Painikkeet pysyvät oman levyisinään myös puhelimella, jotta yksi
+       painike ei veny koko rivin levyiseksi. */
     .auth-actions .btn {
-        width: 100%;
+        width: auto;
+        min-width: 125px;
+        max-width: 100%;
     }
 
     /* Etusivu. */
@@ -2134,16 +2135,19 @@ textarea:focus-visible {
         flex-direction: column;
     }
 
-    /* About. Sisältö noudattaa samoja mitoituksia kuin dashboard. */
+    /* About. */
 
-    .about-card,
-    .about-feature-card {
-        padding: 28px 24px;
+    .about-card {
+        padding: 22px 20px;
     }
 
     .about-grid {
         grid-template-columns: 1fr;
         gap: 15px;
+    }
+
+    .about-feature-card {
+        padding: 22px 20px;
     }
 
     .about-actions {
@@ -2244,7 +2248,7 @@ textarea:focus-visible {
 }
 
 /* Säilyttää responsiivisuuden puhelimilla. */
-@media (max-width: 680px) {
+@media (max-width: 700px) {
     .dashboard-container .topics-grid {
         grid-template-columns: 1fr;
     }
@@ -2408,7 +2412,7 @@ textarea:focus-visible {
     }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 700px) {
 
     /* Tilastot allekkain puhelimella. */
     .results-stats {
@@ -2434,18 +2438,11 @@ textarea:focus-visible {
     padding: 0;
     border: 1px solid var(--glass-border);
     border-radius: 50%;
-    background: #111111;
-    color: #ffffff;
+    background: var(--glass);
     color: inherit;
     font-size: 22px;
     line-height: 1;
     transition: background-color 160ms ease, transform 160ms ease;
-}
-
-:root[data-theme="light"] .theme-toggle {
-    border-color: #111111;
-    background: #ffffff;
-    color: #111111;
 }
 
 .theme-toggle:hover {
@@ -2454,56 +2451,45 @@ textarea:focus-visible {
     background: var(--toggle-hover);
 }
 
-@media (max-width: 680px) {
+@media (max-width: 830px) {
     .site-header .auth-actions.has-theme-toggle {
         display: flex;
         flex-direction: row;
         align-items: center;
         justify-content: flex-end;
         width: auto;
-        margin-left: auto;
-    }
-
-    .site-header > .auth-actions.has-theme-toggle {
-        grid-column: 1 / -1;
-        grid-row: 4;
-        justify-self: end;
     }
 
     .site-header .auth-actions.has-theme-toggle > .btn {
         display: none;
     }
 
-    /* Kun mobiilivalikko on avattu, teemavalitsin ja kirjautumis- tai
-       uloskirjautumispainikkeet muodostavat keskelle tasatun rivin.
-       Yksittäinen painike ei veny koko rivin levyiseksi. */
+    /* Avatussa mobiilivalikossa teemavalitsin ja kirjautumispainikkeet
+       muodostavat keskelle tasatun rivin. Painikkeet pitävät oman
+       leveytensä, jotta yksi painike ei veny koko rivin levyiseksi. */
     .site-header.menu-open .auth-actions.has-theme-toggle {
-        flex-flow: row wrap;
+        flex-basis: 100%;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: center;
-        width: 100%;
-        margin-left: 0;
         gap: 12px;
+        margin-left: 0;
     }
 
-    .site-header.menu-open .auth-actions.has-theme-toggle > .theme-toggle {
-        align-self: center;
-    }
-
-    /* Uloskirjautumispainike on lomakkeen sisällä, joten lomake pysyy
-       painikkeen levyisenä eikä veny koko riville. */
-    .site-header.menu-open .auth-actions.has-theme-toggle > form {
-        display: flex;
-        justify-content: center;
-        width: auto;
-    }
-
-    .site-header.menu-open .auth-actions.has-theme-toggle > .btn,
-    .site-header.menu-open .auth-actions.has-theme-toggle > form > .btn {
+    .site-header.menu-open .auth-actions.has-theme-toggle > .btn {
         display: inline-flex;
+        flex: 0 1 auto;
         width: auto;
         min-width: 125px;
         max-width: 100%;
+    }
+
+    /* Kielivalitsin keskitetään omalle rivilleen, jotta avattu valikko
+       näyttää tasapainoiselta eikä jää yksin oikeaan laitaan. */
+    .site-header.menu-open .language-switcher {
+        flex-basis: 100%;
+        justify-content: center;
+        margin-left: 0;
     }
 }
 
@@ -2512,9 +2498,6 @@ textarea:focus-visible {
    Teemavärit itsessään määritellään tiedoston alussa.
    ================================================== */
 
-/* Useimmat kortit saavat teemavärit suoraan muuttujista.
-   Vain omat tummat taustavärinsä määrittävät kortit tarvitsevat
-   vaalean teeman yliajon. */
 :root[data-theme="light"] .admin-action-card,
 :root[data-theme="light"] .results-panel,
 :root[data-theme="light"] .result-comment-card {
@@ -2562,3 +2545,99 @@ textarea:focus-visible {
     background: #fff1e6;
     color: #21135a;
 }
+
+/* ==================================================
+   DJANGO-SOVELLUKSEN LISÄYKSET
+   Nämä säännöt koskevat vain palvelinpuolella renderöityjä osia.
+   ================================================== */
+
+/* Demo käyttää ylätunnisteessa .wrap-header-luokkaa, mutta Django-
+   mallipohjat käyttävät yhteistä .wrap-luokkaa. Tämä sääntö antaa
+   ylätunnisteelle saman leveyden kuin demossa myös puhelimella. */
+
+.site-header.wrap {
+    width: min(1200px, 95%);
+    margin-inline: auto;
+}
+
+/* Demo näyttää kirjautumiskortissa oman tunnusohjeensa, jota Django-
+   sovelluksessa ei ole. Annetaan rekisteröitymislinkille sama väli,
+   jotta kortti ei näytä ahtaalta. */
+
+.login-card .register-link {
+    margin-top: 18px;
+}
+
+/* Palautteen antajan nimi näytetään lomakkeen otsikon alla. */
+
+.feedback-author {
+    margin-top: 10px;
+
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.feedback-author strong {
+    color: var(--white);
+}
+
+/* Aiheen pysyvä poisto erottuu käytöstä poistamisesta punaisella
+   värillä. Muut taulukon toimintopainikkeet määritellään Manage Topics
+   -osiossa. */
+
+.topic-delete-btn {
+    min-height: 44px;
+    padding: 10px 14px;
+
+    border: 1px solid rgba(255, 107, 107, 0.75);
+    border-radius: 12px;
+
+    background: rgba(255, 107, 107, 0.18);
+    color: #ffd9d9;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.topic-delete-btn:hover {
+    border-color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.32);
+}
+
+:root[data-theme="light"] .topic-delete-btn {
+    border-color: rgba(178, 32, 32, 0.6);
+    background: rgba(178, 32, 32, 0.1);
+    color: #8c1d1d;
+}
+
+:root[data-theme="light"] .topic-delete-btn:hover {
+    border-color: #b22020;
+    background: rgba(178, 32, 32, 0.18);
+}
+
+/* Uloskirjautuminen on Django-lomake, joten sen painike ei ole suoraan
+   .auth-actions-elementin lapsi. Kapealla näytöllä lomake piilotetaan
+   muiden kirjautumispainikkeiden tapaan ja näytetään avatussa
+   mobiilivalikossa. */
+
+@media (max-width: 830px) {
+    .site-header .auth-actions.has-theme-toggle > form {
+        display: none;
+    }
+
+    .site-header.menu-open .auth-actions.has-theme-toggle > form {
+        display: flex;
+        flex: 0 1 auto;
+        justify-content: center;
+        width: auto;
+    }
+
+    .site-header.menu-open .auth-actions.has-theme-toggle > form > .btn {
+        display: inline-flex;
+        flex: 0 1 auto;
+        width: auto;
+        min-width: 125px;
+        max-width: 100%;
+    }
+}
+
