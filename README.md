@@ -88,7 +88,7 @@ Avaa selaimessa `http://127.0.0.1:8000/`.
 ## Sovelluksen käyttö
 
 Julkaisun jälkeen sovellus on käytössä osoitteessa
-<https://hamk-feedback-2026.spaincentral.cloudapp.azure.com/>. Asennusta ei
+<https://hamk-feedback-2026.spaincentral.cloudapp.azure.com/> tai <http://158.158.5.68/>. Asennusta ei
 tarvitse tehdä – riittää, että avaat osoitteen selaimessa. Demo-kone on
 käynnissä testijakson ajan.
 
